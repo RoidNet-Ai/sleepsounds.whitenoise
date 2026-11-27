@@ -194,6 +194,9 @@ void main() {
       await tester.tap(find.text(lang == 'ar' ? '★ المفضلة' : '★ Favorites'));
       await _settle(tester);
       await _shot(tester, 'feat_favorites$suf.png');
+      await tester.tap(find.text(lang == 'ar' ? 'ماء' : 'Water').first);
+      await _settle(tester);
+      await _shot(tester, 'feat_water$suf.png');
       await tester.tap(find.text(lang == 'ar' ? 'الكل' : 'All').first);
       await _settle(tester);
       await tester.tap(find.byIcon(Icons.nightlight_outlined));
