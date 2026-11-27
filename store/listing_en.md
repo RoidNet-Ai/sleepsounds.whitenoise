@@ -1,7 +1,7 @@
 # Google Play listing - Sleep Sounds (EN)
 
 - Title: Sleep Sounds: White Noise Rain
-- Short: Sleep sounds, rain & white noise for deep sleep. Offline, sleep timer, no ads
+- Short: Sleep sounds, rain & white noise for deep sleep. Offline, sleep timer, free
 - Category: Health & Fitness (alt: Music & Audio, Lifestyle)
 - Tags: Sleep, Meditation, Sound effect, Health & fitness, Music & audio, Clock, alarm & timer, Baby care
 - Full description: full_en.txt

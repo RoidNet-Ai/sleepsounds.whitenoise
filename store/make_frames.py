@@ -64,8 +64,8 @@ spec=[
   'مؤقت\nالنوم','يخفت الصوت بلطف'),
  ('nature','17 Sounds,\nAll Offline','No streaming. No account.',(18,40,80),(30,90,150),(150,255,200),
   '17 صوتًا\nبدون إنترنت','بلا حساب. بلا بث.'),
- ('settings','Private.\nNo Ads.','Everything stays on your phone',(25,25,45),(70,60,130),(255,190,120),
-  'خصوصية\nبلا إعلانات','كل شيء يبقى على هاتفك'),
+ ('settings','Made for\nSweet Dreams','Dark, calm and offline-ready',(25,25,45),(70,60,130),(255,190,120),
+  'مصمم لأحلام\nهادئة','داكن وهادئ ويعمل بلا إنترنت'),
 ]
 for key,he,se,c1,c2,ac,ha,sa in spec:
     for lang,h,s in (('en',he,se),('ar',ha,sa)):
@@ -82,7 +82,7 @@ fg.alpha_composite(ph,(640,60))
 d=ImageDraw.Draw(fg)
 d.text((50,120),'Sleep Sounds',font=font('en',96),fill=(255,255,255))
 d.text((52,235),'White Noise · Rain · Timer',font=sub_font('en',40),fill=(120,220,255))
-d.text((52,300),'Free · Offline · No ads',font=sub_font('en',34),fill=(230,235,255))
+d.text((52,300),'Free · Offline · Sleep timer',font=sub_font('en',34),fill=(230,235,255))
 fg.convert('RGB').save('store/feature_graphic.png')
 
 fa=grad((30,27,92),(88,52,170),1024,500).convert('RGBA')
@@ -94,5 +94,5 @@ def rt(y,t,f,fill):
     w=d.textlength(t,font=f,direction='rtl'); d.text((974-w,y),t,font=f,fill=fill,direction='rtl')
 rt(110,'أصوات النوم',font('ar',90),(255,255,255))
 rt(240,'ضوضاء بيضاء · مطر · مؤقت',sub_font('ar',38),(120,220,255))
-rt(310,'مجاني · بدون إنترنت · بلا إعلانات',sub_font('ar',32),(230,235,255))
+rt(310,'مجاني · بدون إنترنت · مؤقت نوم',sub_font('ar',32),(230,235,255))
 fa.convert('RGB').save('store/feature_graphic_ar.png')
