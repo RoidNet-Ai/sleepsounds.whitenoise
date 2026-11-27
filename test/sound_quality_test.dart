@@ -22,18 +22,16 @@ void main() {
       normalize(s);
       final n = s.length ~/ 2;
       final l = List<double>.generate(n, (i) => s[i * 2]);
-      var peak = 0.0, sq = 0.0, dc = 0.0, diff = 0.0;
+      var peak = 0.0, sq = 0.0, dc = 0.0;
       for (var i = 0; i < n; i++) {
         final v = l[i];
         peak = max(peak, v.abs());
         sq += v * v;
         dc += v;
-        if (i > 0) diff += (v - l[i - 1]).abs();
       }
       final rms = sqrt(sq / n);
       final rmsDb = 20 * log(rms) / ln10;
       dc /= n;
-      final meanDiff = diff / n;
       // Seam: the step from the last to the first sample vs the 99th percentile
       // step elsewhere in the loop (a real click would exceed it by a lot).
       final steps = <double>[
