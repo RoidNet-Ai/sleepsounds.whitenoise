@@ -124,6 +124,21 @@ class AppUpdateService {
           }
         }
 
+        if (Platform.isAndroid && !isMandatory) {
+          // Optional update: try the Play flexible flow first.
+          try {
+            final info = await InAppUpdate.checkForUpdate();
+            if (info.updateAvailability == UpdateAvailability.updateAvailable &&
+                info.flexibleUpdateAllowed) {
+              await InAppUpdate.startFlexibleUpdate();
+              await InAppUpdate.completeFlexibleUpdate();
+              return;
+            }
+          } catch (e) {
+            debugPrint('Flexible update failed, falling back to dialog: $e');
+          }
+        }
+
         if (context.mounted) {
           _showUpdateDialog(
             context: context,

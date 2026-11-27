@@ -80,6 +80,8 @@ class AdService {
   static Future<void> _initAds() async {
     await MobileAds.instance.updateRequestConfiguration(RequestConfiguration(
       maxAdContentRating: MaxAdContentRating.g,
+      // General audience app: no child or teen treatment signal.
+      ageRestrictedTreatment: AgeRestrictedTreatment.unspecified,
     ));
     await MobileAds.instance.initialize();
     _loadAppOpen();
@@ -153,6 +155,14 @@ class AdService {
     } catch (_) {
       return false;
     }
+  }
+
+  /// AdMob Ad Inspector for mediation and network testing.
+  static void openAdInspector() {
+    if (!supported || !_canRequest) return;
+    try {
+      MobileAds.instance.openAdInspector((_) {});
+    } catch (_) {}
   }
 
   static void showPrivacyOptions() {

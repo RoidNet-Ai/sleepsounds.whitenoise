@@ -20,6 +20,16 @@ import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
 class SettingsPage extends ConsumerWidget {
+  static int _versionTaps = 0;
+
+  /// Seven taps on the version line open the AdMob Ad Inspector (testing).
+  static void _versionTap() {
+    if (++_versionTaps >= 7) {
+      _versionTaps = 0;
+      AdService.openAdInspector();
+    }
+  }
+
   const SettingsPage({super.key});
 
   Future<void> _open(String url) async {
@@ -424,12 +434,20 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.ios_share),
                     title: Text(s.shareApp),
-                    onTap: () => SharePlus.instance.share(
-                      ShareParams(
-                        text: '${s.shareText}${AppConfig.playStoreUrl}',
-                        subject: s.shareSubject,
-                      ),
-                    ),
+                    onTap: () {
+                      // iPad needs a valid anchor rect for the share sheet.
+                      final box = context.findRenderObject() as RenderBox?;
+                      final origin = box == null || !box.hasSize
+                          ? const Rect.fromLTWH(0, 0, 1, 1)
+                          : box.localToGlobal(Offset.zero) & box.size;
+                      SharePlus.instance.share(
+                        ShareParams(
+                          text: '${s.shareText}${AppConfig.playStoreUrl}',
+                          subject: s.shareSubject,
+                          sharePositionOrigin: origin,
+                        ),
+                      );
+                    },
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
@@ -507,11 +525,15 @@ class SettingsPage extends ConsumerWidget {
               future: PackageInfo.fromPlatform(),
               builder: (context, snap) => Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(
-                  '${s.version} ${snap.data?.version ?? ''} · ${AppConfig.developerName}',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: _versionTap,
+                  child: Text(
+                    '${s.version} ${snap.data?.version ?? ''} · ${AppConfig.developerName}',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
               ),
