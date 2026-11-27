@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:sleep_sounds/app.dart';
 import 'package:sleep_sounds/core/audio/audio_engine.dart';
+import 'package:sleep_sounds/core/l10n/strings.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
 import 'package:sleep_sounds/features/player/mixer_sheet.dart';
 import 'package:sleep_sounds/features/night/night_clock_page.dart';
@@ -218,6 +219,66 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -260));
       await _settle(tester);
       await _shot(tester, 'feat_settings$suf.png');
+    });
+  }
+
+  for (final lang in ['tr', 'de', 'es', 'fr']) {
+    testWidgets('store screenshots - $lang', tags: ['screenshots'],
+        (tester) async {
+      final st = stringsFor(lang);
+      await _pumpApp(tester, onboarded: true, language: lang, extras: true);
+      _go(tester, '/sounds');
+      await _settle(tester);
+      await _shot(tester, 'shot_sounds_$lang.png');
+      await tester.drag(find.byType(GridView).first, const Offset(0, -420));
+      await _settle(tester);
+      await _shot(tester, 'shot_nature_$lang.png');
+      await tester.drag(find.byType(GridView).first, const Offset(0, 900));
+      await _settle(tester);
+      {
+        final ctx = tester.element(find.byType(Scaffold).first);
+        showMixerSheet(ctx);
+        await tester.pump(const Duration(milliseconds: 50));
+        await _settle(tester);
+        await _shot(tester, 'shot_mixer_$lang.png',
+            from: find
+                .ancestor(
+                    of: find.byType(MixerSheet),
+                    matching: find.byType(RepaintBoundary))
+                .last);
+        Navigator.of(ctx, rootNavigator: true).pop();
+        await _settle(tester);
+      }
+      await tester.tap(find.text('★ ${st.catFavorites}'));
+      await _settle(tester);
+      await _shot(tester, 'feat_favorites_$lang.png');
+      await tester.tap(find.text(st.catWater).first);
+      await _settle(tester);
+      await _shot(tester, 'feat_water_$lang.png');
+      await tester.tap(find.text(st.catAll).first);
+      await _settle(tester);
+      await tester.tap(find.byIcon(Icons.nightlight_outlined));
+      await tester.pump(const Duration(milliseconds: 600));
+      await _settle(tester);
+      await _shot(tester, 'feat_night_$lang.png',
+          from: find
+              .ancestor(
+                  of: find.byType(NightClockPage),
+                  matching: find.byType(RepaintBoundary))
+              .last);
+      await tester.tap(find.byType(NightClockPage));
+      await tester.pump(const Duration(milliseconds: 600));
+      await _settle(tester);
+      _go(tester, '/mixes');
+      await _settle(tester);
+      await _shot(tester, 'feat_mixes_$lang.png');
+      await _shot(tester, 'shot_mixes_$lang.png');
+      _go(tester, '/settings');
+      await _settle(tester);
+      await _shot(tester, 'shot_settings_$lang.png');
+      await tester.drag(find.byType(ListView).first, const Offset(0, -260));
+      await _settle(tester);
+      await _shot(tester, 'feat_settings_$lang.png');
     });
   }
 }

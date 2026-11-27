@@ -5,9 +5,11 @@ Policy: no price/ranking words, no download CTAs, headline text kept small in ar
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 G='test/goldens/'
+def SUF(lang): return '' if lang=='en' else '_'+lang
 def F(lang,size,w='x'):
     if lang=='ar':
         return ImageFont.truetype('assets/fonts/Almarai-ExtraBold.ttf' if w=='x' else 'assets/fonts/Almarai-Bold.ttf',size,layout_engine=ImageFont.Layout.RAQM)
+    if lang=='tr': return ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf' if w=='x' else '/usr/share/fonts/truetype/noto/NotoSans-SemiBold.ttf',size)
     return ImageFont.truetype('store/fonts/Roboto-800.ttf' if w=='x' else 'store/fonts/Roboto-600.ttf',size)
 def grad(c1,c2,w,h):
     im=Image.new('RGB',(1,h)); px=im.load()
@@ -15,14 +17,14 @@ def grad(c1,c2,w,h):
         t=y/(h-1); px[0,y]=tuple(int(c1[i]+(c2[i]-c1[i])*t) for i in range(3))
     return im.resize((w,h))
 def mixer_comp(lang):
-    suf='_ar' if lang=='ar' else ''
+    suf=SUF(lang)
     base=Image.open(G+f'shot_sounds{suf}.png').convert('RGB')
     sheet=Image.open(G+f'shot_mixer{suf}.png').convert('RGB')
     base=Image.blend(base,Image.new('RGB',base.size,(0,0,0)),0.5)
     px=sheet.load(); top=next(y for y in range(int(sheet.height*0.3),sheet.height) if px[sheet.width//2,y]!=(0,0,0) and px[20,y]!=(0,0,0)); top=max(0,top-10); base.paste(sheet.crop((0,top,sheet.width,sheet.height)),(0,top)); return base
 def shot(key,lang):
-    suf='_ar' if lang=='ar' else ''
-    if key=='mixer': return mixer_comp(lang)
+    suf=SUF(lang)
+    if key in ('mixer','shot_mixer'): return mixer_comp(lang)
     return Image.open(G+f'{key}{suf}.png').convert('RGB')
 def phone(img,width):
     sw=width-int(width*0.045); sh=int(img.height*sw/img.width)
@@ -84,39 +86,93 @@ for lang in ('en','ar'):
         if key=='shot_sounds_ar' and lang=='ar': img=Image.open(G+'shot_sounds.png').convert('RGB')
         _orig=shot; shot=lambda kk,ll,_i=img:_i
         out(f'store/apple/{lang}/{n:02d}.png',frame(1320,2868,lang,key,h,s,c1,c2,ac)); shot=_orig
+
+NEW={
+'tr':[('shot_sounds','Uyku Sesleri\nDerin Uyku İçin','Daha hızlı uykuya dal',(30,27,92),(88,52,170),(120,220,255)),
+('feat_water','Yağmur Sesi\nUyumak İçin','Yağmur, gök gürültüsü, dalga',(8,52,84),(16,120,150),(255,214,120)),
+('shot_nature','Beyaz Gürültü\nve 25 Ses','Her şey internetsiz çalışır',(20,36,84),(40,86,160),(150,255,200)),
+('feat_mixes','Kendi Uyku\nKarışımını Yap','Favori karışımını kaydet',(6,70,90),(14,130,150),(255,214,120)),
+('shot_mixer','Uyku Zamanlayıcı\nSönümlemeli','İstediğin süreyi seç',(70,28,100),(160,60,120),(255,210,130)),
+('feat_night','Yatağın Yanında\nGece Saati','Loş, sakin, ekran açık kalır',(32,24,60),(90,50,110),(255,196,107)),
+('feat_favorites','Favori\nSeslerin','En sevdiğin sesler başta',(26,40,90),(70,70,170),(255,190,120)),
+('feat_settings','Yatma Vakti\nHatırlatıcısı','Her gece nazik bir hatırlatma',(40,26,80),(110,60,140),(130,230,255)),
+('shot_settings','6 Dil\nDesteği','Türkçe, İngilizce, Arapça ve daha fazlası',(24,44,92),(50,100,170),(255,214,120)),
+('shot_mixes','Uyku İçin\nKoyu Tema','Geceleri gözleri yormaz',(20,22,48),(70,52,130),(150,255,200))],
+'de':[('shot_sounds','Schlafsounds\nfür Tiefschlaf','Schneller einschlafen',(30,27,92),(88,52,170),(120,220,255)),
+('feat_water','Regengeräusche\nzum Einschlafen','Regen, Donner, Meeresrauschen',(8,52,84),(16,120,150),(255,214,120)),
+('shot_nature','Weißes Rauschen\n& 25 Sounds','Alles funktioniert offline',(20,36,84),(40,86,160),(150,255,200)),
+('feat_mixes','Mixe deine\nSchlafgeräusche','Speichere deinen Lieblingsmix',(6,70,90),(14,130,150),(255,214,120)),
+('shot_mixer','Einschlaf-Timer\nmit Ausblenden','Wähle jede Dauer',(70,28,100),(160,60,120),(255,210,130)),
+('feat_night','Nachtuhr\nam Bett','Gedimmt, ruhig, Display bleibt an',(32,24,60),(90,50,110),(255,196,107)),
+('feat_favorites','Lieblingssounds\nspeichern','Deine besten Sounds zuerst',(26,40,90),(70,70,170),(255,190,120)),
+('feat_settings','Schlafenszeit-\nErinnerung','Jeden Abend ein sanfter Hinweis',(40,26,80),(110,60,140),(130,230,255)),
+('shot_settings','6 Sprachen\nan Bord','Deutsch, Englisch, Arabisch und mehr',(24,44,92),(50,100,170),(255,214,120)),
+('shot_mixes','Dunkles Design\nfür die Nacht','Schonend für die Augen',(20,22,48),(70,52,130),(150,255,200))],
+'es':[('shot_sounds','Sonidos para\nDormir Profundo','Duérmete más rápido',(30,27,92),(88,52,170),(120,220,255)),
+('feat_water','Sonidos de Lluvia\npara Dormir','Lluvia, truenos, olas del mar',(8,52,84),(16,120,150),(255,214,120)),
+('shot_nature','Ruido Blanco\ny 25 Sonidos','Todo funciona sin conexión',(20,36,84),(40,86,160),(150,255,200)),
+('feat_mixes','Mezcla tus Propios\nSonidos','Guarda tu mezcla perfecta',(6,70,90),(14,130,150),(255,214,120)),
+('shot_mixer','Temporizador con\nDesvanecimiento','Elige cualquier duración',(70,28,100),(160,60,120),(255,210,130)),
+('feat_night','Reloj Nocturno\npara tu Mesita','Tenue, calmado, pantalla encendida',(32,24,60),(90,50,110),(255,196,107)),
+('feat_favorites','Guarda tus\nSonidos Favoritos','Tus mejores sonidos primero',(26,40,90),(70,70,170),(255,190,120)),
+('feat_settings','Recordatorio\npara Dormir','Un aviso suave cada noche',(40,26,80),(110,60,140),(130,230,255)),
+('shot_settings','6 Idiomas\nDisponibles','Español, inglés, árabe y más',(24,44,92),(50,100,170),(255,214,120)),
+('shot_mixes','Modo Oscuro\npara la Noche','Cuida tus ojos de noche',(20,22,48),(70,52,130),(150,255,200))],
+'fr':[('shot_sounds','Sons pour Dormir\nProfondément','Endormez-vous plus vite',(30,27,92),(88,52,170),(120,220,255)),
+('feat_water','Bruit de Pluie\npour Dormir','Pluie, tonnerre, vagues',(8,52,84),(16,120,150),(255,214,120)),
+('shot_nature','Bruit Blanc\net 25 Sons','Tout fonctionne hors ligne',(20,36,84),(40,86,160),(150,255,200)),
+('feat_mixes','Créez Vos Mix\nde Sons','Enregistrez votre mix idéal',(6,70,90),(14,130,150),(255,214,120)),
+('shot_mixer','Minuterie avec\nFondu Sonore','Choisissez la durée',(70,28,100),(160,60,120),(255,210,130)),
+('feat_night','Horloge de Nuit\nau Chevet','Tamisée, calme, écran allumé',(32,24,60),(90,50,110),(255,196,107)),
+('feat_favorites','Sons Favoris\nEnregistrés','Vos meilleurs sons en premier',(26,40,90),(70,70,170),(255,190,120)),
+('feat_settings','Rappel\ndu Coucher','Un rappel doux chaque soir',(40,26,80),(110,60,140),(130,230,255)),
+('shot_settings','6 Langues\nDisponibles','Français, anglais, arabe et plus',(24,44,92),(50,100,170),(255,214,120)),
+('shot_mixes','Mode Sombre\npour la Nuit','Doux pour les yeux',(20,22,48),(70,52,130),(150,255,200))],
+}
+for lang,rows in NEW.items():
+    for n,(key,h,s_,c1,c2,ac) in enumerate(rows,1):
+        if n<=8: out(f'store/play/{lang}/{n:02d}.png',frame(1080,1920,lang,key,h,s_,c1,c2,ac))
+        out(f'store/apple/{lang}/{n:02d}.png',frame(1320,2868,lang,key,h,s_,c1,c2,ac))
+BN={'tr':('Uyku Sesleri','Beyaz Gürültü · Yağmur','25 ses, internetsiz çalışır'),
+'de':('Schlafsounds','Weißes Rauschen · Regen · Timer','25 Sounds, funktioniert offline'),
+'es':('Ruido Blanco','Dormir · Lluvia · Temporizador','25 sonidos, sin conexión'),
+'fr':('Sons pour Dormir','Bruit blanc · Pluie · Minuterie','25 sons, hors ligne')}
 # ---- feature graphic (Play): content centred, no price words
 def feature(lang):
     W,H=1024,500
     fg=grad((30,27,92),(88,52,170),W,H).convert('RGBA'); d=ImageDraw.Draw(fg)
-    suf='_ar' if lang=='ar' else ''
+    suf=SUF(lang)
     sh=Image.open(G+f'shot_sounds{suf}.png').convert('RGB')
-    ph=phone(sh,320).rotate(-6 if lang=='en' else 6,expand=True,resample=Image.BICUBIC)
+    ph=phone(sh,320).rotate(-6 if lang!='ar' else 6,expand=True,resample=Image.BICUBIC)
     rtl='rtl' if lang=='ar' else None
-    if lang=='en':
+    if lang!='ar':
+        t1,t2,t3=BN.get(lang,('Sleep Sounds','White Noise · Rain · Timer','25 sounds, works offline'))
         fg.alpha_composite(ph,(650,70))
-        d.text((70,105),'Sleep Sounds',font=F('en',96),fill=(255,255,255))
-        d.text((72,225),'White Noise · Rain · Timer',font=F('en',40,'b'),fill=(120,220,255))
-        d.text((72,295),'25 sounds, works offline',font=F('en',34,'b'),fill=(230,235,255))
+        f1=fit(d,t1,lambda l,s:F(l,s),lang,96,500); f2=fit(d,t2,lambda l,s:F(l,s,'b'),lang,40,500); f3=fit(d,t3,lambda l,s:F(l,s,'b'),lang,34,500)
+        d.text((70,105),t1,font=f1,fill=(255,255,255))
+        d.text((72,225),t2,font=f2,fill=(120,220,255))
+        d.text((72,295),t3,font=f3,fill=(230,235,255))
     else:
         fg.alpha_composite(ph,(54,70))
         def rt(y,t,f,fill):
             w=d.textlength(t,font=f,direction='rtl'); d.text((954-w,y),t,font=f,fill=fill,direction='rtl')
         rt(95,'أصوات النوم',F('ar',92),(255,255,255)); rt(225,'ضوضاء بيضاء · مطر · مؤقت',F('ar',38,'b'),(120,220,255)); rt(295,'25 صوتًا تعمل بلا إنترنت',F('ar',32,'b'),(230,235,255))
     out(f'store/play/feature_graphic_{lang}.png',fg.convert('RGB'))
-for l in ('en','ar'): feature(l)
+for l in ('en','ar','tr','de','es','fr'): feature(l)
 # ---- Apple header 3840x1646 (PNG, safe area 1646x661 at x1097,y493) and search 3840x2560 (safe 2168x1030 at x836,y765)
 def banner(lang,W,H,safe):
     sx,sy,sw,sh_=safe
     im=grad((30,27,92),(88,52,170),W,H).convert('RGBA')
     g=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(g).ellipse((W*0.55,-H*0.2,W*1.05,H*0.9),fill=(120,220,255,60)); im=Image.alpha_composite(im,g.filter(ImageFilter.GaussianBlur(160)))
-    d=ImageDraw.Draw(im); suf='_ar' if lang=='ar' else ''
+    d=ImageDraw.Draw(im); suf=SUF(lang)
     shotimg=Image.open(G+f'shot_sounds{suf}.png').convert('RGB')
-    pw=int(sh_*0.62); ph=phone(shotimg,pw).rotate(-5 if lang=='en' else 5,expand=True,resample=Image.BICUBIC)
+    pw=int(sh_*0.62); ph=phone(shotimg,pw).rotate(-5 if lang!='ar' else 5,expand=True,resample=Image.BICUBIC)
     rtl='rtl' if lang=='ar' else None
     title='Sleep Sounds' if lang=='en' else 'أصوات النوم'; sub='White noise · Rain · Timer' if lang=='en' else 'ضوضاء بيضاء · مطر · مؤقت'
+    if lang in BN: title,sub=BN[lang][0],BN[lang][1]
     tf=fit(d,title,lambda l,s:F(l,s),lang,int(sh_*0.30),int(sw*0.58)); sf=fit(d,sub,lambda l,s:F(l,s,'b'),lang,int(sh_*0.12),int(sw*0.58))
     ty=sy+int(sh_*0.22)
-    if lang=='en':
+    if lang!='ar':
         d.text((sx,ty),title,font=tf,fill=(255,255,255)); d.text((sx+4,ty+tf.size*1.2),sub,font=sf,fill=(120,220,255))
         im.alpha_composite(ph,(sx+sw-ph.width+int(pw*0.05),sy+(sh_-ph.height)//2+int(ph.height*0.15)))
     else:
@@ -124,6 +180,6 @@ def banner(lang,W,H,safe):
         w=d.textlength(sub,font=sf,direction=rtl); d.text((sx+sw-w,ty+tf.size*1.25),sub,font=sf,fill=(120,220,255),direction=rtl)
         im.alpha_composite(ph,(sx-int(pw*0.05),sy+(sh_-ph.height)//2+int(ph.height*0.15)))
     return im.convert('RGB')
-for l in ('en','ar'):
+for l in ('en','ar','tr','de','es','fr'):
     out(f'store/apple/header_{l}.png',banner(l,3840,1646,(1097,493,1646,661)))
     out(f'store/apple/search_{l}.png',banner(l,3840,2560,(836,765,2168,1030)))
