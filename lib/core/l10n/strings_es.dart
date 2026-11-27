@@ -322,6 +322,23 @@ class EsStrings extends EnStrings {
   String get alarmBody => 'Empiezan tus sonidos para despertar';
 
   @override
+  String get routinesHeader => 'Rutinas para dormir';
+
+  @override
+  String routineName(String id) => switch (id) {
+        'wind_down' => 'Relajación',
+        'nap' => 'Siesta rápida',
+        'deep' => 'Noche de sueño profundo',
+        _ => 'Calmar al bebé',
+      };
+
+  @override
+  String routineSub(int m) => 'Sonidos + temporizador de $m min';
+
+  @override
+  String get routineReminderTip => 'Activar recordatorio para dormir';
+
+  @override
   String get autoRenewNote => 'Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu cuenta de la tienda. El pago se carga a tu cuenta de la tienda al confirmar.';
   @override
   String get reasonSound => 'Este sonido forma parte de Pro.';

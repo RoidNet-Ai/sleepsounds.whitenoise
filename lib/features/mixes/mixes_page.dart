@@ -6,6 +6,7 @@ import '../../core/audio/sound_catalog.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/pro/pro_store.dart';
 import '../paywall/paywall_page.dart';
+import '../../core/reminder/bedtime_reminder.dart';
 import '../../core/store/app_store.dart';
 
 /// Saved and curated mixes.
@@ -65,6 +66,18 @@ class MixesPage extends ConsumerWidget {
                   ],
                 ),
               ),
+            _header(theme, s.routinesHeader),
+            Card(
+              child: Column(
+                children: [
+                  for (var i = 0; i < kRoutines.length; i++) ...[
+                    if (i > 0)
+                      const Divider(height: 1, indent: 16, endIndent: 16),
+                    _routineTile(context, ref, kRoutines[i]),
+                  ],
+                ],
+              ),
+            ),
             _header(theme, s.curatedMixes),
             Card(
               child: Column(
@@ -155,4 +168,67 @@ class MixesPage extends ConsumerWidget {
     }
     ref.read(mixerProvider.notifier).playMix(mix.volumes);
   }
+
+  Widget _routineTile(BuildContext context, WidgetRef ref, Routine r) {
+    final s = ref.watch(stringsProvider);
+    return ListTile(
+      leading: Icon(r.icon),
+      title: Text(s.routineName(r.id),
+          style: const TextStyle(fontWeight: FontWeight.w700)),
+      subtitle: Text(s.routineSub(r.timerMinutes)),
+      trailing: IconButton(
+        tooltip: s.routineReminderTip,
+        icon: const Icon(Icons.notifications_active_outlined),
+        onPressed: () async {
+          final messenger = ScaffoldMessenger.of(context);
+          final ok = await BedtimeReminder.requestPermission();
+          if (!ok) {
+            messenger.showSnackBar(SnackBar(content: Text(s.reminderDenied)));
+            return;
+          }
+          await BedtimeReminder.schedule(r.bedtimeMinutes,
+              title: s.reminderTitle, body: s.reminderBody);
+          await ref.read(appProvider.notifier).setReminderMinutes(r.bedtimeMinutes);
+          if (!context.mounted) return;
+          messenger.showSnackBar(SnackBar(
+              content: Text(TimeOfDay(
+                      hour: r.bedtimeMinutes ~/ 60,
+                      minute: r.bedtimeMinutes % 60)
+                  .format(context))));
+        },
+      ),
+      onTap: () async {
+        final pro = ref.read(proProvider);
+        if (pro.gated) {
+          showPaywall(context);
+          return;
+        }
+        final mixer = ref.read(mixerProvider.notifier);
+        await mixer.playMix(r.mix);
+        await mixer.startTimer(Duration(minutes: r.timerMinutes));
+      },
+    );
+  }
 }
+
+/// A bedtime routine: sounds, sleep timer and a suggested bedtime in one tap.
+class Routine {
+  const Routine(this.id, this.icon, this.mix, this.timerMinutes,
+      this.bedtimeMinutes);
+  final String id;
+  final IconData icon;
+  final Map<String, double> mix;
+  final int timerMinutes;
+  final int bedtimeMinutes;
+}
+
+const kRoutines = [
+  Routine('wind_down', Icons.self_improvement,
+      {'rain': 0.5, 'fireplace': 0.3}, 45, 22 * 60),
+  Routine('nap', Icons.airline_seat_recline_normal,
+      {'ocean': 0.55, 'wind': 0.2}, 30, 14 * 60),
+  Routine('deep', Icons.nights_stay,
+      {'brown_noise': 0.4, 'rain': 0.35, 'distant_thunder': 0.2}, 120, 22 * 60 + 30),
+  Routine('baby', Icons.child_care,
+      {'white_noise': 0.45, 'heartbeat': 0.3}, 60, 19 * 60 + 30),
+];

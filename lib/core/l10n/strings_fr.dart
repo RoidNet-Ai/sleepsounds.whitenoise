@@ -322,6 +322,23 @@ class FrStrings extends EnStrings {
   String get alarmBody => 'Vos sons de réveil commencent';
 
   @override
+  String get routinesHeader => 'Routines du coucher';
+
+  @override
+  String routineName(String id) => switch (id) {
+        'wind_down' => 'Détente',
+        'nap' => 'Sieste express',
+        'deep' => 'Nuit de sommeil profond',
+        _ => 'Apaiser bébé',
+      };
+
+  @override
+  String routineSub(int m) => 'Sons + minuterie $m min';
+
+  @override
+  String get routineReminderTip => 'Régler le rappel du coucher';
+
+  @override
   String get autoRenewNote => 'Les abonnements se renouvellent automatiquement jusqu’à leur annulation dans les réglages de votre compte store. Le paiement est débité sur votre compte store à la confirmation.';
   @override
   String get reasonSound => 'Ce son fait partie de Pro.';

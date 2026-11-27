@@ -180,6 +180,10 @@ abstract class Strings {
   String get tryAgain;
   String get closeLabel;
   String get autoRenewNote;
+  String get routinesHeader;
+  String routineName(String id);
+  String routineSub(int m);
+  String get routineReminderTip;
   String get alarmLabel;
   String get alarmSub;
   String get alarmTitle;
@@ -534,6 +538,23 @@ class EnStrings extends Strings {
 
   @override
   String get alarmBody => 'Your wake-up sounds are starting';
+
+  @override
+  String get routinesHeader => 'Bedtime routines';
+
+  @override
+  String routineName(String id) => switch (id) {
+        'wind_down' => 'Wind down',
+        'nap' => 'Power nap',
+        'deep' => 'Deep sleep night',
+        _ => 'Baby settle',
+      };
+
+  @override
+  String routineSub(int m) => 'Sounds + $m min timer';
+
+  @override
+  String get routineReminderTip => 'Set the bedtime reminder';
 
   @override
   String get autoRenewNote => 'Subscriptions renew automatically until you cancel them in your store account settings. Payment is charged to your store account when you confirm.';
@@ -915,6 +936,23 @@ class ArStrings extends Strings {
 
   @override
   String get alarmBody => 'بدأت أصوات الاستيقاظ';
+
+  @override
+  String get routinesHeader => 'روتين النوم';
+
+  @override
+  String routineName(String id) => switch (id) {
+        'wind_down' => 'استرخاء قبل النوم',
+        'nap' => 'قيلولة سريعة',
+        'deep' => 'ليلة نوم عميق',
+        _ => 'تهدئة الرضيع',
+      };
+
+  @override
+  String routineSub(int m) => 'أصوات + مؤقت $m دقيقة';
+
+  @override
+  String get routineReminderTip => 'اضبط تذكير وقت النوم';
 
   @override
   String get autoRenewNote => 'تتجدد الاشتراكات تلقائيًا حتى تلغيها من إعدادات حسابك في المتجر. يُخصم المبلغ من حسابك في المتجر عند التأكيد.';

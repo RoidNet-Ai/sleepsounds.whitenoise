@@ -322,6 +322,23 @@ class TrStrings extends EnStrings {
   String get alarmBody => 'Uyanış sesleriniz başlıyor';
 
   @override
+  String get routinesHeader => 'Yatma rutinleri';
+
+  @override
+  String routineName(String id) => switch (id) {
+        'wind_down' => 'Rahatlama',
+        'nap' => 'Kısa şekerleme',
+        'deep' => 'Derin uyku gecesi',
+        _ => 'Bebek sakinleştirme',
+      };
+
+  @override
+  String routineSub(int m) => 'Sesler + $m dk zamanlayıcı';
+
+  @override
+  String get routineReminderTip => 'Yatma vakti hatırlatıcısını kur';
+
+  @override
   String get autoRenewNote => 'Abonelikler, mağaza hesabı ayarlarından iptal etmediğin sürece otomatik yenilenir. Onayladığında ödeme mağaza hesabından tahsil edilir.';
   @override
   String get reasonSound => 'Bu ses Pro\'ya dahildir.';

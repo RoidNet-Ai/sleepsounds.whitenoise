@@ -322,6 +322,23 @@ class DeStrings extends EnStrings {
   String get alarmBody => 'Deine Weck-Sounds beginnen';
 
   @override
+  String get routinesHeader => 'Schlafroutinen';
+
+  @override
+  String routineName(String id) => switch (id) {
+        'wind_down' => 'Runterkommen',
+        'nap' => 'Power-Nap',
+        'deep' => 'Tiefschlafnacht',
+        _ => 'Baby beruhigen',
+      };
+
+  @override
+  String routineSub(int m) => 'Sounds + $m Min. Timer';
+
+  @override
+  String get routineReminderTip => 'Schlafenszeit-Erinnerung setzen';
+
+  @override
   String get autoRenewNote => 'Abos verlängern sich automatisch, bis du sie in den Einstellungen deines Store-Kontos kündigst. Die Zahlung wird bei Bestätigung deinem Store-Konto belastet.';
   @override
   String get reasonSound => 'Dieser Sound gehört zu Pro.';
