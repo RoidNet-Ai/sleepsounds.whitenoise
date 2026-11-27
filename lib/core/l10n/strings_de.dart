@@ -339,6 +339,31 @@ class DeStrings extends EnStrings {
   String get routineReminderTip => 'Schlafenszeit-Erinnerung setzen';
 
   @override
+  String get statsTitle => 'Schlafstatistik';
+
+  @override
+  String get statsWeek => 'Diese Woche';
+
+  @override
+  String get statsNights => 'Nächte mit Sounds';
+
+  @override
+  String get statsAvg => 'Durchschnitt pro Nacht';
+
+  @override
+  String get statsEmpty => 'Noch nichts gehört. Deine Woche füllt sich, sobald du mit Sounds schläfst.';
+
+  @override
+  String get statsLocal => 'Nur auf diesem Gerät gespeichert.';
+
+  @override
+  String statsDuration(int minutes) {
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    return "${h > 0 ? '$h Std. ' : ''}$m Min.";
+  }
+
+  @override
   String get autoRenewNote => 'Abos verlängern sich automatisch, bis du sie in den Einstellungen deines Store-Kontos kündigst. Die Zahlung wird bei Bestätigung deinem Store-Konto belastet.';
   @override
   String get reasonSound => 'Dieser Sound gehört zu Pro.';

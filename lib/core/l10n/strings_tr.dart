@@ -339,6 +339,31 @@ class TrStrings extends EnStrings {
   String get routineReminderTip => 'Yatma vakti hatırlatıcısını kur';
 
   @override
+  String get statsTitle => 'Uyku istatistikleri';
+
+  @override
+  String get statsWeek => 'Bu hafta';
+
+  @override
+  String get statsNights => 'Seslerle geçen geceler';
+
+  @override
+  String get statsAvg => 'Gece başına ortalama';
+
+  @override
+  String get statsEmpty => 'Henüz dinleme yok. Seslerle uyudukça haftanız dolar.';
+
+  @override
+  String get statsLocal => 'Yalnızca bu cihazda saklanır.';
+
+  @override
+  String statsDuration(int minutes) {
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    return "${h > 0 ? '$h sa ' : ''}$m dk";
+  }
+
+  @override
   String get autoRenewNote => 'Abonelikler, mağaza hesabı ayarlarından iptal etmediğin sürece otomatik yenilenir. Onayladığında ödeme mağaza hesabından tahsil edilir.';
   @override
   String get reasonSound => 'Bu ses Pro\'ya dahildir.';

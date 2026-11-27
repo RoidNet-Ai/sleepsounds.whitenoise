@@ -339,6 +339,31 @@ class FrStrings extends EnStrings {
   String get routineReminderTip => 'Régler le rappel du coucher';
 
   @override
+  String get statsTitle => 'Statistiques de sommeil';
+
+  @override
+  String get statsWeek => 'Cette semaine';
+
+  @override
+  String get statsNights => 'Nuits avec des sons';
+
+  @override
+  String get statsAvg => 'Moyenne par nuit';
+
+  @override
+  String get statsEmpty => 'Rien d’écouté pour l’instant. Votre semaine se remplit quand vous dormez avec des sons.';
+
+  @override
+  String get statsLocal => 'Enregistré uniquement sur cet appareil.';
+
+  @override
+  String statsDuration(int minutes) {
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    return "${h > 0 ? '$h h ' : ''}$m min";
+  }
+
+  @override
   String get autoRenewNote => 'Les abonnements se renouvellent automatiquement jusqu’à leur annulation dans les réglages de votre compte store. Le paiement est débité sur votre compte store à la confirmation.';
   @override
   String get reasonSound => 'Ce son fait partie de Pro.';

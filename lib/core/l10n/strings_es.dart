@@ -339,6 +339,31 @@ class EsStrings extends EnStrings {
   String get routineReminderTip => 'Activar recordatorio para dormir';
 
   @override
+  String get statsTitle => 'Estadísticas de sueño';
+
+  @override
+  String get statsWeek => 'Esta semana';
+
+  @override
+  String get statsNights => 'Noches con sonidos';
+
+  @override
+  String get statsAvg => 'Promedio por noche';
+
+  @override
+  String get statsEmpty => 'Aún no hay escucha. Tu semana se llena cuando duermes con sonidos.';
+
+  @override
+  String get statsLocal => 'Se guarda solo en este dispositivo.';
+
+  @override
+  String statsDuration(int minutes) {
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    return "${h > 0 ? '$h h ' : ''}$m min";
+  }
+
+  @override
   String get autoRenewNote => 'Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu cuenta de la tienda. El pago se carga a tu cuenta de la tienda al confirmar.';
   @override
   String get reasonSound => 'Este sonido forma parte de Pro.';

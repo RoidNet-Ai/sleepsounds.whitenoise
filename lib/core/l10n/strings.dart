@@ -180,6 +180,13 @@ abstract class Strings {
   String get tryAgain;
   String get closeLabel;
   String get autoRenewNote;
+  String get statsTitle;
+  String get statsWeek;
+  String get statsNights;
+  String get statsAvg;
+  String get statsEmpty;
+  String get statsLocal;
+  String statsDuration(int minutes);
   String get routinesHeader;
   String routineName(String id);
   String routineSub(int m);
@@ -555,6 +562,31 @@ class EnStrings extends Strings {
 
   @override
   String get routineReminderTip => 'Set the bedtime reminder';
+
+  @override
+  String get statsTitle => 'Sleep stats';
+
+  @override
+  String get statsWeek => 'This week';
+
+  @override
+  String get statsNights => 'Nights with sounds';
+
+  @override
+  String get statsAvg => 'Average per night';
+
+  @override
+  String get statsEmpty => 'Nothing listened to yet. Your week fills in as you sleep with sounds.';
+
+  @override
+  String get statsLocal => 'Stored only on this device.';
+
+  @override
+  String statsDuration(int minutes) {
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    return "${h > 0 ? '$h h ' : ''}$m min";
+  }
 
   @override
   String get autoRenewNote => 'Subscriptions renew automatically until you cancel them in your store account settings. Payment is charged to your store account when you confirm.';
@@ -953,6 +985,31 @@ class ArStrings extends Strings {
 
   @override
   String get routineReminderTip => 'اضبط تذكير وقت النوم';
+
+  @override
+  String get statsTitle => 'إحصاءات النوم';
+
+  @override
+  String get statsWeek => 'هذا الأسبوع';
+
+  @override
+  String get statsNights => 'ليالٍ مع الأصوات';
+
+  @override
+  String get statsAvg => 'المتوسط لكل ليلة';
+
+  @override
+  String get statsEmpty => 'لا استماع بعد. يمتلئ أسبوعك كلما نمت مع الأصوات.';
+
+  @override
+  String get statsLocal => 'محفوظة على هذا الجهاز فقط.';
+
+  @override
+  String statsDuration(int minutes) {
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    return "${h > 0 ? '$h س ' : ''}$m د";
+  }
 
   @override
   String get autoRenewNote => 'تتجدد الاشتراكات تلقائيًا حتى تلغيها من إعدادات حسابك في المتجر. يُخصم المبلغ من حسابك في المتجر عند التأكيد.';

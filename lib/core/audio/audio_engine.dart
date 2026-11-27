@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import '../l10n/strings.dart';
 import '../config/iap_config.dart';
 import '../pro/pro_store.dart';
+import '../stats/sleep_stats.dart';
 import '../store/app_store.dart';
 import 'dsp.dart';
 import 'sound_catalog.dart';
@@ -171,7 +172,22 @@ class MixerController extends Notifier<MixerState> {
   Timer? _fadeTicker;
   DateTime? _sessionStart;
 
+  DateTime? _listenStart;
+
+  void _startListen() => _listenStart ??= DateTime.now();
+
+  void _flushListen() {
+    final st = _listenStart;
+    _listenStart = null;
+    if (st != null) {
+      ref
+          .read(sleepStatsProvider.notifier)
+          .add(DateTime.now().difference(st).inSeconds, st);
+    }
+  }
+
   void _endSession() {
+    _flushListen();
     final st = _sessionStart;
     _sessionStart = null;
     if (st != null &&
@@ -241,6 +257,7 @@ class MixerController extends Notifier<MixerState> {
       final title = def.nameOf(ref.read(stringsProvider));
       await _backend.play(soundId, path, volume, title);
       _sessionStart ??= DateTime.now();
+      _startListen();
       state = state.copyWith(
         preparing: {...state.preparing}..remove(soundId),
         playing: true,
@@ -277,9 +294,11 @@ class MixerController extends Notifier<MixerState> {
   Future<void> playPause() async {
     if (state.playing) {
       await _backend.pauseAll();
+      _flushListen();
       state = state.copyWith(playing: false);
     } else if (state.volumes.isNotEmpty) {
       await _backend.resumeAll();
+      _startListen();
       state = state.copyWith(playing: true);
     }
   }

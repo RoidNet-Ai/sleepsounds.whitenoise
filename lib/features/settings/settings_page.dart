@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -14,6 +15,7 @@ import '../../core/pro/pro_store.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/reminder/bedtime_reminder.dart';
 import '../../core/reminder/wake_alarm.dart';
+import '../../core/stats/sleep_stats.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
@@ -85,6 +87,79 @@ class SettingsPage extends ConsumerWidget {
     await ctl.set(minutes);
   }
 
+  Widget _statsCard(
+      BuildContext context, WidgetRef ref, Strings s, ThemeData theme) {
+    final log = ref.watch(sleepStatsProvider);
+    final week = SleepLog(log).week(DateTime.now());
+    final total = week.fold<int>(0, (a, e) => a + e.$2);
+    final nights = week.where((e) => e.$2 >= 60).length;
+    final maxSec = week.fold<int>(1, (a, e) => e.$2 > a ? e.$2 : a);
+    final locale = Localizations.localeOf(context).languageCode;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: total < 60
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.statsEmpty, style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 8),
+                  Text(s.statsLocal, style: theme.textTheme.bodySmall),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.statsWeek, style: theme.textTheme.labelLarge),
+                  const SizedBox(height: 2),
+                  Text(s.statsDuration(total ~/ 60),
+                      style: theme.textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    height: 84,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        for (final e in week)
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Container(
+                                  height: 4 + 56.0 * e.$2 / maxSec,
+                                  margin:
+                                      const EdgeInsets.symmetric(horizontal: 5),
+                                  decoration: BoxDecoration(
+                                    color: e.$2 > 0
+                                        ? theme.colorScheme.primary
+                                        : theme.colorScheme.surfaceContainerHighest,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(DateFormat.E(locale).format(e.$1),
+                                    style: theme.textTheme.labelSmall),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text('${s.statsNights}: $nights',
+                      style: theme.textTheme.bodyMedium),
+                  Text(
+                      '${s.statsAvg}: ${s.statsDuration(nights == 0 ? 0 : total ~/ 60 ~/ nights)}',
+                      style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 6),
+                  Text(s.statsLocal, style: theme.textTheme.bodySmall),
+                ],
+              ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(stringsProvider);
@@ -153,6 +228,8 @@ class SettingsPage extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
             ],
+            _header(theme, s.statsTitle),
+            _statsCard(context, ref, s, theme),
             _header(theme, s.generalSection),
             Card(
               child: Column(
