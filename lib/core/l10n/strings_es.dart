@@ -306,6 +306,10 @@ class EsStrings extends EnStrings {
   @override
   String get closeLabel => 'Cerrar';
   @override
+  String welcomeRenewLine(String price) =>
+      'El primer año tiene descuento. Después se renueva a $price al año hasta que lo canceles.';
+
+  @override
   String get autoRenewNote => 'Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu cuenta de la tienda. El pago se carga a tu cuenta de la tienda al confirmar.';
   @override
   String get reasonSound => 'Este sonido forma parte de Pro.';

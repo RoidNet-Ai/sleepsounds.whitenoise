@@ -180,6 +180,7 @@ abstract class Strings {
   String get tryAgain;
   String get closeLabel;
   String get autoRenewNote;
+  String welcomeRenewLine(String price);
   String get reasonSound;
   String get reasonMixer;
   String get reasonTimer;
@@ -514,6 +515,10 @@ class EnStrings extends Strings {
   String get tryAgain => 'Try again';
   @override
   String get closeLabel => 'Close';
+  @override
+  String welcomeRenewLine(String price) =>
+      'First year at a discount. Then renews at $price per year until you cancel.';
+
   @override
   String get autoRenewNote => 'Subscriptions renew automatically until you cancel them in your store account settings. Payment is charged to your store account when you confirm.';
   @override
@@ -879,6 +884,10 @@ class ArStrings extends Strings {
   String get tryAgain => 'حاول مرة أخرى';
   @override
   String get closeLabel => 'إغلاق';
+  @override
+  String welcomeRenewLine(String price) =>
+      'السنة الأولى بسعر مخفّض. بعدها يتجدد بسعر $price في السنة حتى تلغيه.';
+
   @override
   String get autoRenewNote => 'تتجدد الاشتراكات تلقائيًا حتى تلغيها من إعدادات حسابك في المتجر. يُخصم المبلغ من حسابك في المتجر عند التأكيد.';
   @override

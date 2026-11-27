@@ -306,6 +306,10 @@ class TrStrings extends EnStrings {
   @override
   String get closeLabel => 'Kapat';
   @override
+  String welcomeRenewLine(String price) =>
+      'İlk yıl indirimli. Sonra yıllık $price ile yenilenir, siz iptal edene kadar.';
+
+  @override
   String get autoRenewNote => 'Abonelikler, mağaza hesabı ayarlarından iptal etmediğin sürece otomatik yenilenir. Onayladığında ödeme mağaza hesabından tahsil edilir.';
   @override
   String get reasonSound => 'Bu ses Pro\'ya dahildir.';

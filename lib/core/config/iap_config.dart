@@ -14,13 +14,17 @@ class IAPConfig {
   /// RevenueCat entitlement that unlocks Pro.
   static const String entitlementId = 'pro';
 
-  /// Store product ids to create later as com.roidnet.APP.PRODUCT.
+  /// Store product ids as in the RevenueCat catalog (iap-catalog/sleep).
+  /// RevenueCat offerings: default ($rc_weekly, $rc_monthly, $rc_annual,
+  /// $rc_lifetime) and welcome ($rc_annual = pro_yearly_welcome).
   /// Offerings are fetched dynamically, so ids and prices can change in the
   /// stores/RevenueCat without an app update.
   static const String weeklyId = 'com.roidnet.sleepsounds.pro_weekly';
   static const String monthlyId = 'com.roidnet.sleepsounds.pro_monthly';
   static const String yearlyId = 'com.roidnet.sleepsounds.pro_yearly';
   static const String lifetimeId = 'com.roidnet.sleepsounds.pro_lifetime';
+  static const String yearlyWelcomeId =
+      'com.roidnet.sleepsounds.pro_yearly_welcome';
 
   /// RevenueCat offering id holding the discounted one-time welcome plan.
   static const String welcomeOfferingId = 'welcome';

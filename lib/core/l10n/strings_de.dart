@@ -306,6 +306,10 @@ class DeStrings extends EnStrings {
   @override
   String get closeLabel => 'Schließen';
   @override
+  String welcomeRenewLine(String price) =>
+      'Das erste Jahr ist vergünstigt. Danach verlängert sich das Abo für $price pro Jahr, bis du kündigst.';
+
+  @override
   String get autoRenewNote => 'Abos verlängern sich automatisch, bis du sie in den Einstellungen deines Store-Kontos kündigst. Die Zahlung wird bei Bestätigung deinem Store-Konto belastet.';
   @override
   String get reasonSound => 'Dieser Sound gehört zu Pro.';

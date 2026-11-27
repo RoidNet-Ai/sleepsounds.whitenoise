@@ -364,6 +364,11 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                     else
                       for (final o in plans) card(o),
                     const SizedBox(height: 4),
+                    if (welcome && regularYearly != null)
+                      Text(s.welcomeRenewLine(regularYearly.priceString),
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                              color: Colors.white, fontSize: 12)),
                     const SizedBox(height: 4),
                     Text(s.autoRenewNote,
                         textAlign: TextAlign.center,
