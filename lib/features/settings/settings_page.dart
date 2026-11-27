@@ -125,18 +125,21 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.language),
                     title: Text(s.languageLabel),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: SegmentedButton<String>(
-                        segments: const [
-                          ButtonSegment(value: 'system', label: Text('Auto')),
-                          ButtonSegment(value: 'en', label: Text('EN')),
-                          ButtonSegment(value: 'ar', label: Text('عر')),
-                        ],
-                        selected: {app.languageCode},
-                        onSelectionChanged: (v) =>
-                            store.setLanguageCode(v.first),
-                      ),
+                    trailing: DropdownButton<String>(
+                      value: app.languageCode == 'system' ||
+                              kLanguages.any((l) => l.$1 == app.languageCode)
+                          ? app.languageCode
+                          : 'system',
+                      underline: const SizedBox.shrink(),
+                      items: [
+                        DropdownMenuItem(
+                            value: 'system', child: Text(s.themeSystem)),
+                        for (final l in kLanguages)
+                          DropdownMenuItem(value: l.$1, child: Text(l.$2)),
+                      ],
+                      onChanged: (v) {
+                        if (v != null) store.setLanguageCode(v);
+                      },
                     ),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),

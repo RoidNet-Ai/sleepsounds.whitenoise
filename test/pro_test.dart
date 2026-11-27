@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sleep_sounds/app.dart';
 import 'package:sleep_sounds/core/audio/audio_engine.dart';
 import 'package:sleep_sounds/core/config/iap_config.dart';
+import 'package:sleep_sounds/core/l10n/strings.dart';
 import 'package:sleep_sounds/core/pro/pro_store.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
 
@@ -189,4 +190,34 @@ void main() {
       await _shot(tester, lang == 'ar' ? 'onb_goal_ar.png' : 'onb_goal.png');
     });
   }
+
+  for (final lang in ['tr', 'de', 'es', 'fr']) {
+    testWidgets('localized screens render without overflow ($lang)',
+        tags: ['screenshots'], (tester) async {
+      await _pump(tester, FakePro(), lang: lang);
+      final ctx = tester.element(find.byType(RepaintBoundary).first);
+      for (final path in ['/sounds', '/mixes', '/paywall']) {
+        GoRouter.of(ctx).go(path);
+        await tester.pump();
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 120));
+        }
+        expect(tester.takeException(), isNull, reason: '$lang $path');
+        await _shot(tester, 'loc_${lang}_${path.substring(1)}.png');
+      }
+    });
+  }
+
+  test('every language overrides the English strings', () {
+    final en = stringsFor('en');
+    for (final l in ['ar', 'tr', 'de', 'es', 'fr']) {
+      final s = stringsFor(l);
+      expect(s.proName, isNot(en.proName), reason: l);
+      expect(s.welcomeTitle, isNot(en.welcomeTitle), reason: l);
+      expect(s.soundRain, isNot(en.soundRain), reason: l);
+      expect(s.goalTitle, isNot(en.goalTitle), reason: l);
+      expect(s.curatedMixName('curated_focus'),
+          isNot(en.curatedMixName('curated_focus')), reason: l);
+    }
+  });
 }

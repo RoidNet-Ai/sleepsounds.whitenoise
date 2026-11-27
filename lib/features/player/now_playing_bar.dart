@@ -48,7 +48,7 @@ class NowPlayingBar extends ConsumerWidget {
                     if (mixer.timerEndsAt != null)
                       Text(
                         s.timerEndsAt(
-                            DateFormat.jm(s is ArStrings ? 'ar' : 'en')
+                            DateFormat.jm(Localizations.localeOf(context).languageCode)
                                 .format(mixer.timerEndsAt!)),
                         style: theme.textTheme.labelSmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant),

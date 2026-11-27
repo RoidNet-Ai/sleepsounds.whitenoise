@@ -20,10 +20,10 @@ import 'features/player/now_playing_bar.dart';
 
 /// Resolves the effective locale from the user's language preference.
 Locale effectiveLocale(AppState app) {
-  if (app.languageCode == 'ar') return const Locale('ar');
-  if (app.languageCode == 'en') return const Locale('en');
+  const supported = ['en', 'ar', 'tr', 'de', 'es', 'fr'];
+  if (supported.contains(app.languageCode)) return Locale(app.languageCode);
   final device = ui.PlatformDispatcher.instance.locale.languageCode;
-  return device == 'ar' ? const Locale('ar') : const Locale('en');
+  return Locale(supported.contains(device) ? device : 'en');
 }
 
 class SleepSoundsApp extends ConsumerStatefulWidget {
@@ -56,7 +56,14 @@ class _SleepSoundsAppState extends ConsumerState<SleepSoundsApp> {
         title: stringsFor(locale.languageCode).appName,
         debugShowCheckedModeBanner: false,
         locale: locale,
-        supportedLocales: const [Locale('en'), Locale('ar')],
+        supportedLocales: const [
+          Locale('en'),
+          Locale('ar'),
+          Locale('tr'),
+          Locale('de'),
+          Locale('es'),
+          Locale('fr'),
+        ],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: AppTheme.build(Brightness.light),
         darkTheme: AppTheme.build(Brightness.dark),

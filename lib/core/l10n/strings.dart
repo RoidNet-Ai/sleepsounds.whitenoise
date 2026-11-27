@@ -1,5 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'strings_de.dart';
+import 'strings_es.dart';
+import 'strings_fr.dart';
+import 'strings_tr.dart';
+
 /// All user-facing strings, in English and Arabic. One abstract contract so
 /// every string is easy to find and audit; nothing is hardcoded in widgets.
 abstract class Strings {
@@ -213,7 +218,7 @@ class EnStrings extends Strings {
   String get offlineTitle => 'Works fully offline';
   @override
   String get offlineBody =>
-      'Every sound is synthesized on your device. No streaming, no accounts, no ads in your way.';
+      'Every sound is synthesized on your device. No streaming and no account needed.';
   @override
   String get getStarted => 'Get started';
   @override
@@ -425,7 +430,7 @@ class EnStrings extends Strings {
   String get version => 'Version';
   @override
   String get aboutBody =>
-      'All sounds are generated on your device in real time: no streaming, no tracking, fully offline. Nothing you play ever leaves your phone.';
+      'All sounds are generated on your device in real time: no streaming, fully offline. Your mixes and settings stay on your device. Ads that are shown are served by Google AdMob.';
   @override
   String get resetApp => 'Reset app data';
   @override
@@ -580,7 +585,7 @@ class ArStrings extends Strings {
   String get offlineTitle => 'يعمل دون إنترنت';
   @override
   String get offlineBody =>
-      'كل صوت يُولَّد على جهازك. لا بث، لا حسابات، لا إعلانات تعترض طريقك.';
+      'كل صوت يُولَّد على جهازك. لا بث ولا حاجة إلى حساب.';
   @override
   String get getStarted => 'ابدأ';
   @override
@@ -791,7 +796,7 @@ class ArStrings extends Strings {
   String get version => 'الإصدار';
   @override
   String get aboutBody =>
-      'جميع الأصوات تُولَّد على جهازك لحظيًا: لا بث، لا تتبع، وتعمل دون إنترنت بالكامل. لا شيء مما تسمعه يغادر هاتفك.';
+      'جميع الأصوات تُولَّد على جهازك لحظيًا: لا بث، وتعمل دون إنترنت بالكامل. خلطاتك وإعداداتك تبقى على جهازك. الإعلانات التي تظهر تقدمها Google AdMob.';
   @override
   String get resetApp => 'إعادة تعيين بيانات التطبيق';
   @override
@@ -922,9 +927,25 @@ class ArStrings extends Strings {
     };
 }
 
-/// Language preference: 'system' | 'en' | 'ar'.
-Strings stringsFor(String languageCode) =>
-    languageCode == 'ar' ? ArStrings() : EnStrings();
+/// Language preference: 'system' or one of [kLanguages].
+Strings stringsFor(String languageCode) => switch (languageCode) {
+      'ar' => ArStrings(),
+      'tr' => TrStrings(),
+      'de' => DeStrings(),
+      'es' => EsStrings(),
+      'fr' => FrStrings(),
+      _ => EnStrings(),
+    };
+
+/// Languages the UI supports (code, native name).
+const kLanguages = <(String, String)>[
+  ('en', 'English'),
+  ('ar', 'العربية'),
+  ('tr', 'Türkçe'),
+  ('de', 'Deutsch'),
+  ('es', 'Español'),
+  ('fr', 'Français'),
+];
 
 final stringsProvider = Provider<Strings>((ref) {
   throw UnimplementedError('override in app.dart');
