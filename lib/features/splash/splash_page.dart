@@ -82,7 +82,7 @@ class _SplashPageState extends ConsumerState<SplashPage>
                     child: LinearProgressIndicator(
                       value: _c.value,
                       color: AppColors.accent,
-                      backgroundColor: Colors.white12,
+                      backgroundColor: const Color(0xFF8E97C0),
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),

@@ -1,4 +1,6 @@
 import 'dart:io';
+import 'dart:ui' show ImageByteFormat;
+import 'package:flutter/rendering.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sleep_sounds/app.dart';
 import 'package:sleep_sounds/core/audio/audio_engine.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
+import 'package:sleep_sounds/features/player/mixer_sheet.dart';
 
 import 'store_test.dart' show FakeBackend, FakeCache;
 
@@ -41,8 +44,8 @@ Map<String, Object> _seed({required bool onboarded, String language = 'en'}) {
 
 Future<void> _pumpApp(WidgetTester tester,
     {required bool onboarded, String language = 'en'}) async {
-  tester.view.physicalSize = const Size(1080, 1920);
-  tester.view.devicePixelRatio = 2.0;
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues(
       _seed(onboarded: onboarded, language: language));
@@ -67,6 +70,16 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
+Future<void> _shot(WidgetTester tester, String name, {Finder? from}) async {
+  final ro = tester.renderObject<RenderRepaintBoundary>(
+      from ?? find.byType(RepaintBoundary).first);
+  await tester.runAsync(() async {
+    final img = await ro.toImage(pixelRatio: 3.0);
+    final bytes = await img.toByteData(format: ImageByteFormat.png);
+    await File('test/goldens/$name').writeAsBytes(bytes!.buffer.asUint8List());
+  });
+}
+
 void _go(WidgetTester tester, String path) {
   final ctx = tester.element(find.byType(RepaintBoundary).first);
   GoRouter.of(ctx).go(path);
@@ -75,7 +88,18 @@ void _go(WidgetTester tester, String path) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  setUpAll(_loadFonts);
+  setUpAll(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+            const MethodChannel('dev.fluttercommunity.plus/package_info'),
+            (call) async => <String, dynamic>{
+                  'appName': 'Sleep Sounds',
+                  'packageName': 'com.roidnet.sleepsounds.whitenoise',
+                  'version': '1.0.0',
+                  'buildNumber': '1',
+                });
+    await _loadFonts();
+  });
 
   testWidgets('store screenshots - english', tags: ['screenshots'],
       (tester) async {
@@ -83,18 +107,29 @@ void main() {
 
     _go(tester, '/sounds');
     await _settle(tester);
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_sounds.png'));
+    await _shot(tester, 'shot_sounds.png');
+    await tester.drag(find.byType(GridView).first, const Offset(0, -420));
+    await _settle(tester);
+    await _shot(tester, 'shot_nature.png');
+    await tester.drag(find.byType(GridView).first, const Offset(0, 900));
+    await _settle(tester);
+    {
+      final ctx = tester.element(find.byType(Scaffold).first);
+      showMixerSheet(ctx);
+      await tester.pump(const Duration(milliseconds: 50));
+      await _settle(tester);
+      await _shot(tester, 'shot_mixer.png', from: find.ancestor(of: find.byType(MixerSheet), matching: find.byType(RepaintBoundary)).last);
+      Navigator.of(ctx, rootNavigator: true).pop();
+      await _settle(tester);
+    }
 
     _go(tester, '/mixes');
     await _settle(tester);
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_mixes.png'));
+    await _shot(tester, 'shot_mixes.png');
 
     _go(tester, '/settings');
     await _settle(tester);
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_settings.png'));
+    await _shot(tester, 'shot_settings.png');
   });
 
   testWidgets('store screenshots - onboarding', tags: ['screenshots'],
@@ -102,8 +137,7 @@ void main() {
     await _pumpApp(tester, onboarded: false);
     _go(tester, '/onboarding');
     await _settle(tester);
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_onboarding.png'));
+    await _shot(tester, 'shot_onboarding.png');
   });
 
   testWidgets('store screenshots - arabic', tags: ['screenshots'],
@@ -112,18 +146,29 @@ void main() {
 
     _go(tester, '/sounds');
     await _settle(tester);
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_sounds_ar.png'));
+    await _shot(tester, 'shot_sounds_ar.png');
+    await tester.drag(find.byType(GridView).first, const Offset(0, -420));
+    await _settle(tester);
+    await _shot(tester, 'shot_nature_ar.png');
+    await tester.drag(find.byType(GridView).first, const Offset(0, 900));
+    await _settle(tester);
+    {
+      final ctx = tester.element(find.byType(Scaffold).first);
+      showMixerSheet(ctx);
+      await tester.pump(const Duration(milliseconds: 50));
+      await _settle(tester);
+      await _shot(tester, 'shot_mixer_ar.png', from: find.ancestor(of: find.byType(MixerSheet), matching: find.byType(RepaintBoundary)).last);
+      Navigator.of(ctx, rootNavigator: true).pop();
+      await _settle(tester);
+    }
 
     _go(tester, '/mixes');
     await _settle(tester);
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_mixes_ar.png'));
+    await _shot(tester, 'shot_mixes_ar.png');
 
     _go(tester, '/settings');
     await _settle(tester);
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_settings_ar.png'));
+    await _shot(tester, 'shot_settings_ar.png');
   });
 
   testWidgets('store screenshots - arabic onboarding',
@@ -131,7 +176,6 @@ void main() {
     await _pumpApp(tester, onboarded: false, language: 'ar');
     _go(tester, '/onboarding');
     await _settle(tester);
-    await expectLater(find.byType(RepaintBoundary).first,
-        matchesGoldenFile('goldens/shot_onboarding_ar.png'));
+    await _shot(tester, 'shot_onboarding_ar.png');
   });
 }

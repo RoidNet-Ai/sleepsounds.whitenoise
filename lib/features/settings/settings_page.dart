@@ -37,38 +37,47 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.language),
                     title: Text(s.languageLabel),
-                    trailing: SegmentedButton<String>(
-                      segments: const [
-                        ButtonSegment(value: 'system', label: Text('Auto')),
-                        ButtonSegment(value: 'en', label: Text('EN')),
-                        ButtonSegment(value: 'ar', label: Text('عر')),
-                      ],
-                      selected: {app.languageCode},
-                      onSelectionChanged: (v) =>
-                          store.setLanguageCode(v.first),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: SegmentedButton<String>(
+                        segments: const [
+                          ButtonSegment(value: 'system', label: Text('Auto')),
+                          ButtonSegment(value: 'en', label: Text('EN')),
+                          ButtonSegment(value: 'ar', label: Text('عر')),
+                        ],
+                        selected: {app.languageCode},
+                        onSelectionChanged: (v) =>
+                            store.setLanguageCode(v.first),
+                      ),
                     ),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     leading: const Icon(Icons.brightness_6_outlined),
                     title: Text(s.themeLabel),
-                    trailing: SegmentedButton<String>(
-                      segments: [
-                        ButtonSegment(
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: SegmentedButton<String>(
+                        segments: [
+                          ButtonSegment(
                             value: 'system',
                             icon: const Icon(Icons.brightness_auto, size: 18),
-                            label: Text(s.themeSystem)),
-                        ButtonSegment(
+                            label: Text(s.themeSystem),
+                          ),
+                          ButtonSegment(
                             value: 'light',
                             icon: const Icon(Icons.light_mode, size: 18),
-                            label: Text(s.themeLight)),
-                        ButtonSegment(
+                            label: Text(s.themeLight),
+                          ),
+                          ButtonSegment(
                             value: 'dark',
                             icon: const Icon(Icons.dark_mode, size: 18),
-                            label: Text(s.themeDark)),
-                      ],
-                      selected: {app.themeCode},
-                      onSelectionChanged: (v) => store.setThemeCode(v.first),
+                            label: Text(s.themeDark),
+                          ),
+                        ],
+                        selected: {app.themeCode},
+                        onSelectionChanged: (v) => store.setThemeCode(v.first),
+                      ),
                     ),
                   ),
                 ],
@@ -81,25 +90,27 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.hourglass_bottom),
                     title: Text(s.fadeDuration),
-                    trailing: SegmentedButton<int>(
-                      segments: [
-                        ButtonSegment(
-                            value: 30, label: Text(s.fadeShort)),
-                        ButtonSegment(
-                            value: 120, label: Text(s.fadeMedium)),
-                        ButtonSegment(
-                            value: 300, label: Text(s.fadeLong)),
-                      ],
-                      selected: {app.fadeSeconds},
-                      onSelectionChanged: (v) =>
-                          store.setFadeSeconds(v.first),
+                    subtitle: Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: SegmentedButton<int>(
+                        segments: [
+                          ButtonSegment(value: 30, label: Text(s.fadeShort)),
+                          ButtonSegment(value: 120, label: Text(s.fadeMedium)),
+                          ButtonSegment(value: 300, label: Text(s.fadeLong)),
+                        ],
+                        selected: {app.fadeSeconds},
+                        onSelectionChanged: (v) =>
+                            store.setFadeSeconds(v.first),
+                      ),
                     ),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
                     leading: const Icon(Icons.bedtime_outlined),
-                    title: Text(s.keepPlayingNote,
-                        style: theme.textTheme.bodySmall),
+                    title: Text(
+                      s.keepPlayingNote,
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ),
                 ],
               ),
@@ -111,10 +122,12 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.ios_share),
                     title: Text(s.shareApp),
-                    onTap: () => SharePlus.instance.share(ShareParams(
-                        text:
-                            '${s.shareText}${AppConfig.playStoreUrl}',
-                        subject: s.shareSubject)),
+                    onTap: () => SharePlus.instance.share(
+                      ShareParams(
+                        text: '${s.shareText}${AppConfig.playStoreUrl}',
+                        subject: s.shareSubject,
+                      ),
+                    ),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
@@ -127,7 +140,8 @@ class SettingsPage extends ConsumerWidget {
                     leading: const Icon(Icons.mail_outline),
                     title: Text(s.feedback),
                     onTap: () => _open(
-                        'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(s.feedbackSubject)}'),
+                      'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(s.feedbackSubject)}',
+                    ),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
@@ -159,8 +173,10 @@ class SettingsPage extends ConsumerWidget {
             _header(theme, ''),
             Card(
               child: ListTile(
-                leading: const Icon(Icons.delete_outline,
-                    color: AppColors.accent),
+                leading: const Icon(
+                  Icons.delete_outline,
+                  color: AppColors.accent,
+                ),
                 title: Text(s.resetApp),
                 onTap: () => _confirmReset(context, ref, store, s),
               ),
@@ -173,8 +189,9 @@ class SettingsPage extends ConsumerWidget {
                 child: Text(
                   '${s.version} ${snap.data?.version ?? ''} · ${AppConfig.developerName}',
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
             ),
@@ -188,11 +205,14 @@ class SettingsPage extends ConsumerWidget {
     if (label.isEmpty) return const SizedBox(height: 20);
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
-      child: Text(label.toUpperCase(),
-          style: theme.textTheme.labelMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-              letterSpacing: 1.2,
-              fontWeight: FontWeight.w700)),
+      child: Text(
+        label.toUpperCase(),
+        style: theme.textTheme.labelMedium?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+          letterSpacing: 1.2,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
     );
   }
 
@@ -206,11 +226,11 @@ class SettingsPage extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(s.aboutApp,
-                style: Theme.of(ctx)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800)),
+            Text(
+              s.aboutApp,
+              style: Theme.of(ctx).textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
             const SizedBox(height: 12),
             Text(s.aboutBody),
           ],
@@ -219,8 +239,12 @@ class SettingsPage extends ConsumerWidget {
     );
   }
 
-  Future<void> _confirmReset(BuildContext context, WidgetRef ref,
-      AppStore store, Strings s) async {
+  Future<void> _confirmReset(
+    BuildContext context,
+    WidgetRef ref,
+    AppStore store,
+    Strings s,
+  ) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -228,11 +252,13 @@ class SettingsPage extends ConsumerWidget {
         content: Text(s.resetConfirm),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(s.cancel)),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(s.cancel),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(s.reset)),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(s.reset),
+          ),
         ],
       ),
     );

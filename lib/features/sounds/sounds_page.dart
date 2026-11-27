@@ -135,13 +135,17 @@ class _SoundTile extends ConsumerWidget {
               else
                 Icon(def.icon, size: 30, color: def.color),
               const SizedBox(height: 10),
-              Text(
-                def.nameOf(s),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    def.nameOf(s),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 2),

@@ -95,7 +95,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodyLarge
-                                    ?.copyWith(color: Colors.white70)),
+                                    ?.copyWith(color: AppColors.onNightBody)),
                           ],
                         ),
                       );
@@ -114,7 +114,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         decoration: BoxDecoration(
                           color: i == _page
                               ? AppColors.accent
-                              : Colors.white24,
+                              : const Color(0xFF8E97C0),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
