@@ -1,3 +1,4 @@
+import '../../core/update/app_update_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,6 +22,15 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
   SoundCategory? _category; // null = all
   bool _favorites = false;
   String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    // Remote update check once the home screen is mounted.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AppUpdateService.instance.checkForUpdates(context);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

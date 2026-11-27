@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/audio/audio_engine.dart';
 import 'core/config/app_config.dart';
+import 'core/firebase/firebase_service.dart';
 import 'core/pro/pro_store.dart';
 import 'core/reminder/bedtime_reminder.dart';
 import 'core/reminder/wake_alarm.dart';
@@ -14,6 +15,7 @@ import 'core/store/app_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await FirebaseService.init();
 
   // Background audio with a media notification (screen-off playback).
   await JustAudioBackground.init(
