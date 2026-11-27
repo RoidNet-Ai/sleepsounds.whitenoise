@@ -364,6 +364,36 @@ class EsStrings extends EnStrings {
   }
 
   @override
+  String get soundTinRoofRain => 'Lluvia en techo de chapa';
+
+  @override
+  String get soundWindowRain => 'Lluvia en la ventana';
+
+  @override
+  String get soundSoftSurf => 'Oleaje suave';
+
+  @override
+  String get soundMountainRiver => 'Río de montaña';
+
+  @override
+  String get soundSnowWind => 'Viento de nieve';
+
+  @override
+  String get soundCampfire => 'Fogata';
+
+  @override
+  String get soundSpaceHum => 'Zumbido espacial';
+
+  @override
+  String get soundShower => 'Ducha';
+
+  @override
+  String get soundUnderwater => 'Bajo el agua';
+
+  @override
+  String get soundCaveDrips => 'Goteo en la cueva';
+
+  @override
   String get autoRenewNote => 'Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu cuenta de la tienda. El pago se carga a tu cuenta de la tienda al confirmar.';
   @override
   String get reasonSound => 'Este sonido forma parte de Pro.';

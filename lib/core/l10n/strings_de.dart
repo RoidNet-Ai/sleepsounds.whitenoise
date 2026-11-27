@@ -364,6 +364,36 @@ class DeStrings extends EnStrings {
   }
 
   @override
+  String get soundTinRoofRain => 'Regen auf Blechdach';
+
+  @override
+  String get soundWindowRain => 'Regen am Fenster';
+
+  @override
+  String get soundSoftSurf => 'Sanfte Brandung';
+
+  @override
+  String get soundMountainRiver => 'Bergfluss';
+
+  @override
+  String get soundSnowWind => 'Schneewind';
+
+  @override
+  String get soundCampfire => 'Lagerfeuer';
+
+  @override
+  String get soundSpaceHum => 'Weltraumbrummen';
+
+  @override
+  String get soundShower => 'Dusche';
+
+  @override
+  String get soundUnderwater => 'Unterwasser';
+
+  @override
+  String get soundCaveDrips => 'Tropfsteinhöhle';
+
+  @override
   String get autoRenewNote => 'Abos verlängern sich automatisch, bis du sie in den Einstellungen deines Store-Kontos kündigst. Die Zahlung wird bei Bestätigung deinem Store-Konto belastet.';
   @override
   String get reasonSound => 'Dieser Sound gehört zu Pro.';

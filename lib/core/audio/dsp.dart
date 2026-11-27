@@ -82,24 +82,41 @@ class BrownNoiseGenerator extends SoundGenerator {
 
 /// Gentle rain: shaped broadband noise with random droplet transients.
 class RainGenerator extends SoundGenerator {
-  RainGenerator({this.heavy = false});
+  RainGenerator({
+    this.heavy = false,
+    this.lpHz = 2800,
+    this.hpHz = 250,
+    this.dropChance,
+    this.dropDecay = 0.9965,
+    this.dropHpHz = 3000,
+    this.bodyGain,
+    this.dropGain,
+  });
   final bool heavy;
-  final _lp = OnePoleLowPass(2800);
-  final _hp = OnePoleHighPass(250);
+  final double lpHz;
+  final double hpHz;
+  final double? dropChance;
+  final double dropDecay;
+  final double dropHpHz;
+  final double? bodyGain;
+  final double? dropGain;
+  late final _lp = OnePoleLowPass(lpHz);
+  late final _hp = OnePoleHighPass(hpHz);
   double _drop = 0; // current droplet envelope
-  final _dropBp = OnePoleHighPass(3000);
+  late final _dropBp = OnePoleHighPass(dropHpHz);
 
   @override
   void render(List<double> out, int frames, Random random) {
-    final dropChance = heavy ? 0.004 : 0.0016;
-    final body = heavy ? 1.15 : 0.8;
+    final chance = dropChance ?? (heavy ? 0.004 : 0.0016);
+    final body = bodyGain ?? (heavy ? 1.15 : 0.8);
+    final dg = dropGain ?? (heavy ? 0.9 : 0.7);
     for (var i = 0; i < frames; i++) {
       final w = random.nextDouble() * 2 - 1;
       var s = _hp.next(_lp.next(w)) * 2.4 * body;
       // Droplet: short bright tick with fast decay.
-      if (random.nextDouble() < dropChance) _drop = 0.5 + random.nextDouble() * 0.5;
-      _drop *= 0.9965;
-      s += _dropBp.next(_drop * (random.nextDouble() * 2 - 1)) * (heavy ? 0.9 : 0.7);
+      if (random.nextDouble() < chance) _drop = 0.5 + random.nextDouble() * 0.5;
+      _drop *= dropDecay;
+      s += _dropBp.next(_drop * (random.nextDouble() * 2 - 1)) * dg;
       out[i] = s.clamp(-1.0, 1.0);
     }
   }
@@ -212,9 +229,15 @@ class WaterfallGenerator extends SoundGenerator {
 
 /// Wind: brown-ish noise through a slowly wandering low-pass with gusts.
 class WindGenerator extends SoundGenerator {
-  final _lp = OnePoleLowPass(600);
+  WindGenerator({this.baseHz = 250, this.rangeHz = 700, this.gustHz = 0.07,
+      this.level = 1.5});
+  final double baseHz;
+  final double rangeHz;
+  final double gustHz;
+  final double level;
+  late final _lp = OnePoleLowPass(baseHz + rangeHz);
   double _gustPhase = 0;
-  final double _gustRate = 2 * pi * 0.07 / kSampleRate;
+  late final double _gustRate = 2 * pi * gustHz / kSampleRate;
   double _y = 0;
 
   @override
@@ -223,10 +246,10 @@ class WindGenerator extends SoundGenerator {
       _gustPhase += _gustRate * (0.6 + random.nextDouble() * 0.8);
       if (_gustPhase > 2 * pi) _gustPhase -= 2 * pi;
       final gust = 0.45 + 0.55 * (0.5 + 0.5 * sin(_gustPhase));
-      _lp.cutoff = 250 + 700 * gust;
+      _lp.cutoff = baseHz + rangeHz * gust;
       final w = random.nextDouble() * 2 - 1;
       _y = (_y + 0.03 * w) / 1.03;
-      out[i] = (_lp.next(_y * 8) * gust * 1.5).clamp(-1.0, 1.0);
+      out[i] = (_lp.next(_y * 8) * gust * level).clamp(-1.0, 1.0);
     }
   }
 }
@@ -266,7 +289,13 @@ class CricketsGenerator extends SoundGenerator {
 
 /// Fireplace: warm low rumble with random bright crackles.
 class FireplaceGenerator extends SoundGenerator {
-  final _lp = OnePoleLowPass(500);
+  FireplaceGenerator({this.lowHz = 500, this.crackleChance = 0.0007,
+      this.crackleGain = 0.8, this.bodyGain = 2.6});
+  final double lowHz;
+  final double crackleChance;
+  final double crackleGain;
+  final double bodyGain;
+  late final _lp = OnePoleLowPass(lowHz);
   final _crackleBp = OnePoleHighPass(1800);
   double _crackle = 0;
 
@@ -274,12 +303,12 @@ class FireplaceGenerator extends SoundGenerator {
   void render(List<double> out, int frames, Random random) {
     for (var i = 0; i < frames; i++) {
       final w = random.nextDouble() * 2 - 1;
-      var s = _lp.next(w) * 2.6;
-      if (random.nextDouble() < 0.0007) {
+      var s = _lp.next(w) * bodyGain;
+      if (random.nextDouble() < crackleChance) {
         _crackle = 0.4 + random.nextDouble() * 0.6;
       }
       _crackle *= 0.9955;
-      s += _crackleBp.next(_crackle * (random.nextDouble() * 2 - 1)) * 0.8;
+      s += _crackleBp.next(_crackle * (random.nextDouble() * 2 - 1)) * crackleGain;
       out[i] = s.clamp(-1.0, 1.0);
     }
   }
@@ -573,6 +602,91 @@ class HeartbeatGenerator extends SoundGenerator {
       final beat = (sin(_phase) * 0.7 + _lp.next(w) * 2.0) * env;
       final bed = _bed.next(w) * 0.5;
       out[i] = (beat * 0.9 + bed * 0.4).clamp(-1.0, 1.0);
+    }
+  }
+}
+
+
+/// Deep space hum: slowly beating low sine drone over a dark noise bed.
+class SpaceHumGenerator extends SoundGenerator {
+  static const _freqs = [55.0, 82.6, 110.3, 164.9];
+  final _ph = [0.0, 0.0, 0.0, 0.0];
+  double _am = 0;
+  final _lp = OnePoleLowPass(180);
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      _am += 2 * pi * 0.045 / kSampleRate;
+      if (_am > 2 * pi) _am -= 2 * pi;
+      final swell = 0.75 + 0.25 * sin(_am);
+      var s = 0.0;
+      for (var k = 0; k < _freqs.length; k++) {
+        _ph[k] += 2 * pi * _freqs[k] * (1 + 0.0015 * (k - 1.5)) / kSampleRate;
+        if (_ph[k] > 2 * pi) _ph[k] -= 2 * pi;
+        s += sin(_ph[k]) * (0.30 / (1 + k * 0.6));
+      }
+      final bed = _lp.next(random.nextDouble() * 2 - 1) * 1.1;
+      out[i] = ((s + bed) * swell).clamp(-1.0, 1.0);
+    }
+  }
+}
+
+/// Underwater: muffled low-passed noise with occasional rising bubbles.
+class UnderwaterGenerator extends SoundGenerator {
+  final _lp = OnePoleLowPass(260);
+  final _lp2 = OnePoleLowPass(260);
+  double _bubble = 0;
+  double _bubFreq = 500;
+  double _bubPhase = 0;
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      final w = random.nextDouble() * 2 - 1;
+      var s = _lp2.next(_lp.next(w)) * 7.5;
+      if (_bubble < 0.001 && random.nextDouble() < 0.00004) {
+        _bubble = 0.5 + random.nextDouble() * 0.4;
+        _bubFreq = 350 + random.nextDouble() * 500;
+      }
+      if (_bubble > 0.001) {
+        _bubFreq *= 1.00004; // rises as the bubble shrinks
+        _bubPhase += 2 * pi * _bubFreq / kSampleRate;
+        if (_bubPhase > 2 * pi) _bubPhase -= 2 * pi;
+        s += sin(_bubPhase) * _bubble * 0.22;
+        _bubble *= 0.9994;
+      }
+      out[i] = s.clamp(-1.0, 1.0);
+    }
+  }
+}
+
+/// Cave drips: sparse resonant drops over a very quiet damp rumble.
+class CaveDripsGenerator extends SoundGenerator {
+  final _lp = OnePoleLowPass(220);
+  double _env = 0;
+  double _freq = 1200;
+  double _phase = 0;
+  double _echo = 0;
+  final _echoBuf = List<double>.filled(14000, 0);
+  int _ei = 0;
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      if (_env < 0.002 && random.nextDouble() < 0.00009) {
+        _env = 0.6 + random.nextDouble() * 0.4;
+        _freq = 900 + random.nextDouble() * 1100;
+      }
+      _phase += 2 * pi * _freq / kSampleRate;
+      if (_phase > 2 * pi) _phase -= 2 * pi;
+      final drop = sin(_phase) * _env;
+      _env *= 0.9992;
+      _echo = _echoBuf[_ei];
+      _echoBuf[_ei] = (drop + _echo * 0.45);
+      _ei = (_ei + 1) % _echoBuf.length;
+      final bed = _lp.next(random.nextDouble() * 2 - 1) * 0.9;
+      out[i] = (bed + drop * 0.45 + _echo * 0.3).clamp(-1.0, 1.0);
     }
   }
 }

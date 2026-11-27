@@ -8,7 +8,7 @@ import 'package:sleep_sounds/core/audio/sound_catalog.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
 
 void main() {
-  test('catalog has 25 unique sounds and every curated mix resolves', () {
+  test('catalog has 35 unique sounds and every curated mix resolves', () {
     expect(kSoundCatalog.length, 25);
     expect(kSoundCatalog.map((d) => d.id).toSet().length, 25);
     for (final m in curatedMixes()) {

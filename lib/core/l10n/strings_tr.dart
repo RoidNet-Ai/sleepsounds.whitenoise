@@ -364,6 +364,36 @@ class TrStrings extends EnStrings {
   }
 
   @override
+  String get soundTinRoofRain => 'Teneke Çatıda Yağmur';
+
+  @override
+  String get soundWindowRain => 'Camda Yağmur';
+
+  @override
+  String get soundSoftSurf => 'Hafif Dalgalar';
+
+  @override
+  String get soundMountainRiver => 'Dağ Nehri';
+
+  @override
+  String get soundSnowWind => 'Karlı Rüzgâr';
+
+  @override
+  String get soundCampfire => 'Kamp Ateşi';
+
+  @override
+  String get soundSpaceHum => 'Derin Uzay Uğultusu';
+
+  @override
+  String get soundShower => 'Duş';
+
+  @override
+  String get soundUnderwater => 'Su Altı';
+
+  @override
+  String get soundCaveDrips => 'Mağara Damlaları';
+
+  @override
   String get autoRenewNote => 'Abonelikler, mağaza hesabı ayarlarından iptal etmediğin sürece otomatik yenilenir. Onayladığında ödeme mağaza hesabından tahsil edilir.';
   @override
   String get reasonSound => 'Bu ses Pro\'ya dahildir.';

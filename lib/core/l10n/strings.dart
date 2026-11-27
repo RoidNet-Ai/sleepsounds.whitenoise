@@ -180,6 +180,17 @@ abstract class Strings {
   String get tryAgain;
   String get closeLabel;
   String get autoRenewNote;
+  String get soundTinRoofRain;
+  String get soundWindowRain;
+  String get soundSoftSurf;
+  String get soundMountainRiver;
+  String get soundSnowWind;
+  String get soundCampfire;
+  String get soundSpaceHum;
+  String get soundShower;
+  String get soundUnderwater;
+  String get soundCaveDrips;
+
   String get statsTitle;
   String get statsWeek;
   String get statsNights;
@@ -587,6 +598,36 @@ class EnStrings extends Strings {
     final m = minutes % 60;
     return "${h > 0 ? '$h h ' : ''}$m min";
   }
+
+  @override
+  String get soundTinRoofRain => 'Rain on Tin Roof';
+
+  @override
+  String get soundWindowRain => 'Rain on Window';
+
+  @override
+  String get soundSoftSurf => 'Soft Surf';
+
+  @override
+  String get soundMountainRiver => 'Mountain River';
+
+  @override
+  String get soundSnowWind => 'Snow Wind';
+
+  @override
+  String get soundCampfire => 'Campfire';
+
+  @override
+  String get soundSpaceHum => 'Deep Space Hum';
+
+  @override
+  String get soundShower => 'Shower';
+
+  @override
+  String get soundUnderwater => 'Underwater';
+
+  @override
+  String get soundCaveDrips => 'Cave Drips';
 
   @override
   String get autoRenewNote => 'Subscriptions renew automatically until you cancel them in your store account settings. Payment is charged to your store account when you confirm.';
@@ -1010,6 +1051,36 @@ class ArStrings extends Strings {
     final m = minutes % 60;
     return "${h > 0 ? '$h س ' : ''}$m د";
   }
+
+  @override
+  String get soundTinRoofRain => 'مطر على سقف معدني';
+
+  @override
+  String get soundWindowRain => 'مطر على النافذة';
+
+  @override
+  String get soundSoftSurf => 'موج هادئ';
+
+  @override
+  String get soundMountainRiver => 'نهر جبلي';
+
+  @override
+  String get soundSnowWind => 'رياح الثلج';
+
+  @override
+  String get soundCampfire => 'نار المخيم';
+
+  @override
+  String get soundSpaceHum => 'طنين الفضاء العميق';
+
+  @override
+  String get soundShower => 'دش الاستحمام';
+
+  @override
+  String get soundUnderwater => 'تحت الماء';
+
+  @override
+  String get soundCaveDrips => 'قطرات الكهف';
 
   @override
   String get autoRenewNote => 'تتجدد الاشتراكات تلقائيًا حتى تلغيها من إعدادات حسابك في المتجر. يُخصم المبلغ من حسابك في المتجر عند التأكيد.';

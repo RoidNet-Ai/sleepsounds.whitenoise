@@ -364,6 +364,36 @@ class FrStrings extends EnStrings {
   }
 
   @override
+  String get soundTinRoofRain => 'Pluie sur toit de tôle';
+
+  @override
+  String get soundWindowRain => 'Pluie sur la vitre';
+
+  @override
+  String get soundSoftSurf => 'Ressac doux';
+
+  @override
+  String get soundMountainRiver => 'Rivière de montagne';
+
+  @override
+  String get soundSnowWind => 'Vent de neige';
+
+  @override
+  String get soundCampfire => 'Feu de camp';
+
+  @override
+  String get soundSpaceHum => 'Bourdonnement spatial';
+
+  @override
+  String get soundShower => 'Douche';
+
+  @override
+  String get soundUnderwater => 'Sous l’eau';
+
+  @override
+  String get soundCaveDrips => 'Gouttes de grotte';
+
+  @override
   String get autoRenewNote => 'Les abonnements se renouvellent automatiquement jusqu’à leur annulation dans les réglages de votre compte store. Le paiement est débité sur votre compte store à la confirmation.';
   @override
   String get reasonSound => 'Ce son fait partie de Pro.';
