@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/audio/audio_engine.dart';
 import '../../core/config/app_config.dart';
+import '../../core/ads/ad_service.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/reminder/bedtime_reminder.dart';
 import '../../core/store/app_store.dart';
@@ -211,6 +212,19 @@ class SettingsPage extends ConsumerWidget {
                     leading: const Icon(Icons.privacy_tip_outlined),
                     title: Text(s.privacyPolicy),
                     onTap: () => _open(AppConfig.privacyPolicyUrl),
+                  ),
+                  FutureBuilder<bool>(
+                    future: AdService.privacyOptionsRequired,
+                    builder: (context, snap) => snap.data == true
+                        ? Column(children: [
+                            const Divider(height: 1, indent: 16, endIndent: 16),
+                            ListTile(
+                              leading: const Icon(Icons.ads_click),
+                              title: Text(s.adPrivacyOptions),
+                              onTap: AdService.showPrivacyOptions,
+                            ),
+                          ])
+                        : const SizedBox.shrink(),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(

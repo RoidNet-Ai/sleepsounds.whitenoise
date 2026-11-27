@@ -121,6 +121,7 @@ abstract class Strings {
   String get feedback;
   String get feedbackSubject;
   String get privacyPolicy;
+  String get adPrivacyOptions;
   String get termsOfUse;
   String get ourApps;
   String get aboutApp;
@@ -355,6 +356,8 @@ class EnStrings extends Strings {
   String get feedbackSubject => 'Sleep Sounds feedback';
   @override
   String get privacyPolicy => 'Privacy policy';
+  @override
+  String get adPrivacyOptions => 'Ad privacy options';
   @override
   String get termsOfUse => 'Terms of use';
   @override
@@ -599,6 +602,8 @@ class ArStrings extends Strings {
   String get feedbackSubject => 'ملاحظات تطبيق أصوات النوم';
   @override
   String get privacyPolicy => 'سياسة الخصوصية';
+  @override
+  String get adPrivacyOptions => 'خيارات خصوصية الإعلانات';
   @override
   String get termsOfUse => 'شروط الاستخدام';
   @override

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/ads/banner_ad_widget.dart';
 import 'core/l10n/strings.dart';
 import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
@@ -122,6 +123,7 @@ class _ShellState extends ConsumerState<_Shell> {
             children: [
               Expanded(child: shell),
               const NowPlayingBar(),
+              const Center(child: BannerAdWidget()),
             ],
           ),
         bottomNavigationBar: NavigationBar(

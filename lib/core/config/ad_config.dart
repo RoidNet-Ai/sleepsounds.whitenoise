@@ -1,40 +1,34 @@
 import 'dart:io';
 
-/// Unified ad configuration (hook points only; ads are disabled until the
-/// owner wires his own AdMob/HMS ids - see AppConfig.adsEnabled).
+import 'package:flutter/foundation.dart';
+
+/// AdMob configuration. Only the formats the app uses are listed: banner
+/// (bottom of the main screens) and app open (cold start / return).
+/// Release builds use the real ids; debug and profile builds use Google's
+/// test ids so development never produces invalid traffic.
 class AdConfig {
-  // AdMob App IDs
-  static const String admobAppIdAndroid = '';
-  static const String admobAppIdIos = '';
+  // AdMob App IDs (also set in AndroidManifest.xml / Info.plist)
+  static const String admobAppIdAndroid = 'ca-app-pub-1953373847953177~7316928710';
+  static const String admobAppIdIos = 'ca-app-pub-1953373847953177~9727469639';
 
-  // AdMob Android ad unit IDs
-  static const String bannerAndroid = '';
-  static const String interstitialAndroid = '';
-  static const String rewardedAndroid = '';
-  static const String appOpenAndroid = '';
+  // Real ad unit IDs
+  static const String bannerAndroid = 'ca-app-pub-1953373847953177/8687005650';
+  static const String appOpenAndroid = 'ca-app-pub-1953373847953177/7970313649';
+  static const String bannerIos = 'ca-app-pub-1953373847953177/4031068639';
+  static const String appOpenIos = 'ca-app-pub-1953373847953177/3106220963';
 
-  // AdMob iOS ad unit IDs
-  static const String bannerIos = '';
-  static const String interstitialIos = '';
-  static const String rewardedIos = '';
-  static const String appOpenIos = '';
+  // Google test ad unit IDs (debug / profile)
+  static const String _testBannerAndroid = 'ca-app-pub-3940256099942544/6300978111';
+  static const String _testAppOpenAndroid = 'ca-app-pub-3940256099942544/9257395921';
+  static const String _testBannerIos = 'ca-app-pub-3940256099942544/2934735716';
+  static const String _testAppOpenIos = 'ca-app-pub-3940256099942544/5575463023';
 
-  // Huawei HMS (Petal Ads) slots (only used for non-GMS devices)
-  static const String bannerHuawei = '';
-  static const String interstitialHuawei = '';
-  static const String rewardedHuawei = '';
-  static const String appOpenHuawei = '';
+  // Target audience & content rating
 
-  // Target audience & content rating (COPPA/GDPR-K)
-  static const bool tagForChildDirectedTreatment = false;
-  static const String maxAdContentRating = 'G';
-
-  static String get bannerAdUnitId =>
-      Platform.isAndroid ? bannerAndroid : bannerIos;
-  static String get interstitialAdUnitId =>
-      Platform.isAndroid ? interstitialAndroid : interstitialIos;
-  static String get rewardedAdUnitId =>
-      Platform.isAndroid ? rewardedAndroid : rewardedIos;
-  static String get appOpenAdUnitId =>
-      Platform.isAndroid ? appOpenAndroid : appOpenIos;
+  static String get bannerAdUnitId => kReleaseMode
+      ? (Platform.isAndroid ? bannerAndroid : bannerIos)
+      : (Platform.isAndroid ? _testBannerAndroid : _testBannerIos);
+  static String get appOpenAdUnitId => kReleaseMode
+      ? (Platform.isAndroid ? appOpenAndroid : appOpenIos)
+      : (Platform.isAndroid ? _testAppOpenAndroid : _testAppOpenIos);
 }
