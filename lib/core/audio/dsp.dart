@@ -425,22 +425,21 @@ List<double> renderSeamlessStereoLoop({
   genL.render(left, frames, rngL);
   genR.render(right, frames, rngR);
 
-  // out has length frames - fadeFrames; the last fadeFrames of the output
-  // blend the tail of the render into its own head, so when the player wraps
-  // to sample 0 the waveform continues smoothly.
+  // Circular crossfade. The loop is [outFrames] long. Its first fadeFrames
+  // blend the render's extra tail (which continues the last output sample)
+  // into the render's own samples, so the wrap from the last sample to the
+  // first one is as smooth as any two neighbouring samples, even for
+  // low-passed sounds where a jump would be an audible click.
   final out = List<double>.filled(outFrames * 2, 0);
   for (var i = 0; i < outFrames; i++) {
     out[i * 2] = left[i];
     out[i * 2 + 1] = right[i];
   }
-  // Overwrite the output's last fadeFrames with the tail-to-head blend.
   for (var j = 0; j < fadeFrames; j++) {
     final t = j / fadeFrames;
     final tailIndex = outFrames + j; // within [frames - fade, frames)
-    final headIndex = j;
-    final i = outFrames - fadeFrames + j;
-    out[i * 2] = left[tailIndex] * (1 - t) + left[headIndex] * t;
-    out[i * 2 + 1] = right[tailIndex] * (1 - t) + right[headIndex] * t;
+    out[j * 2] = left[tailIndex] * (1 - t) + left[j] * t;
+    out[j * 2 + 1] = right[tailIndex] * (1 - t) + right[j] * t;
   }
   return out;
 }
