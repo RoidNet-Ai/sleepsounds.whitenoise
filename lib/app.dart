@@ -11,6 +11,8 @@ import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
 import 'features/mixes/mixes_page.dart';
 import 'features/onboarding/onboarding_page.dart';
+import 'features/paywall/paywall_page.dart';
+import 'core/pro/pro_store.dart';
 import 'features/settings/settings_page.dart';
 import 'features/sounds/sounds_page.dart';
 import 'features/splash/splash_page.dart';
@@ -24,11 +26,19 @@ Locale effectiveLocale(AppState app) {
   return device == 'ar' ? const Locale('ar') : const Locale('en');
 }
 
-class SleepSoundsApp extends ConsumerWidget {
+class SleepSoundsApp extends ConsumerStatefulWidget {
   const SleepSoundsApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SleepSoundsApp> createState() => _SleepSoundsAppState();
+}
+
+class _SleepSoundsAppState extends ConsumerState<SleepSoundsApp> {
+  // One router for the app's lifetime so state changes never reset navigation.
+  late final GoRouter router = _buildRouter();
+
+  @override
+  Widget build(BuildContext context) {
     final app = ref.watch(appProvider);
     final locale = effectiveLocale(app);
     final mode = switch (app.themeCode) {
@@ -36,9 +46,35 @@ class SleepSoundsApp extends ConsumerWidget {
       'dark' => ThemeMode.dark,
       _ => ThemeMode.system,
     };
-    final router = GoRouter(
+    return ProviderScope(
+      overrides: [
+        stringsProvider
+            .overrideWithValue(stringsFor(locale.languageCode)),
+      ],
+      child: MaterialApp.router(
+        routerConfig: router,
+        title: stringsFor(locale.languageCode).appName,
+        debugShowCheckedModeBanner: false,
+        locale: locale,
+        supportedLocales: const [Locale('en'), Locale('ar')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        theme: AppTheme.build(Brightness.light),
+        darkTheme: AppTheme.build(Brightness.dark),
+        themeMode: mode,
+      ),
+    );
+  }
+
+  GoRouter _buildRouter() {
+    return GoRouter(
       initialLocation: '/splash',
       routes: [
+        GoRoute(
+            path: '/paywall',
+            builder: (_, state) => PaywallPage(
+                args: state.extra is PaywallArgs
+                    ? state.extra as PaywallArgs
+                    : const PaywallArgs())),
         GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
         GoRoute(
             path: '/onboarding', builder: (_, _) => const OnboardingPage()),
@@ -60,23 +96,6 @@ class SleepSoundsApp extends ConsumerWidget {
         ),
       ],
     );
-    return ProviderScope(
-      overrides: [
-        stringsProvider
-            .overrideWithValue(stringsFor(locale.languageCode)),
-      ],
-      child: MaterialApp.router(
-        routerConfig: router,
-        title: stringsFor(locale.languageCode).appName,
-        debugShowCheckedModeBanner: false,
-        locale: locale,
-        supportedLocales: const [Locale('en'), Locale('ar')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        theme: AppTheme.build(Brightness.light),
-        darkTheme: AppTheme.build(Brightness.dark),
-        themeMode: mode,
-      ),
-    );
   }
 }
 
@@ -95,6 +114,12 @@ class _ShellState extends ConsumerState<_Shell> {
   Widget build(BuildContext context) {
     final s = ref.watch(stringsProvider);
     final shell = widget.shell;
+    ref.listen<ProState>(proProvider, (prev, next) {
+      if (next.sessionPaywallPending && !(prev?.sessionPaywallPending ?? false)) {
+        ref.read(proProvider.notifier).sessionPaywallConsumed();
+        showPaywall(context, reason: PaywallReason.session);
+      }
+    });
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {

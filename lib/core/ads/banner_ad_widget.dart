@@ -1,18 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../config/ad_config.dart';
+import '../pro/pro_store.dart';
 import 'ad_service.dart';
 
 /// Anchored adaptive banner. Collapses to zero height until an ad has loaded.
-class BannerAdWidget extends StatefulWidget {
+class BannerAdWidget extends ConsumerStatefulWidget {
   const BannerAdWidget({super.key});
 
   @override
-  State<BannerAdWidget> createState() => _BannerAdWidgetState();
+  ConsumerState<BannerAdWidget> createState() => _BannerAdWidgetState();
 }
 
-class _BannerAdWidgetState extends State<BannerAdWidget> {
+class _BannerAdWidgetState extends ConsumerState<BannerAdWidget> {
   BannerAd? _ad;
   bool _loaded = false;
   int _retry = 2;
@@ -65,6 +68,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
+    if (ref.watch(proProvider).isPro) return const SizedBox.shrink();
     if (!_loaded || ad == null) return const SizedBox.shrink();
     return SizedBox(
       width: ad.size.width.toDouble(),

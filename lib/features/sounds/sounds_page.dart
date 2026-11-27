@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/audio/audio_engine.dart';
 import '../../core/audio/sound_catalog.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/pro/pro_store.dart';
+import '../paywall/paywall_page.dart';
 import '../../core/store/app_store.dart';
 import '../night/night_clock_page.dart';
 
@@ -140,6 +142,7 @@ class _SoundTile extends ConsumerWidget {
     final active = mixer.volumes.containsKey(def.id);
     final preparing = mixer.preparing.contains(def.id);
     final fav = ref.watch(appProvider).favoriteSounds.contains(def.id);
+    final locked = !ref.watch(proProvider).soundUnlocked(def.id);
 
     return Card(
       color: active
@@ -153,7 +156,20 @@ class _SoundTile extends ConsumerWidget {
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: () => ref.read(mixerProvider.notifier).toggleSound(def.id),
+        onTap: () {
+          final pro = ref.read(proProvider);
+          if (!pro.soundUnlocked(def.id)) {
+            showPaywall(context, reason: PaywallReason.sound);
+            return;
+          }
+          final m = ref.read(mixerProvider.notifier);
+          // Free plan plays one sound at a time: a new tap replaces it.
+          if (pro.gated && !active && mixer.volumes.isNotEmpty) {
+            m.stopAll().then((_) => m.toggleSound(def.id));
+            return;
+          }
+          m.toggleSound(def.id);
+        },
         onLongPress: () =>
             ref.read(appProvider.notifier).toggleFavoriteSound(def.id),
         child: Padding(
@@ -169,6 +185,8 @@ class _SoundTile extends ConsumerWidget {
                         strokeWidth: 2.4, color: def.color))
               else if (active)
                 _PlayingBars(color: def.color)
+              else if (locked)
+                Icon(Icons.lock_outline, size: 30, color: theme.colorScheme.onSurfaceVariant)
               else
                 Icon(def.icon, size: 30, color: def.color),
               const SizedBox(height: 10),
@@ -189,7 +207,9 @@ class _SoundTile extends ConsumerWidget {
               Text(
                 preparing
                     ? s.preparing
-                    : (active ? '${(mixer.volumes[def.id]! * 100).round()}%' : s.tapToPlay),
+                    : (active
+                        ? '${(mixer.volumes[def.id]! * 100).round()}%'
+                        : (locked ? s.proBadge : s.tapToPlay)),
                 style: theme.textTheme.labelSmall
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
               ),

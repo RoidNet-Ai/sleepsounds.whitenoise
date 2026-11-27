@@ -1,10 +1,46 @@
-/// Unified in-app-purchase configuration (hook points only; IAP is disabled
-/// until the owner creates products in Play Console - see AppConfig.iapEnabled).
+/// In-app purchase configuration (RevenueCat). Nothing is created in the
+/// stores or RevenueCat from this file; it only names what the app expects.
+///
+/// Gating is OFF until a RevenueCat public SDK key is supplied at build time
+/// (--dart-define=RC_KEY_ANDROID=... / RC_KEY_IOS=...). Without a key the app
+/// behaves as fully unlocked, so a build can never ship locked with no way to
+/// buy.
 class IAPConfig {
-  static const String monthlyId = 'sleepsounds.monthly';
-  static const String yearlyId = 'sleepsounds.yearly';
+  static const String rcKeyAndroid =
+      String.fromEnvironment('RC_KEY_ANDROID', defaultValue: '');
+  static const String rcKeyIos =
+      String.fromEnvironment('RC_KEY_IOS', defaultValue: '');
 
-  static const Set<String> allProductIds = {monthlyId, yearlyId};
+  /// RevenueCat entitlement that unlocks Pro.
+  static const String entitlementId = 'pro';
 
-  static const String premiumStatusKey = 'is_premium';
+  /// Store product ids to create later as com.roidnet.APP.PRODUCT.
+  /// Offerings are fetched dynamically, so ids and prices can change in the
+  /// stores/RevenueCat without an app update.
+  static const String weeklyId = 'com.roidnet.sleepsounds.pro_weekly';
+  static const String monthlyId = 'com.roidnet.sleepsounds.pro_monthly';
+  static const String yearlyId = 'com.roidnet.sleepsounds.pro_yearly';
+  static const String lifetimeId = 'com.roidnet.sleepsounds.pro_lifetime';
+
+  /// RevenueCat offering id holding the discounted one-time welcome plan.
+  static const String welcomeOfferingId = 'welcome';
+  static const String welcomeShownKey = 'welcome_offer_shown';
+  static const String goalKey = 'sleep_goal';
+
+  static const String premiumStatusKey = 'is_pro';
+  static const String sessionPaywallShownKey = 'session_paywall_shown';
+
+  /// Sounds available without Pro.
+  static const Set<String> freeSoundIds = {
+    'white_noise',
+    'pink_noise',
+    'brown_noise',
+    'rain',
+    'ocean',
+    'wind',
+    'fan',
+  };
+
+  /// Minimum play time (seconds) that counts as a first sleep session.
+  static const int sessionSeconds = 60;
 }

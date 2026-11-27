@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app.dart';
 import 'core/audio/audio_engine.dart';
 import 'core/config/app_config.dart';
+import 'core/pro/pro_store.dart';
 import 'core/store/app_store.dart';
 
 Future<void> main() async {
@@ -31,8 +32,14 @@ Future<void> main() async {
     });
   }
 
-  runApp(ProviderScope(
+  final container = ProviderContainer(
     overrides: [prefsProvider.overrideWithValue(prefs)],
+  );
+  // Purchases init is quiet and safe without a key; ads follow consent.
+  container.read(proProvider.notifier).init();
+
+  runApp(UncontrolledProviderScope(
+    container: container,
     child: const SleepSoundsApp(),
   ));
 }

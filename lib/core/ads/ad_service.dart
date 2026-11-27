@@ -14,6 +14,9 @@ import '../config/app_config.dart';
 class AdService {
   static Future<void>? _initFuture;
   static bool _canRequest = false;
+
+  /// True while the user has Pro: no ad is requested, shown or kept.
+  static bool proActive = false;
   static bool _showing = false;
   static AppOpenAd? _appOpen;
   static DateTime? _appOpenLoaded;
@@ -25,7 +28,7 @@ class AdService {
 
   static bool get supported =>
       AppConfig.adsEnabled && !kIsWeb && (Platform.isAndroid || Platform.isIOS);
-  static bool get canRequestAds => _canRequest;
+  static bool get canRequestAds => _canRequest && !proActive;
 
   static Future<void> init() {
     if (!supported) return Future.value();
@@ -107,7 +110,7 @@ class AdService {
 
   static void showAppOpen() {
     final ad = _appOpen;
-    if (ad == null || _showing) return;
+    if (ad == null || _showing || proActive) return;
     if (_appOpenLoaded != null &&
         DateTime.now().difference(_appOpenLoaded!) > const Duration(hours: 4)) {
       ad.dispose();

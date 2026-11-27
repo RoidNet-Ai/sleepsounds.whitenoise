@@ -77,6 +77,36 @@ class BedtimeReminder {
     }
   }
 
+  /// One-off notification [after] from now (used for the trial-end reminder).
+  static Future<void> scheduleOnce(
+    Duration after, {
+    required String title,
+    required String body,
+  }) async {
+    try {
+      await _init();
+      final at = tz.TZDateTime.now(tz.local).add(after);
+      await _plugin.zonedSchedule(
+        id: 4102,
+        title: title,
+        body: body,
+        scheduledDate: at,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'trial_reminder',
+            'Trial reminder',
+            channelDescription: 'Reminder before a free trial ends',
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+          ),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    } catch (e) {
+      debugPrint('one-off reminder failed: $e');
+    }
+  }
+
   static Future<void> cancel() async {
     try {
       await _init();

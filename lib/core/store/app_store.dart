@@ -117,6 +117,7 @@ class AppState {
     this.favoriteSounds = const [],
     this.favoriteMixes = const [],
     this.reminderMinutes,
+    this.goal,
   });
 
   final bool onboarded;
@@ -129,6 +130,9 @@ class AppState {
 
   /// Bedtime reminder as minutes after midnight, null = off.
   final int? reminderMinutes;
+
+  /// Onboarding sleep goal: fall_asleep | stay_asleep | block_noise | baby | focus.
+  final String? goal;
 
   static const initial = AppState(
     onboarded: false,
@@ -147,6 +151,7 @@ class AppState {
     List<String>? favoriteSounds,
     List<String>? favoriteMixes,
     int? Function()? reminderMinutes,
+    String? goal,
   }) =>
       AppState(
         onboarded: onboarded ?? this.onboarded,
@@ -158,6 +163,7 @@ class AppState {
         favoriteMixes: favoriteMixes ?? this.favoriteMixes,
         reminderMinutes:
             reminderMinutes != null ? reminderMinutes() : this.reminderMinutes,
+        goal: goal ?? this.goal,
       );
 }
 
@@ -170,6 +176,7 @@ class AppStore extends Notifier<AppState> {
   static const _kFavSounds = 'favoriteSounds';
   static const _kFavMixes = 'favoriteMixes';
   static const _kReminder = 'reminderMinutes';
+  static const _kGoal = 'sleep_goal';
 
   SharedPreferences get _prefs => ref.read(prefsProvider);
 
@@ -185,6 +192,7 @@ class AppStore extends Notifier<AppState> {
       favoriteSounds: p.getStringList(_kFavSounds) ?? const [],
       favoriteMixes: p.getStringList(_kFavMixes) ?? const [],
       reminderMinutes: p.getInt(_kReminder),
+      goal: p.getString(_kGoal),
       savedMixes: [
         for (final s in mixesRaw)
           if (jsonDecode(s) is Map<String, dynamic>)
@@ -196,6 +204,11 @@ class AppStore extends Notifier<AppState> {
   Future<void> setOnboarded() async {
     state = state.copyWith(onboarded: true);
     await _prefs.setBool(_kOnboarded, true);
+  }
+
+  Future<void> setGoal(String goal) async {
+    state = state.copyWith(goal: goal);
+    await _prefs.setString(_kGoal, goal);
   }
 
   Future<void> setLanguageCode(String code) async {

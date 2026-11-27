@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/audio/audio_engine.dart';
 import '../../core/audio/sound_catalog.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/pro/pro_store.dart';
+import '../paywall/paywall_page.dart';
 import '../../core/store/app_store.dart';
 
 /// Saved and curated mixes.
@@ -101,9 +103,12 @@ class MixesPage extends ConsumerWidget {
         backgroundColor: first.color.withValues(alpha: 0.2),
         child: Icon(first.icon, color: first.color),
       ),
-      title: Text(mix.curated ? _curatedName(s, mix.id) : mix.name,
+      title: Text(mix.curated ? s.curatedMixName(mix.id) : mix.name,
           style: const TextStyle(fontWeight: FontWeight.w600)),
-      subtitle: Text(s.mixSoundsCount(mix.volumes.length)),
+      subtitle: Text(
+          mix.curated && _goalMix(ref.watch(appProvider).goal) == mix.id
+              ? '${s.mixSoundsCount(mix.volumes.length)} · ${s.pickedForYou}'
+              : s.mixSoundsCount(mix.volumes.length)),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -117,8 +122,7 @@ class MixesPage extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.play_circle_fill),
             color: theme.colorScheme.primary,
-            onPressed: () =>
-                ref.read(mixerProvider.notifier).playMix(mix.volumes),
+            onPressed: () => _play(context, ref, mix),
           ),
           if (deletable)
             IconButton(
@@ -128,24 +132,27 @@ class MixesPage extends ConsumerWidget {
             ),
         ],
       ),
-      onTap: () =>
-          ref.read(mixerProvider.notifier).playMix(mix.volumes),
+      onTap: () => _play(context, ref, mix),
     );
   }
 
-  /// Curated mix display names per locale.
-  String _curatedName(Strings s, String id) {
-    final ar = s is ArStrings;
-    return switch (id) {
-      'curated_rainy_night' => ar ? 'ليلة ممطرة' : 'Rainy Night',
-      'curated_deep_sleep' => ar ? 'نوم عميق' : 'Deep Sleep',
-      'curated_cozy_cabin' => ar ? 'كوخ دافئ' : 'Cozy Cabin',
-      'curated_focus' => ar ? 'تركيز' : 'Focus',
-      'curated_baby_calm' => ar ? 'هدوء الطفل' : 'Baby Calm',
-      'curated_night_train' => ar ? 'قطار الليل' : 'Night Train',
-      'curated_forest_rain' => ar ? 'مطر الغابة' : 'Forest Rain',
-      'curated_distant_storm' => ar ? 'عاصفة بعيدة' : 'Distant Storm',
-      _ => id,
-    };
+  static String? _goalMix(String? goal) => switch (goal) {
+        'fall_asleep' => 'curated_rainy_night',
+        'stay_asleep' => 'curated_deep_sleep',
+        'block_noise' => 'curated_night_train',
+        'baby' => 'curated_baby_calm',
+        'focus' => 'curated_focus',
+        _ => null,
+      };
+
+  void _play(BuildContext context, WidgetRef ref, SavedMix mix) {
+    final pro = ref.read(proProvider);
+    final locked = mix.volumes.keys.any((id) => !pro.soundUnlocked(id)) ||
+        (pro.gated && mix.volumes.length > 1);
+    if (locked) {
+      showPaywall(context, reason: PaywallReason.mixer);
+      return;
+    }
+    ref.read(mixerProvider.notifier).playMix(mix.volumes);
   }
 }

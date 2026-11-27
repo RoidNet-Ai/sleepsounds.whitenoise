@@ -9,6 +9,8 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../l10n/strings.dart';
+import '../config/iap_config.dart';
+import '../pro/pro_store.dart';
 import '../store/app_store.dart';
 import 'dsp.dart';
 import 'sound_catalog.dart';
@@ -167,6 +169,16 @@ class MixerController extends Notifier<MixerState> {
 
   Timer? _timer;
   Timer? _fadeTicker;
+  DateTime? _sessionStart;
+
+  void _endSession() {
+    final st = _sessionStart;
+    _sessionStart = null;
+    if (st != null &&
+        DateTime.now().difference(st).inSeconds >= IAPConfig.sessionSeconds) {
+      ref.read(proProvider.notifier).sessionEnded();
+    }
+  }
 
   @override
   MixerState build() {
@@ -227,6 +239,7 @@ class MixerController extends Notifier<MixerState> {
       if (!state.volumes.containsKey(soundId)) return; // removed meanwhile
       final title = def.nameOf(ref.read(stringsProvider));
       await _backend.play(soundId, path, volume, title);
+      _sessionStart ??= DateTime.now();
       state = state.copyWith(
         preparing: {...state.preparing}..remove(soundId),
         playing: true,
@@ -247,7 +260,10 @@ class MixerController extends Notifier<MixerState> {
     state = state.copyWith(volumes: v, playing: v.isNotEmpty && state.playing);
     await _backend.stop(soundId);
     await _persistLastMix();
-    if (v.isEmpty) await cancelTimer();
+    if (v.isEmpty) {
+      await cancelTimer();
+      _endSession();
+    }
   }
 
   Future<void> setVolume(String soundId, double volume) async {
@@ -282,6 +298,7 @@ class MixerController extends Notifier<MixerState> {
     }
     state = state.copyWith(volumes: {}, playing: false, timerEndsAt: () => null);
     await _persistLastMix();
+    _endSession();
   }
 
   // --- Sleep timer ---

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -8,6 +10,8 @@ import '../../core/audio/audio_engine.dart';
 import '../../core/config/app_config.dart';
 import '../../core/ads/ad_service.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/pro/pro_store.dart';
+import '../paywall/paywall_page.dart';
 import '../../core/reminder/bedtime_reminder.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
@@ -53,6 +57,7 @@ class SettingsPage extends ConsumerWidget {
     final theme = Theme.of(context);
     final app = ref.watch(appProvider);
     final store = ref.read(appProvider.notifier);
+    final pro = ref.watch(proProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(s.settingsTitle)),
@@ -60,6 +65,59 @@ class SettingsPage extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
           children: [
+            if (pro.enabled) ...[
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.nights_stay),
+                      title: Text(pro.isPro ? s.proActiveTitle : s.proName,
+                          style: const TextStyle(fontWeight: FontWeight.w700)),
+                      subtitle:
+                          Text(pro.isPro ? s.proActiveBody : s.proTagline),
+                      trailing: pro.isPro
+                          ? null
+                          : FilledButton(
+                              onPressed: () => showPaywall(context),
+                              child: Text(s.goPro)),
+                      onTap: pro.isPro ? null : () => showPaywall(context),
+                    ),
+                    if (pro.isPro) ...[
+                      const Divider(height: 1, indent: 16, endIndent: 16),
+                      ListTile(
+                        leading: const Icon(Icons.manage_accounts_outlined),
+                        title: Text(s.manageSubscription),
+                        onTap: () => _open(Platform.isIOS
+                            ? 'https://apps.apple.com/account/subscriptions'
+                            : 'https://play.google.com/store/account/subscriptions'),
+                      ),
+                    ],
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    ListTile(
+                      leading: const Icon(Icons.restore),
+                      title: Text(s.restorePurchases),
+                      onTap: () async {
+                        final messenger = ScaffoldMessenger.of(context);
+                        try {
+                          final ok =
+                              await ref.read(proProvider.notifier).restore();
+                          messenger
+                            ..clearSnackBars()
+                            ..showSnackBar(SnackBar(
+                                content: Text(ok ? s.restoredOk : s.restoreNone)));
+                        } catch (_) {
+                          messenger
+                            ..clearSnackBars()
+                            ..showSnackBar(
+                                SnackBar(content: Text(s.purchaseFailed)));
+                        }
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
             _header(theme, s.generalSection),
             Card(
               child: Column(

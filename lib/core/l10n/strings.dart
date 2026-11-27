@@ -131,6 +131,63 @@ abstract class Strings {
   String get resetConfirm;
   String get reset;
   String get pressBackAgainToExit;
+
+  // Goal, Pro and paywall
+  String get goalTitle;
+  String get goalBody;
+  String get goalFallAsleep;
+  String get goalStayAsleep;
+  String get goalBlockNoise;
+  String get goalBaby;
+  String get goalFocus;
+  String get pickedForYou;
+  String get layerSounds;
+  String get proBadge;
+  String get goPro;
+  String curatedMixName(String id);
+  String get proName;
+  String get proTagline;
+  String get proBenefitSounds;
+  String get proBenefitMixer;
+  String get proBenefitTimer;
+  String get proBenefitAds;
+  String get planWeekly;
+  String get planMonthly;
+  String get planYearly;
+  String get planLifetime;
+  String get bestValue;
+  String get oneTimePayment;
+  String perWeekLabel(String p);
+  String perMonthLabel(String p);
+  String perYearLabel(String p);
+  String equivWeek(String p);
+  String saveBadge(int n);
+  String trialLine(int n, String p);
+  String get trialReminder;
+  String ctaTrial(int n);
+  String get ctaContinue;
+  String get ctaUnlock;
+  String get restorePurchases;
+  String get restoredOk;
+  String get restoreNone;
+  String get purchaseFailed;
+  String get offersUnavailable;
+  String get tryAgain;
+  String get closeLabel;
+  String get autoRenewNote;
+  String get reasonSound;
+  String get reasonMixer;
+  String get reasonTimer;
+  String get reasonSession;
+  String get offerTitle;
+  String offerBody(int n);
+  String get offerCta;
+  String get offerDismiss;
+  String get proActiveTitle;
+  String get proActiveBody;
+  String get manageSubscription;
+  String get trialReminderTitle;
+  String get trialReminderBody;
 }
 
 class EnStrings extends Strings {
@@ -378,6 +435,126 @@ class EnStrings extends Strings {
   String get reset => 'Reset';
   @override
   String get pressBackAgainToExit => 'Press back again to exit';
+  @override
+  String get goalTitle => 'What do you want from your nights?';
+  @override
+  String get goalBody => 'Pick one. We will point you to sounds and mixes that fit.';
+  @override
+  String get goalFallAsleep => 'Fall asleep faster';
+  @override
+  String get goalStayAsleep => 'Stay asleep longer';
+  @override
+  String get goalBlockNoise => 'Block out noise';
+  @override
+  String get goalBaby => 'Soothe my baby';
+  @override
+  String get goalFocus => 'Focus and relax';
+  @override
+  String get pickedForYou => 'Picked for your goal';
+  @override
+  String get proName => 'Sleep Sounds Pro';
+  @override
+  String get proTagline => 'Every sound and tool, ready for your night';
+  @override
+  String get proBenefitSounds => 'All 25 sounds, including rain, storm and train';
+  @override
+  String get proBenefitMixer => 'Layer sounds and save your own mixes';
+  @override
+  String get proBenefitTimer => 'Sleep timer with gentle fade-out';
+  @override
+  String get proBenefitAds => 'Remove ads';
+  @override
+  String get planWeekly => 'Weekly';
+  @override
+  String get planMonthly => 'Monthly';
+  @override
+  String get planYearly => 'Yearly';
+  @override
+  String get planLifetime => 'Lifetime';
+  @override
+  String get bestValue => 'Best value';
+  @override
+  String get oneTimePayment => 'One payment, yours for good';
+  @override
+  String perWeekLabel(String p) => '$p / week';
+  @override
+  String perMonthLabel(String p) => '$p / month';
+  @override
+  String perYearLabel(String p) => '$p / year';
+  @override
+  String equivWeek(String p) => 'Only $p per week';
+  @override
+  String saveBadge(int n) => 'Save $n%';
+  @override
+  String trialLine(int n, String p) => '$n-day free trial, then $p per year';
+  @override
+  String get trialReminder => 'We will remind you the day before the trial ends. Cancel anytime in your store settings.';
+  @override
+  String ctaTrial(int n) => 'Start $n-day free trial';
+  @override
+  String get ctaContinue => 'Continue';
+  @override
+  String get ctaUnlock => 'Unlock Pro';
+  @override
+  String get restorePurchases => 'Restore purchases';
+  @override
+  String get restoredOk => 'Pro restored. Welcome back.';
+  @override
+  String get restoreNone => 'No earlier purchase found for this account.';
+  @override
+  String get purchaseFailed => 'The purchase did not go through. Please try again.';
+  @override
+  String get offersUnavailable => 'Plans cannot load right now. Check your connection and try again.';
+  @override
+  String get tryAgain => 'Try again';
+  @override
+  String get closeLabel => 'Close';
+  @override
+  String get autoRenewNote => 'Subscriptions renew automatically until you cancel them in your store account settings. Payment is charged to your store account when you confirm.';
+  @override
+  String get reasonSound => 'This sound is part of Pro.';
+  @override
+  String get reasonMixer => 'Layering sounds is part of Pro.';
+  @override
+  String get reasonTimer => 'The sleep timer is part of Pro.';
+  @override
+  String get reasonSession => 'That was your first night. Unlock all 25 sounds, mixes and the sleep timer.';
+  @override
+  String get offerTitle => 'A welcome offer, once';
+  @override
+  String offerBody(int n) => '$n% off your first year of Pro. This offer is shown only once.';
+  @override
+  String get offerCta => 'Claim the offer';
+  @override
+  String get offerDismiss => 'No thanks';
+  @override
+  String get proActiveTitle => 'You have Pro';
+  @override
+  String get proActiveBody => 'All sounds and tools are unlocked.';
+  @override
+  String get manageSubscription => 'Manage subscription';
+  @override
+  String get trialReminderTitle => 'Your trial ends tomorrow';
+  @override
+  String get trialReminderBody => 'Cancel anytime in your store settings if Pro is not for you.';
+  @override
+  String get layerSounds => 'Layer more sounds';
+  @override
+  String get proBadge => 'PRO';
+  @override
+  String get goPro => 'Get Pro';
+  @override
+  String curatedMixName(String id) => switch (id) {
+      'curated_rainy_night' => 'Rainy Night',
+      'curated_deep_sleep' => 'Deep Sleep',
+      'curated_cozy_cabin' => 'Cozy Cabin',
+      'curated_focus' => 'Focus',
+      'curated_baby_calm' => 'Baby Calm',
+      'curated_night_train' => 'Night Train',
+      'curated_forest_rain' => 'Forest Rain',
+      'curated_distant_storm' => 'Distant Storm',
+      _ => id,
+    };
 }
 
 class ArStrings extends Strings {
@@ -623,6 +800,126 @@ class ArStrings extends Strings {
   String get reset => 'إعادة تعيين';
   @override
   String get pressBackAgainToExit => 'اضغط رجوع مرة أخرى للخروج';
+  @override
+  String get goalTitle => 'ماذا تريد من لياليك؟';
+  @override
+  String get goalBody => 'اختر هدفًا واحدًا. سنرشح لك الأصوات والخلطات المناسبة.';
+  @override
+  String get goalFallAsleep => 'أنام أسرع';
+  @override
+  String get goalStayAsleep => 'أنام لفترة أطول';
+  @override
+  String get goalBlockNoise => 'حجب الضوضاء';
+  @override
+  String get goalBaby => 'تهدئة طفلي';
+  @override
+  String get goalFocus => 'التركيز والاسترخاء';
+  @override
+  String get pickedForYou => 'مختار لهدفك';
+  @override
+  String get proName => 'أصوات النوم برو';
+  @override
+  String get proTagline => 'كل الأصوات والأدوات جاهزة لليلتك';
+  @override
+  String get proBenefitSounds => 'كل الأصوات الـ25 ومنها المطر والعاصفة والقطار';
+  @override
+  String get proBenefitMixer => 'اطبق الأصوات واحفظ خلطاتك';
+  @override
+  String get proBenefitTimer => 'مؤقت النوم مع خفوت تدريجي';
+  @override
+  String get proBenefitAds => 'إزالة الإعلانات';
+  @override
+  String get planWeekly => 'أسبوعي';
+  @override
+  String get planMonthly => 'شهري';
+  @override
+  String get planYearly => 'سنوي';
+  @override
+  String get planLifetime => 'مدى الحياة';
+  @override
+  String get bestValue => 'الأفضل قيمة';
+  @override
+  String get oneTimePayment => 'دفعة واحدة وتبقى لك';
+  @override
+  String perWeekLabel(String p) => '$p / أسبوع';
+  @override
+  String perMonthLabel(String p) => '$p / شهر';
+  @override
+  String perYearLabel(String p) => '$p / سنة';
+  @override
+  String equivWeek(String p) => 'فقط $p في الأسبوع';
+  @override
+  String saveBadge(int n) => 'وفّر $n بالمئة';
+  @override
+  String trialLine(int n, String p) => 'تجربة مجانية $n أيام، ثم $p في السنة';
+  @override
+  String get trialReminder => 'سنذكّرك قبل انتهاء التجربة بيوم. يمكنك الإلغاء في أي وقت من إعدادات المتجر.';
+  @override
+  String ctaTrial(int n) => 'ابدأ تجربة مجانية $n أيام';
+  @override
+  String get ctaContinue => 'متابعة';
+  @override
+  String get ctaUnlock => 'افتح برو';
+  @override
+  String get restorePurchases => 'استعادة المشتريات';
+  @override
+  String get restoredOk => 'تمت استعادة برو. أهلًا بعودتك.';
+  @override
+  String get restoreNone => 'لم نجد مشتريات سابقة لهذا الحساب.';
+  @override
+  String get purchaseFailed => 'لم تكتمل عملية الشراء. حاول مرة أخرى.';
+  @override
+  String get offersUnavailable => 'تعذّر تحميل الخطط الآن. تحقق من الاتصال وحاول مرة أخرى.';
+  @override
+  String get tryAgain => 'حاول مرة أخرى';
+  @override
+  String get closeLabel => 'إغلاق';
+  @override
+  String get autoRenewNote => 'تتجدد الاشتراكات تلقائيًا حتى تلغيها من إعدادات حسابك في المتجر. يُخصم المبلغ من حسابك في المتجر عند التأكيد.';
+  @override
+  String get reasonSound => 'هذا الصوت ضمن برو.';
+  @override
+  String get reasonMixer => 'دمج الأصوات ضمن برو.';
+  @override
+  String get reasonTimer => 'مؤقت النوم ضمن برو.';
+  @override
+  String get reasonSession => 'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ25 والخلطات ومؤقت النوم.';
+  @override
+  String get offerTitle => 'عرض ترحيب، مرة واحدة';
+  @override
+  String offerBody(int n) => 'خصم $n% على سنتك الأولى في برو. يظهر هذا العرض مرة واحدة فقط.';
+  @override
+  String get offerCta => 'احصل على العرض';
+  @override
+  String get offerDismiss => 'لا شكرًا';
+  @override
+  String get proActiveTitle => 'أنت مشترك في برو';
+  @override
+  String get proActiveBody => 'كل الأصوات والأدوات مفتوحة.';
+  @override
+  String get manageSubscription => 'إدارة الاشتراك';
+  @override
+  String get trialReminderTitle => 'تنتهي تجربتك غدًا';
+  @override
+  String get trialReminderBody => 'يمكنك الإلغاء في أي وقت من إعدادات المتجر إذا لم يناسبك برو.';
+  @override
+  String get layerSounds => 'أضف صوتًا آخر';
+  @override
+  String get proBadge => 'برو';
+  @override
+  String get goPro => 'احصل على برو';
+  @override
+  String curatedMixName(String id) => switch (id) {
+      'curated_rainy_night' => 'ليلة ممطرة',
+      'curated_deep_sleep' => 'نوم عميق',
+      'curated_cozy_cabin' => 'كوخ دافئ',
+      'curated_focus' => 'تركيز',
+      'curated_baby_calm' => 'هدوء الطفل',
+      'curated_night_train' => 'قطار الليل',
+      'curated_forest_rain' => 'مطر الغابة',
+      'curated_distant_storm' => 'عاصفة بعيدة',
+      _ => id,
+    };
 }
 
 /// Language preference: 'system' | 'en' | 'ar'.

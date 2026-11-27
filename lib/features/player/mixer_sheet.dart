@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/audio/audio_engine.dart';
 import '../../core/audio/sound_catalog.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/pro/pro_store.dart';
+import '../paywall/paywall_page.dart';
 import '../../core/store/app_store.dart';
 
 /// Bottom sheet with per-sound volume sliders, sleep timer and mix saving.
@@ -36,6 +38,11 @@ class MixerSheet extends ConsumerWidget {
     final mixer = ref.watch(mixerProvider);
     final theme = Theme.of(context);
     final notifier = ref.read(mixerProvider.notifier);
+    final gated = ref.watch(proProvider).gated;
+    void lockedTap(PaywallReason r) {
+      Navigator.pop(context);
+      showPaywall(context, reason: r);
+    }
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -50,6 +57,15 @@ class MixerSheet extends ConsumerWidget {
             const SizedBox(height: 8),
             for (final entry in mixer.volumes.entries)
               _volumeRow(context, ref, entry.key, entry.value),
+            if (gated)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: ActionChip(
+                  avatar: const Icon(Icons.lock_outline, size: 18),
+                  label: Text(s.layerSounds),
+                  onPressed: () => lockedTap(PaywallReason.mixer),
+                ),
+              ),
             const SizedBox(height: 12),
             Text(s.sleepTimer,
                 style: theme.textTheme.titleSmall
@@ -78,6 +94,8 @@ class MixerSheet extends ConsumerWidget {
                     onSelected: (_) {
                       if (d == null) {
                         notifier.cancelTimer();
+                      } else if (gated) {
+                        lockedTap(PaywallReason.timer);
                       } else {
                         notifier.startTimer(d);
                       }
@@ -87,6 +105,10 @@ class MixerSheet extends ConsumerWidget {
                   avatar: const Icon(Icons.tune, size: 18),
                   label: Text(s.customTimer),
                   onPressed: () async {
+                    if (gated) {
+                      lockedTap(PaywallReason.timer);
+                      return;
+                    }
                     final m = await _pickMinutes(context, s);
                     if (m != null) notifier.startTimer(Duration(minutes: m));
                   },
@@ -113,7 +135,9 @@ class MixerSheet extends ConsumerWidget {
                   child: FilledButton.icon(
                     icon: const Icon(Icons.save_outlined),
                     label: Text(s.saveMix),
-                    onPressed: () => _saveMix(context, ref),
+                    onPressed: () => gated
+                        ? lockedTap(PaywallReason.mixer)
+                        : _saveMix(context, ref),
                   ),
                 ),
               ],
