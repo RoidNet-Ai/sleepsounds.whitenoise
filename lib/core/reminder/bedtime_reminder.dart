@@ -136,8 +136,8 @@ class BedtimeReminder {
   }
 
   /// Daily wake-up alarm at [minutesAfterMidnight]. Opens the app, which
-  /// starts the wake mix with a slow fade-in. Uses an exact alarm when the
-  /// system allows it, otherwise the closest the system will give.
+  /// starts the wake mix with a slow fade-in. Uses an inexact alarm (no exact-alarm
+  /// or full-screen permissions), so it may fire a few minutes late.
   static Future<void> scheduleAlarm(
     int minutesAfterMidnight, {
     required String title,
@@ -149,9 +149,6 @@ class BedtimeReminder {
       var at = tz.TZDateTime(tz.local, now.year, now.month, now.day,
           minutesAfterMidnight ~/ 60, minutesAfterMidnight % 60);
       if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
-      final exact = await android?.canScheduleExactNotifications() ?? false;
       await _plugin.zonedSchedule(
         id: _alarmId,
         title: title,
@@ -166,12 +163,9 @@ class BedtimeReminder {
             importance: Importance.max,
             priority: Priority.high,
             category: AndroidNotificationCategory.alarm,
-            fullScreenIntent: true,
           ),
         ),
-        androidScheduleMode: exact
-            ? AndroidScheduleMode.exactAllowWhileIdle
-            : AndroidScheduleMode.inexactAllowWhileIdle,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         matchDateTimeComponents: DateTimeComponents.time,
       );
     } catch (e) {

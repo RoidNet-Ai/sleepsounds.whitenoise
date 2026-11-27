@@ -15,6 +15,11 @@ class AdService {
   static Future<void>? _initFuture;
   static bool _canRequest = false;
 
+  /// True when iOS tracking was denied/restricted: request non-personalized ads.
+  static bool nonPersonalized = false;
+
+  static AdRequest request() => AdRequest(nonPersonalizedAds: nonPersonalized);
+
   /// True while the user has Pro: no ad is requested, shown or kept.
   static bool proActive = false;
   static bool _showing = false;
@@ -41,8 +46,11 @@ class AdService {
         // ATT prompt once the app is active, before any ad request.
         await Future.delayed(const Duration(milliseconds: 1200));
         try {
-          await AppTrackingTransparency.requestTrackingAuthorization();
-        } catch (_) {}
+          final st = await AppTrackingTransparency.requestTrackingAuthorization();
+          nonPersonalized = st != TrackingStatus.authorized;
+        } catch (_) {
+          nonPersonalized = true;
+        }
       }
       final done = Completer<void>();
       ConsentInformation.instance.requestConsentInfoUpdate(
@@ -86,7 +94,7 @@ class AdService {
     _loadingAppOpen = true;
     AppOpenAd.load(
       adUnitId: AdConfig.appOpenAdUnitId,
-      request: const AdRequest(),
+      request: request(),
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpen = ad;

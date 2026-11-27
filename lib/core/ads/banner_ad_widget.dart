@@ -39,7 +39,7 @@ class _BannerAdWidgetState extends ConsumerState<BannerAdWidget> {
       _ad = BannerAd(
         adUnitId: AdConfig.bannerAdUnitId,
         size: size,
-        request: const AdRequest(),
+        request: AdService.request(),
         listener: BannerAdListener(
           onAdLoaded: (_) {
             _retry = 2;
