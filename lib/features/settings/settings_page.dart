@@ -13,6 +13,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/pro/pro_store.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/reminder/bedtime_reminder.dart';
+import '../../core/reminder/wake_alarm.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
@@ -51,9 +52,43 @@ class SettingsPage extends ConsumerWidget {
     await store.setReminderMinutes(minutes);
   }
 
+  Future<void> _setAlarm(BuildContext context, WidgetRef ref, Strings s,
+      int? current, bool on) async {
+    final ctl = ref.read(alarmProvider.notifier);
+    if (!on) {
+      await BedtimeReminder.cancelAlarm();
+      await ctl.set(null);
+      return;
+    }
+    final pro = ref.read(proProvider);
+    if (pro.enabled && !pro.isPro) {
+      showPaywall(context);
+      return;
+    }
+    final initial = current ?? 7 * 60;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: initial ~/ 60, minute: initial % 60),
+    );
+    if (picked == null) return;
+    final allowed = await BedtimeReminder.requestPermission();
+    if (!allowed) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(s.reminderDenied)));
+      }
+      return;
+    }
+    final minutes = picked.hour * 60 + picked.minute;
+    await BedtimeReminder.scheduleAlarm(minutes,
+        title: s.alarmTitle, body: s.alarmBody);
+    await ctl.set(minutes);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(stringsProvider);
+    final alarm = ref.watch(alarmProvider);
     final theme = Theme.of(context);
     final app = ref.watch(appProvider);
     final store = ref.read(appProvider.notifier);
@@ -228,6 +263,20 @@ class SettingsPage extends ConsumerWidget {
                       onChanged: (on) => _setReminder(context, ref, s, app, on),
                     ),
                     onTap: () => _setReminder(context, ref, s, app, true),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.wb_twilight),
+                    title: Text(s.alarmLabel),
+                    subtitle: Text(alarm == null
+                        ? s.alarmSub
+                        : TimeOfDay(hour: alarm ~/ 60, minute: alarm % 60)
+                            .format(context)),
+                    trailing: Switch(
+                      value: alarm != null,
+                      onChanged: (on) => _setAlarm(context, ref, s, alarm, on),
+                    ),
+                    onTap: () => _setAlarm(context, ref, s, alarm, true),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(

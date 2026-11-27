@@ -180,6 +180,10 @@ abstract class Strings {
   String get tryAgain;
   String get closeLabel;
   String get autoRenewNote;
+  String get alarmLabel;
+  String get alarmSub;
+  String get alarmTitle;
+  String get alarmBody;
   String welcomeRenewLine(String price);
   String get reasonSound;
   String get reasonMixer;
@@ -518,6 +522,18 @@ class EnStrings extends Strings {
   @override
   String welcomeRenewLine(String price) =>
       'First year at a discount. Then renews at $price per year until you cancel.';
+
+  @override
+  String get alarmLabel => 'Wake-up alarm';
+
+  @override
+  String get alarmSub => 'Soft sounds fade in at your wake time';
+
+  @override
+  String get alarmTitle => 'Good morning';
+
+  @override
+  String get alarmBody => 'Your wake-up sounds are starting';
 
   @override
   String get autoRenewNote => 'Subscriptions renew automatically until you cancel them in your store account settings. Payment is charged to your store account when you confirm.';
@@ -887,6 +903,18 @@ class ArStrings extends Strings {
   @override
   String welcomeRenewLine(String price) =>
       'السنة الأولى بسعر مخفّض. بعدها يتجدد بسعر $price في السنة حتى تلغيه.';
+
+  @override
+  String get alarmLabel => 'منبّه الاستيقاظ';
+
+  @override
+  String get alarmSub => 'تعلو أصوات هادئة تدريجيًا في وقت استيقاظك';
+
+  @override
+  String get alarmTitle => 'صباح الخير';
+
+  @override
+  String get alarmBody => 'بدأت أصوات الاستيقاظ';
 
   @override
   String get autoRenewNote => 'تتجدد الاشتراكات تلقائيًا حتى تلغيها من إعدادات حسابك في المتجر. يُخصم المبلغ من حسابك في المتجر عند التأكيد.';

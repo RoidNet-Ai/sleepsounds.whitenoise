@@ -310,6 +310,18 @@ class DeStrings extends EnStrings {
       'Das erste Jahr ist vergünstigt. Danach verlängert sich das Abo für $price pro Jahr, bis du kündigst.';
 
   @override
+  String get alarmLabel => 'Weckalarm';
+
+  @override
+  String get alarmSub => 'Zur Weckzeit werden sanfte Sounds langsam lauter';
+
+  @override
+  String get alarmTitle => 'Guten Morgen';
+
+  @override
+  String get alarmBody => 'Deine Weck-Sounds beginnen';
+
+  @override
   String get autoRenewNote => 'Abos verlängern sich automatisch, bis du sie in den Einstellungen deines Store-Kontos kündigst. Die Zahlung wird bei Bestätigung deinem Store-Konto belastet.';
   @override
   String get reasonSound => 'Dieser Sound gehört zu Pro.';

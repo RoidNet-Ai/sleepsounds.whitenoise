@@ -310,6 +310,18 @@ class TrStrings extends EnStrings {
       'İlk yıl indirimli. Sonra yıllık $price ile yenilenir, siz iptal edene kadar.';
 
   @override
+  String get alarmLabel => 'Uyandırma alarmı';
+
+  @override
+  String get alarmSub => 'Seçtiğin saatte yumuşak sesler yavaşça yükselir';
+
+  @override
+  String get alarmTitle => 'Günaydın';
+
+  @override
+  String get alarmBody => 'Uyanış sesleriniz başlıyor';
+
+  @override
   String get autoRenewNote => 'Abonelikler, mağaza hesabı ayarlarından iptal etmediğin sürece otomatik yenilenir. Onayladığında ödeme mağaza hesabından tahsil edilir.';
   @override
   String get reasonSound => 'Bu ses Pro\'ya dahildir.';

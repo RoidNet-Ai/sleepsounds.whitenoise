@@ -310,6 +310,18 @@ class FrStrings extends EnStrings {
       'Première année à prix réduit. Ensuite, renouvellement à $price par an jusqu’à résiliation.';
 
   @override
+  String get alarmLabel => 'Alarme de réveil';
+
+  @override
+  String get alarmSub => 'À l’heure choisie, des sons doux montent progressivement';
+
+  @override
+  String get alarmTitle => 'Bonjour';
+
+  @override
+  String get alarmBody => 'Vos sons de réveil commencent';
+
+  @override
   String get autoRenewNote => 'Les abonnements se renouvellent automatiquement jusqu’à leur annulation dans les réglages de votre compte store. Le paiement est débité sur votre compte store à la confirmation.';
   @override
   String get reasonSound => 'Ce son fait partie de Pro.';

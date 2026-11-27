@@ -310,6 +310,18 @@ class EsStrings extends EnStrings {
       'El primer año tiene descuento. Después se renueva a $price al año hasta que lo canceles.';
 
   @override
+  String get alarmLabel => 'Alarma para despertar';
+
+  @override
+  String get alarmSub => 'A tu hora suenan sonidos suaves que suben poco a poco';
+
+  @override
+  String get alarmTitle => 'Buenos días';
+
+  @override
+  String get alarmBody => 'Empiezan tus sonidos para despertar';
+
+  @override
   String get autoRenewNote => 'Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu cuenta de la tienda. El pago se carga a tu cuenta de la tienda al confirmar.';
   @override
   String get reasonSound => 'Este sonido forma parte de Pro.';

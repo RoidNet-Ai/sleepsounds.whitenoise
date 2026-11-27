@@ -185,6 +185,7 @@ class MixerController extends Notifier<MixerState> {
     ref.onDispose(() {
       _timer?.cancel();
       _fadeTicker?.cancel();
+      _fadeIn?.cancel();
     });
     final fade = ref.read(appProvider).fadeSeconds;
     // Restore the last played mix (paused), so returning users one-tap play.
@@ -291,7 +292,29 @@ class MixerController extends Notifier<MixerState> {
     }
   }
 
+  Timer? _fadeIn;
+
+  /// Wake-up: starts [target] silent and raises it to full over [seconds].
+  Future<void> wakeUp(Map<String, double> target, {int seconds = 90}) async {
+    _fadeIn?.cancel();
+    final start = {for (final e in target.entries) e.key: 0.02};
+    await playMix(start);
+    const tick = Duration(seconds: 1);
+    var n = 0;
+    _fadeIn = Timer.periodic(tick, (t) async {
+      n++;
+      final f = (n / seconds).clamp(0.0, 1.0);
+      for (final e in target.entries) {
+        if (state.volumes.containsKey(e.key)) {
+          await setVolume(e.key, (e.value * f).clamp(0.02, 1.0));
+        }
+      }
+      if (n >= seconds) t.cancel();
+    });
+  }
+
   Future<void> stopAll() async {
+    _fadeIn?.cancel();
     await cancelTimer();
     for (final id in state.volumes.keys.toList()) {
       await _backend.stop(id);

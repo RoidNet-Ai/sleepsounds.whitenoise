@@ -11,6 +11,10 @@ class BedtimeReminder {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _ready = false;
   static const _id = 4101;
+  static const _alarmId = 4103;
+
+  /// Called when the wake-up alarm notification is tapped or launches the app.
+  static void Function()? onWakeAlarm;
 
   static Future<void> _init() async {
     if (_ready) return;
@@ -25,6 +29,9 @@ class BedtimeReminder {
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
       ),
+      onDidReceiveNotificationResponse: (r) {
+        if (r.payload == 'wake_alarm') onWakeAlarm?.call();
+      },
     );
     _ready = true;
   }
@@ -113,6 +120,71 @@ class BedtimeReminder {
       await _plugin.cancel(id: _id);
     } catch (e) {
       debugPrint('reminder cancel failed: $e');
+    }
+  }
+
+  /// True when the app was started by the wake-up alarm notification.
+  static Future<bool> launchedByAlarm() async {
+    try {
+      await _init();
+      final d = await _plugin.getNotificationAppLaunchDetails();
+      return (d?.didNotificationLaunchApp ?? false) &&
+          d?.notificationResponse?.payload == 'wake_alarm';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Daily wake-up alarm at [minutesAfterMidnight]. Opens the app, which
+  /// starts the wake mix with a slow fade-in. Uses an exact alarm when the
+  /// system allows it, otherwise the closest the system will give.
+  static Future<void> scheduleAlarm(
+    int minutesAfterMidnight, {
+    required String title,
+    required String body,
+  }) async {
+    try {
+      await _init();
+      final now = tz.TZDateTime.now(tz.local);
+      var at = tz.TZDateTime(tz.local, now.year, now.month, now.day,
+          minutesAfterMidnight ~/ 60, minutesAfterMidnight % 60);
+      if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
+      final android = _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      final exact = await android?.canScheduleExactNotifications() ?? false;
+      await _plugin.zonedSchedule(
+        id: _alarmId,
+        title: title,
+        body: body,
+        scheduledDate: at,
+        payload: 'wake_alarm',
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'wake_alarm',
+            'Wake-up alarm',
+            channelDescription: 'Gentle wake-up sounds that fade in',
+            importance: Importance.max,
+            priority: Priority.high,
+            category: AndroidNotificationCategory.alarm,
+            fullScreenIntent: true,
+          ),
+        ),
+        androidScheduleMode: exact
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
+        matchDateTimeComponents: DateTimeComponents.time,
+      );
+    } catch (e) {
+      debugPrint('alarm schedule failed: $e');
+    }
+  }
+
+  static Future<void> cancelAlarm() async {
+    try {
+      await _init();
+      await _plugin.cancel(id: _alarmId);
+    } catch (e) {
+      debugPrint('alarm cancel failed: $e');
     }
   }
 }
