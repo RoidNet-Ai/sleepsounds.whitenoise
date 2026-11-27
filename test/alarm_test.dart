@@ -6,7 +6,8 @@ import 'package:sleep_sounds/core/audio/audio_engine.dart';
 import 'package:sleep_sounds/core/reminder/wake_alarm.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
 
-import 'store_test.dart' show FakeBackend, FakeCache, stringsTestOverride;
+import 'store_test.dart' show FakeBackend, FakeCache;
+import 'test_overrides.dart';
 
 void main() {
   test('alarm time persists and clears', () async {
