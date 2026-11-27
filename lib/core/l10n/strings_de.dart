@@ -252,7 +252,7 @@ class DeStrings extends EnStrings {
   @override
   String get proTagline => 'Alle Sounds und Tools bereit für deine Nacht';
   @override
-  String get proBenefitSounds => 'Alle 25 Sounds, darunter Regen, Gewitter und Zug';
+  String get proBenefitSounds => 'Alle 35 Sounds, darunter Regen, Gewitter und Zug';
   @override
   String get proBenefitMixer => 'Sounds schichten und eigene Mixe speichern';
   @override
@@ -402,7 +402,7 @@ class DeStrings extends EnStrings {
   @override
   String get reasonTimer => 'Der Schlaftimer gehört zu Pro.';
   @override
-  String get reasonSession => 'Das war deine erste Nacht. Schalte alle 25 Sounds, Mixe und den Schlaftimer frei.';
+  String get reasonSession => 'Das war deine erste Nacht. Schalte alle 35 Sounds, Mixe und den Schlaftimer frei.';
   @override
   String get offerTitle => 'Ein Willkommensangebot, einmalig';
   @override

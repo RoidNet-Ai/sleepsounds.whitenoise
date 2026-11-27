@@ -252,7 +252,7 @@ class FrStrings extends EnStrings {
   @override
   String get proTagline => 'Tous les sons et outils prêts pour votre nuit';
   @override
-  String get proBenefitSounds => 'Les 25 sons, dont la pluie, l’orage et le train';
+  String get proBenefitSounds => 'Les 35 sons, dont la pluie, l’orage et le train';
   @override
   String get proBenefitMixer => 'Superposez les sons et enregistrez vos propres mix';
   @override
@@ -402,7 +402,7 @@ class FrStrings extends EnStrings {
   @override
   String get reasonTimer => 'La minuterie de sommeil fait partie de Pro.';
   @override
-  String get reasonSession => 'Votre première nuit est terminée. Débloquez les 25 sons, les mix et la minuterie de sommeil.';
+  String get reasonSession => 'Votre première nuit est terminée. Débloquez les 35 sons, les mix et la minuterie de sommeil.';
   @override
   String get offerTitle => 'Une offre de bienvenue, une seule fois';
   @override

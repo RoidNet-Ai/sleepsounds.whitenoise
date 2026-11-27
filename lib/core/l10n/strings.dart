@@ -488,7 +488,7 @@ class EnStrings extends Strings {
   @override
   String get proTagline => 'Every sound and tool, ready for your night';
   @override
-  String get proBenefitSounds => 'All 25 sounds, including rain, storm and train';
+  String get proBenefitSounds => 'All 35 sounds, including rain, storm and train';
   @override
   String get proBenefitMixer => 'Layer sounds and save your own mixes';
   @override
@@ -638,7 +638,7 @@ class EnStrings extends Strings {
   @override
   String get reasonTimer => 'The sleep timer is part of Pro.';
   @override
-  String get reasonSession => 'That was your first night. Unlock all 25 sounds, mixes and the sleep timer.';
+  String get reasonSession => 'That was your first night. Unlock all 35 sounds, mixes and the sleep timer.';
   @override
   String get offerTitle => 'A welcome offer, once';
   @override
@@ -941,7 +941,7 @@ class ArStrings extends Strings {
   @override
   String get proTagline => 'كل الأصوات والأدوات جاهزة لليلتك';
   @override
-  String get proBenefitSounds => 'كل الأصوات الـ25 ومنها المطر والعاصفة والقطار';
+  String get proBenefitSounds => 'كل الأصوات الـ35 ومنها المطر والعاصفة والقطار';
   @override
   String get proBenefitMixer => 'اطبق الأصوات واحفظ خلطاتك';
   @override
@@ -1091,7 +1091,7 @@ class ArStrings extends Strings {
   @override
   String get reasonTimer => 'مؤقت النوم ضمن برو.';
   @override
-  String get reasonSession => 'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ25 والخلطات ومؤقت النوم.';
+  String get reasonSession => 'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ35 والخلطات ومؤقت النوم.';
   @override
   String get offerTitle => 'عرض ترحيب، مرة واحدة';
   @override
