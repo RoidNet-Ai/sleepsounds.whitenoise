@@ -1,0 +1,159 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:sleep_sounds/core/audio/audio_engine.dart';
+import 'package:sleep_sounds/core/store/app_store.dart';
+
+import 'test_overrides.dart';
+
+/// Backend stub: records calls, touches no platform channels.
+class FakeBackend extends AudioBackend {
+  final Map<String, double> played = {};
+  final List<String> stopped = [];
+  bool paused = false;
+
+  @override
+  Future<void> play(
+      String soundId, String filePath, double volume, String title) async {
+    played[soundId] = volume;
+  }
+
+  @override
+  Future<void> setVolume(String soundId, double volume) async {
+    if (played.containsKey(soundId)) played[soundId] = volume;
+  }
+
+  @override
+  Future<void> stop(String soundId) async {
+    played.remove(soundId);
+    stopped.add(soundId);
+  }
+
+  @override
+  Future<void> pauseAll() async {
+    paused = true;
+  }
+
+  @override
+  Future<void> resumeAll() async {
+    paused = false;
+  }
+
+  @override
+  Future<void> dispose() async {}
+}
+
+/// File-cache stub: no DSP, returns a fake path instantly.
+class FakeCache extends SoundFileCache {
+  FakeCache() : super(directoryProvider: () async => throw UnimplementedError());
+
+  @override
+  Future<String> fileFor(def) async => '/tmp/fake_${def.id}.wav';
+}
+
+Future<ProviderContainer> _container(
+    Map<String, Object> seed, FakeBackend backend) async {
+  SharedPreferences.setMockInitialValues(seed);
+  final prefs = await SharedPreferences.getInstance();
+  final c = ProviderContainer(overrides: [
+    prefsProvider.overrideWithValue(prefs),
+    audioBackendProvider.overrideWithValue(backend),
+    soundFileCacheProvider.overrideWithValue(FakeCache()),
+    stringsTestOverride,
+  ]);
+  addTearDown(c.dispose);
+  return c;
+}
+
+void main() {
+  group('AppStore', () {
+    test('saves and deletes mixes with persistence', () async {
+      final backend = FakeBackend();
+      final c = await _container({}, backend);
+      final store = c.read(appProvider.notifier);
+
+      await store.saveMix('Night', {'rain': 0.8, 'ocean': 0.4});
+      expect(c.read(appProvider).savedMixes, hasLength(1));
+
+      // Rebuild from prefs: a fresh container must see the mix.
+      final prefs = c.read(prefsProvider);
+      final c2 = ProviderContainer(overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        audioBackendProvider.overrideWithValue(backend),
+        soundFileCacheProvider.overrideWithValue(FakeCache()),
+        stringsTestOverride,
+      ]);
+      addTearDown(c2.dispose);
+      expect(c2.read(appProvider).savedMixes, hasLength(1));
+      expect(c2.read(appProvider).savedMixes.first.name, 'Night');
+      expect(c2.read(appProvider).savedMixes.first.volumes['rain'], 0.8);
+
+      await c2.read(appProvider.notifier).deleteMix(
+          c2.read(appProvider).savedMixes.first.id);
+      expect(c2.read(appProvider).savedMixes, isEmpty);
+    });
+
+    test('settings round-trip', () async {
+      final c = await _container({}, FakeBackend());
+      final store = c.read(appProvider.notifier);
+      await store.setLanguageCode('ar');
+      await store.setFadeSeconds(300);
+      await store.setThemeCode('dark');
+      expect(c.read(appProvider).languageCode, 'ar');
+      expect(c.read(appProvider).fadeSeconds, 300);
+      expect(c.read(appProvider).themeCode, 'dark');
+    });
+  });
+
+  group('MixerController', () {
+    test('add, setVolume, remove keep state and backend in sync', () async {
+      final backend = FakeBackend();
+      final c = await _container({}, backend);
+      final mixer = c.read(mixerProvider.notifier);
+
+      await mixer.addSound('rain', volume: 0.7);
+      expect(c.read(mixerProvider).volumes['rain'], 0.7);
+      expect(backend.played['rain'], 0.7);
+      expect(c.read(mixerProvider).playing, isTrue);
+
+      await mixer.setVolume('rain', 0.3);
+      expect(backend.played['rain'], 0.3);
+
+      await mixer.removeSound('rain');
+      expect(c.read(mixerProvider).volumes, isEmpty);
+      expect(backend.played, isEmpty);
+    });
+
+    test('playMix stops previous sounds and plays the new set', () async {
+      final backend = FakeBackend();
+      final c = await _container({}, backend);
+      final mixer = c.read(mixerProvider.notifier);
+
+      await mixer.addSound('fan');
+      await mixer.playMix({'ocean': 0.5, 'thunderstorm': 0.2});
+      expect(backend.played.keys, containsAll(['ocean', 'thunderstorm']));
+      expect(backend.played.containsKey('fan'), isFalse);
+    });
+
+    test('last mix persists across containers and unknown ids drop',
+        () async {
+      final backend = FakeBackend();
+      final c = await _container({}, backend);
+      await c.read(mixerProvider.notifier).addSound('ocean', volume: 0.5);
+
+      final prefs = c.read(prefsProvider);
+      await prefs.setString('lastMixVolumes', '{"ocean":0.5,"ghost":0.9}');
+      final c2 = ProviderContainer(overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        audioBackendProvider.overrideWithValue(backend),
+        soundFileCacheProvider.overrideWithValue(FakeCache()),
+        stringsTestOverride,
+      ]);
+      addTearDown(c2.dispose);
+      final restored = c2.read(mixerProvider).volumes;
+      expect(restored.keys, ['ocean']);
+      expect(c2.read(mixerProvider).playing, isFalse);
+    });
+  });
+}

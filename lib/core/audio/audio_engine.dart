@@ -1,0 +1,343 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:audio_session/audio_session.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:just_audio_background/just_audio_background.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../l10n/strings.dart';
+import '../store/app_store.dart';
+import 'dsp.dart';
+import 'sound_catalog.dart';
+import 'wav_writer.dart';
+
+/// Playback state exposed to the UI.
+class MixerState {
+  const MixerState({
+    required this.volumes, // soundId -> volume 0..1 (active sounds)
+    required this.playing,
+    required this.preparing, // soundIds currently being generated
+    required this.timerEndsAt, // null = no timer
+    required this.fadeSeconds,
+  });
+
+  final Map<String, double> volumes;
+  final bool playing;
+  final Set<String> preparing;
+  final DateTime? timerEndsAt;
+  final int fadeSeconds;
+
+  bool get hasActive => volumes.isNotEmpty;
+
+  static const initial = MixerState(
+    volumes: {},
+    playing: false,
+    preparing: {},
+    timerEndsAt: null,
+    fadeSeconds: 120,
+  );
+
+  MixerState copyWith({
+    Map<String, double>? volumes,
+    bool? playing,
+    Set<String>? preparing,
+    DateTime? Function()? timerEndsAt,
+    int? fadeSeconds,
+  }) =>
+      MixerState(
+        volumes: volumes ?? this.volumes,
+        playing: playing ?? this.playing,
+        preparing: preparing ?? this.preparing,
+        timerEndsAt:
+            timerEndsAt != null ? timerEndsAt() : this.timerEndsAt,
+        fadeSeconds: fadeSeconds ?? this.fadeSeconds,
+      );
+}
+
+/// Low-level audio backend so widget/unit tests can run without platform
+/// audio channels.
+abstract class AudioBackend {
+  Future<void> play(String soundId, String filePath, double volume,
+      String title);
+  Future<void> setVolume(String soundId, double volume);
+  Future<void> stop(String soundId);
+  Future<void> pauseAll();
+  Future<void> resumeAll();
+  Future<void> dispose();
+}
+
+/// just_audio-backed backend: one looping player per active sound. The
+/// MediaItem tag feeds the background media notification (screen-off play).
+class JustAudioBackend extends AudioBackend {
+  final Map<String, AudioPlayer> _players = {};
+
+  @override
+  Future<void> play(String soundId, String filePath, double volume,
+      String title) async {
+    final player = _players.putIfAbsent(soundId, AudioPlayer.new);
+    await player.setAudioSource(AudioSource.file(
+      filePath,
+      tag: MediaItem(id: soundId, title: title, artist: 'RoidNet'),
+    ));
+    await player.setLoopMode(LoopMode.one);
+    await player.setVolume(volume);
+    await player.play();
+  }
+
+  @override
+  Future<void> setVolume(String soundId, double volume) async {
+    await _players[soundId]?.setVolume(volume);
+  }
+
+  @override
+  Future<void> stop(String soundId) async {
+    final p = _players.remove(soundId);
+    if (p != null) {
+      await p.stop();
+      await p.dispose();
+    }
+  }
+
+  @override
+  Future<void> pauseAll() async {
+    for (final p in _players.values) {
+      await p.pause();
+    }
+  }
+
+  @override
+  Future<void> resumeAll() async {
+    for (final p in _players.values) {
+      await p.play();
+    }
+  }
+
+  @override
+  Future<void> dispose() async {
+    for (final p in _players.values) {
+      await p.dispose();
+    }
+    _players.clear();
+  }
+}
+
+/// Provides generated, seamlessly-looping WAV files for the catalog.
+class SoundFileCache {
+  SoundFileCache({this.directoryProvider = getApplicationSupportDirectory});
+
+  final Future<Directory> Function() directoryProvider;
+  final Map<String, Future<String>> _inFlight = {};
+
+  static const loopSeconds = 30;
+
+  Future<String> fileFor(SoundDef def) {
+    return _inFlight.putIfAbsent(def.id, () => _generate(def));
+  }
+
+  Future<String> _generate(SoundDef def) async {
+    final dir = await directoryProvider();
+    final path = '${dir.path}/loop_${def.id}_$loopSeconds.wav';
+    final f = File(path);
+    if (await f.exists()) return path;
+    // Heavy DSP off the UI isolate is unnecessary at this size (30 s stereo
+    // renders in well under a second), but keep it async-friendly.
+    final samples = renderSeamlessStereoLoop(
+      make: def.make,
+      seconds: loopSeconds,
+      seed: def.id.hashCode & 0x7fffffff,
+    );
+    normalize(samples);
+    await writeWavFile(path, samples);
+    return path;
+  }
+
+  void invalidateForTests() => _inFlight.clear();
+}
+
+/// Central playback controller: mixing, per-sound volume, sleep timer with
+/// fade-out, and persistence of the last played mix.
+class MixerController extends Notifier<MixerState> {
+  static const _kLastMix = 'lastMixVolumes';
+
+  late final AudioBackend _backend = ref.read(audioBackendProvider);
+  late final SoundFileCache _cache = ref.read(soundFileCacheProvider);
+
+  Timer? _timer;
+  Timer? _fadeTicker;
+
+  @override
+  MixerState build() {
+    ref.onDispose(() {
+      _timer?.cancel();
+      _fadeTicker?.cancel();
+    });
+    final fade = ref.read(appProvider).fadeSeconds;
+    // Restore the last played mix (paused), so returning users one-tap play.
+    final restored = _restoreLastMix();
+    return MixerState(
+      volumes: restored,
+      playing: false,
+      preparing: {},
+      timerEndsAt: null,
+      fadeSeconds: fade,
+    );
+  }
+
+  Map<String, double> _restoreLastMix() {
+    try {
+      final raw = ref.read(prefsProvider).getString(_kLastMix);
+      if (raw == null || raw.isEmpty) return {};
+      final map = Map<String, dynamic>.from(jsonDecode(raw) as Map)
+          .map((k, v) => MapEntry(k, (v as num).toDouble()));
+      // Drop sounds that no longer exist.
+      map.removeWhere((k, v) => !kSoundCatalog.any((d) => d.id == k));
+      return map;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> _persistLastMix() async {
+    await ref.read(prefsProvider).setString(
+        _kLastMix, jsonEncode(state.volumes));
+  }
+
+  bool isActive(String soundId) => state.volumes.containsKey(soundId);
+
+  Future<void> toggleSound(String soundId) async {
+    if (state.volumes.containsKey(soundId)) {
+      await removeSound(soundId);
+    } else {
+      await addSound(soundId, volume: 0.7);
+    }
+  }
+
+  Future<void> addSound(String soundId, {double volume = 0.7}) async {
+    final def = soundById(soundId);
+    state = state.copyWith(
+      volumes: {...state.volumes, soundId: volume},
+      preparing: {...state.preparing, soundId},
+    );
+    await _persistLastMix();
+    try {
+      final path = await _cache.fileFor(def);
+      if (!state.volumes.containsKey(soundId)) return; // removed meanwhile
+      final title = def.nameOf(ref.read(stringsProvider));
+      await _backend.play(soundId, path, volume, title);
+      state = state.copyWith(
+        preparing: {...state.preparing}..remove(soundId),
+        playing: true,
+      );
+    } catch (_) {
+      // Roll back a sound that failed to prepare.
+      final v = {...state.volumes}..remove(soundId);
+      state = state.copyWith(
+        volumes: v,
+        preparing: {...state.preparing}..remove(soundId),
+      );
+      await _persistLastMix();
+    }
+  }
+
+  Future<void> removeSound(String soundId) async {
+    final v = {...state.volumes}..remove(soundId);
+    state = state.copyWith(volumes: v, playing: v.isNotEmpty && state.playing);
+    await _backend.stop(soundId);
+    await _persistLastMix();
+    if (v.isEmpty) await cancelTimer();
+  }
+
+  Future<void> setVolume(String soundId, double volume) async {
+    if (!state.volumes.containsKey(soundId)) return;
+    state = state.copyWith(volumes: {...state.volumes, soundId: volume});
+    await _backend.setVolume(soundId, volume);
+    await _persistLastMix();
+  }
+
+  Future<void> playPause() async {
+    if (state.playing) {
+      await _backend.pauseAll();
+      state = state.copyWith(playing: false);
+    } else if (state.volumes.isNotEmpty) {
+      await _backend.resumeAll();
+      state = state.copyWith(playing: true);
+    }
+  }
+
+  Future<void> playMix(Map<String, double> volumes) async {
+    await stopAll();
+    for (final e in volumes.entries) {
+      // Sequential add keeps generation load predictable.
+      await addSound(e.key, volume: e.value);
+    }
+  }
+
+  Future<void> stopAll() async {
+    await cancelTimer();
+    for (final id in state.volumes.keys.toList()) {
+      await _backend.stop(id);
+    }
+    state = state.copyWith(volumes: {}, playing: false, timerEndsAt: () => null);
+    await _persistLastMix();
+  }
+
+  // --- Sleep timer ---
+
+  Future<void> startTimer(Duration duration) async {
+    await cancelTimer();
+    final endsAt = DateTime.now().add(duration);
+    state = state.copyWith(timerEndsAt: () => endsAt);
+    _timer = Timer(duration, () => _runFadeOut());
+  }
+
+  Future<void> cancelTimer() async {
+    _timer?.cancel();
+    _fadeTicker?.cancel();
+    _timer = null;
+    state = state.copyWith(timerEndsAt: () => null);
+  }
+
+  Future<void> _runFadeOut() async {
+    final fade = Duration(seconds: state.fadeSeconds);
+    final endsAt = DateTime.now().add(fade);
+    state = state.copyWith(timerEndsAt: () => endsAt);
+
+    final baseVolumes = Map<String, double>.from(state.volumes);
+    const stepMs = 250;
+    final totalMs = fade.inMilliseconds;
+    var elapsed = 0;
+    _fadeTicker?.cancel();
+    _fadeTicker =
+        Timer.periodic(const Duration(milliseconds: stepMs), (t) async {
+      elapsed += stepMs;
+      final k = (1 - elapsed / totalMs).clamp(0.0, 1.0);
+      for (final e in baseVolumes.entries) {
+        await _backend.setVolume(e.key, e.value * k);
+      }
+      if (elapsed >= totalMs) {
+        t.cancel();
+        await stopAll();
+      }
+    });
+  }
+}
+
+/// Configures audio focus so playback ducks politely under calls/alarms.
+Future<void> configureAudioSession() async {
+  final session = await AudioSession.instance;
+  await session.configure(const AudioSessionConfiguration.music());
+}
+
+final audioBackendProvider = Provider<AudioBackend>((ref) {
+  final b = JustAudioBackend();
+  ref.onDispose(b.dispose);
+  return b;
+});
+
+final soundFileCacheProvider = Provider<SoundFileCache>((ref) => SoundFileCache());
+
+final mixerProvider =
+    NotifierProvider<MixerController, MixerState>(MixerController.new);

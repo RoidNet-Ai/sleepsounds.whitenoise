@@ -1,0 +1,182 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/strings.dart';
+import 'dsp.dart';
+
+enum SoundCategory { noise, water, nature, home, travel }
+
+class SoundDef {
+  const SoundDef({
+    required this.id,
+    required this.category,
+    required this.icon,
+    required this.make,
+    required this.nameOf,
+    required this.color,
+  });
+
+  final String id;
+  final SoundCategory category;
+  final IconData icon;
+  final SoundGenerator Function() make;
+  final String Function(Strings s) nameOf;
+
+  /// Accent color used on the tile when active.
+  final Color color;
+}
+
+/// The full catalog. Order within a category is the display order.
+final List<SoundDef> kSoundCatalog = [
+  // Noise colors
+  SoundDef(
+    id: 'white_noise',
+    category: SoundCategory.noise,
+    icon: Icons.grain,
+    make: WhiteNoiseGenerator.new,
+    nameOf: (s) => s.soundWhiteNoise,
+    color: const Color(0xFFB0BEC5),
+  ),
+  SoundDef(
+    id: 'pink_noise',
+    category: SoundCategory.noise,
+    icon: Icons.graphic_eq,
+    make: PinkNoiseGenerator.new,
+    nameOf: (s) => s.soundPinkNoise,
+    color: const Color(0xFFF48FB1),
+  ),
+  SoundDef(
+    id: 'brown_noise',
+    category: SoundCategory.noise,
+    icon: Icons.waves,
+    make: BrownNoiseGenerator.new,
+    nameOf: (s) => s.soundBrownNoise,
+    color: const Color(0xFFA1887F),
+  ),
+  // Water
+  SoundDef(
+    id: 'rain',
+    category: SoundCategory.water,
+    icon: Icons.water_drop_outlined,
+    make: RainGenerator.new,
+    nameOf: (s) => s.soundRain,
+    color: const Color(0xFF64B5F6),
+  ),
+  SoundDef(
+    id: 'heavy_rain',
+    category: SoundCategory.water,
+    icon: Icons.thunderstorm_outlined,
+    make: () => RainGenerator(heavy: true),
+    nameOf: (s) => s.soundHeavyRain,
+    color: const Color(0xFF42A5F5),
+  ),
+  SoundDef(
+    id: 'thunderstorm',
+    category: SoundCategory.water,
+    icon: Icons.bolt_outlined,
+    make: ThunderstormGenerator.new,
+    nameOf: (s) => s.soundThunderstorm,
+    color: const Color(0xFF7986CB),
+  ),
+  SoundDef(
+    id: 'ocean',
+    category: SoundCategory.water,
+    icon: Icons.sailing_outlined,
+    make: OceanGenerator.new,
+    nameOf: (s) => s.soundOcean,
+    color: const Color(0xFF4DD0E1),
+  ),
+  SoundDef(
+    id: 'stream',
+    category: SoundCategory.water,
+    icon: Icons.stream_outlined,
+    make: StreamGenerator.new,
+    nameOf: (s) => s.soundStream,
+    color: const Color(0xFF4DB6AC),
+  ),
+  SoundDef(
+    id: 'waterfall',
+    category: SoundCategory.water,
+    icon: Icons.waterfall_chart,
+    make: WaterfallGenerator.new,
+    nameOf: (s) => s.soundWaterfall,
+    color: const Color(0xFF81D4FA),
+  ),
+  // Nature
+  SoundDef(
+    id: 'wind',
+    category: SoundCategory.nature,
+    icon: Icons.air,
+    make: WindGenerator.new,
+    nameOf: (s) => s.soundWind,
+    color: const Color(0xFF90A4AE),
+  ),
+  SoundDef(
+    id: 'crickets',
+    category: SoundCategory.nature,
+    icon: Icons.nights_stay_outlined,
+    make: CricketsGenerator.new,
+    nameOf: (s) => s.soundCrickets,
+    color: const Color(0xFF9CCC65),
+  ),
+  SoundDef(
+    id: 'fireplace',
+    category: SoundCategory.nature,
+    icon: Icons.local_fire_department_outlined,
+    make: FireplaceGenerator.new,
+    nameOf: (s) => s.soundFireplace,
+    color: const Color(0xFFFF8A65),
+  ),
+  // Home
+  SoundDef(
+    id: 'fan',
+    category: SoundCategory.home,
+    icon: Icons.toys_outlined,
+    make: FanGenerator.new,
+    nameOf: (s) => s.soundFan,
+    color: const Color(0xFFA5D6A7),
+  ),
+  SoundDef(
+    id: 'air_conditioner',
+    category: SoundCategory.home,
+    icon: Icons.ac_unit_outlined,
+    make: AirConditionerGenerator.new,
+    nameOf: (s) => s.soundAirConditioner,
+    color: const Color(0xFF80DEEA),
+  ),
+  SoundDef(
+    id: 'hair_dryer',
+    category: SoundCategory.home,
+    icon: Icons.dry_outlined,
+    make: () => FanGenerator(toneHz: 900, wobbleHz: 2.4),
+    nameOf: (s) => s.soundHairDryer,
+    color: const Color(0xFFCE93D8),
+  ),
+  // Travel
+  SoundDef(
+    id: 'airplane',
+    category: SoundCategory.travel,
+    icon: Icons.flight_outlined,
+    make: AirplaneGenerator.new,
+    nameOf: (s) => s.soundAirplane,
+    color: const Color(0xFF90CAF9),
+  ),
+  SoundDef(
+    id: 'car_ride',
+    category: SoundCategory.travel,
+    icon: Icons.directions_car_outlined,
+    make: CarRideGenerator.new,
+    nameOf: (s) => s.soundCarRide,
+    color: const Color(0xFFFFCC80),
+  ),
+];
+
+SoundDef soundById(String id) =>
+    kSoundCatalog.firstWhere((d) => d.id == id, orElse: () => kSoundCatalog.first);
+
+String categoryName(Strings s, SoundCategory c) => switch (c) {
+      SoundCategory.noise => s.catNoise,
+      SoundCategory.water => s.catWater,
+      SoundCategory.nature => s.catNature,
+      SoundCategory.home => s.catHome,
+      SoundCategory.travel => s.catTravel,
+    };

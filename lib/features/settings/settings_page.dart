@@ -1,0 +1,244 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/audio/audio_engine.dart';
+import '../../core/config/app_config.dart';
+import '../../core/l10n/strings.dart';
+import '../../core/store/app_store.dart';
+import '../../core/theme/app_theme.dart';
+
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({super.key});
+
+  Future<void> _open(String url) async {
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(stringsProvider);
+    final theme = Theme.of(context);
+    final app = ref.watch(appProvider);
+    final store = ref.read(appProvider.notifier);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(s.settingsTitle)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
+          children: [
+            _header(theme, s.generalSection),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.language),
+                    title: Text(s.languageLabel),
+                    trailing: SegmentedButton<String>(
+                      segments: const [
+                        ButtonSegment(value: 'system', label: Text('Auto')),
+                        ButtonSegment(value: 'en', label: Text('EN')),
+                        ButtonSegment(value: 'ar', label: Text('عر')),
+                      ],
+                      selected: {app.languageCode},
+                      onSelectionChanged: (v) =>
+                          store.setLanguageCode(v.first),
+                    ),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.brightness_6_outlined),
+                    title: Text(s.themeLabel),
+                    trailing: SegmentedButton<String>(
+                      segments: [
+                        ButtonSegment(
+                            value: 'system',
+                            icon: const Icon(Icons.brightness_auto, size: 18),
+                            label: Text(s.themeSystem)),
+                        ButtonSegment(
+                            value: 'light',
+                            icon: const Icon(Icons.light_mode, size: 18),
+                            label: Text(s.themeLight)),
+                        ButtonSegment(
+                            value: 'dark',
+                            icon: const Icon(Icons.dark_mode, size: 18),
+                            label: Text(s.themeDark)),
+                      ],
+                      selected: {app.themeCode},
+                      onSelectionChanged: (v) => store.setThemeCode(v.first),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            _header(theme, s.timerSection),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.hourglass_bottom),
+                    title: Text(s.fadeDuration),
+                    trailing: SegmentedButton<int>(
+                      segments: [
+                        ButtonSegment(
+                            value: 30, label: Text(s.fadeShort)),
+                        ButtonSegment(
+                            value: 120, label: Text(s.fadeMedium)),
+                        ButtonSegment(
+                            value: 300, label: Text(s.fadeLong)),
+                      ],
+                      selected: {app.fadeSeconds},
+                      onSelectionChanged: (v) =>
+                          store.setFadeSeconds(v.first),
+                    ),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.bedtime_outlined),
+                    title: Text(s.keepPlayingNote,
+                        style: theme.textTheme.bodySmall),
+                  ),
+                ],
+              ),
+            ),
+            _header(theme, s.aboutSection),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.ios_share),
+                    title: Text(s.shareApp),
+                    onTap: () => SharePlus.instance.share(ShareParams(
+                        text:
+                            '${s.shareText}${AppConfig.playStoreUrl}',
+                        subject: s.shareSubject)),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.star_outline),
+                    title: Text(s.rateApp),
+                    onTap: () => _open(AppConfig.playStoreUrl),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.mail_outline),
+                    title: Text(s.feedback),
+                    onTap: () => _open(
+                        'mailto:${AppConfig.supportEmail}?subject=${Uri.encodeComponent(s.feedbackSubject)}'),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.privacy_tip_outlined),
+                    title: Text(s.privacyPolicy),
+                    onTap: () => _open(AppConfig.privacyPolicyUrl),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.description_outlined),
+                    title: Text(s.termsOfUse),
+                    onTap: () => _open(AppConfig.termsOfUseUrl),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.apps_outlined),
+                    title: Text(s.ourApps),
+                    onTap: () => _open(AppConfig.ourAppsUrl),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.info_outline),
+                    title: Text(s.aboutApp),
+                    onTap: () => _showAbout(context, s),
+                  ),
+                ],
+              ),
+            ),
+            _header(theme, ''),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.delete_outline,
+                    color: AppColors.accent),
+                title: Text(s.resetApp),
+                onTap: () => _confirmReset(context, ref, store, s),
+              ),
+            ),
+            const SizedBox(height: 16),
+            FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snap) => Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  '${s.version} ${snap.data?.version ?? ''} · ${AppConfig.developerName}',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _header(ThemeData theme, String label) {
+    if (label.isEmpty) return const SizedBox(height: 20);
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
+      child: Text(label.toUpperCase(),
+          style: theme.textTheme.labelMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+              letterSpacing: 1.2,
+              fontWeight: FontWeight.w700)),
+    );
+  }
+
+  void _showAbout(BuildContext context, Strings s) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 24, 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(s.aboutApp,
+                style: Theme.of(ctx)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 12),
+            Text(s.aboutBody),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmReset(BuildContext context, WidgetRef ref,
+      AppStore store, Strings s) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.resetApp),
+        content: Text(s.resetConfirm),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(s.cancel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(s.reset)),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await ref.read(mixerProvider.notifier).stopAll();
+      await store.resetAll();
+    }
+  }
+}

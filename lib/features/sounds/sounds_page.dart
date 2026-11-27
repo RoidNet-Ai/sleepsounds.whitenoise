@@ -1,0 +1,213 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/audio/audio_engine.dart';
+import '../../core/audio/sound_catalog.dart';
+import '../../core/l10n/strings.dart';
+
+/// Home: the sound catalog grid with category filter and search.
+class SoundsPage extends ConsumerStatefulWidget {
+  const SoundsPage({super.key});
+
+  @override
+  ConsumerState<SoundsPage> createState() => _SoundsPageState();
+}
+
+class _SoundsPageState extends ConsumerState<SoundsPage> {
+  SoundCategory? _category; // null = all
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final s = ref.watch(stringsProvider);
+    final mixer = ref.watch(mixerProvider);
+
+    final items = kSoundCatalog.where((d) {
+      if (_category != null && d.category != _category) return false;
+      if (_query.isNotEmpty &&
+          !d.nameOf(s).toLowerCase().contains(_query.toLowerCase())) {
+        return false;
+      }
+      return true;
+    }).toList();
+
+    return Scaffold(
+      appBar: AppBar(title: Text(s.soundsTitle)),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 8),
+              child: SearchBar(
+                hintText: s.searchHint,
+                leading: const Icon(Icons.search),
+                elevation: const WidgetStatePropertyAll(0),
+                onChanged: (v) => setState(() => _query = v),
+              ),
+            ),
+            SizedBox(
+              height: 44,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsetsDirectional.only(start: 16),
+                children: [
+                  _chip(s.catAll, _category == null,
+                      () => setState(() => _category = null)),
+                  for (final c in SoundCategory.values)
+                    _chip(categoryName(s, c), _category == c,
+                        () => setState(() => _category = c)),
+                ],
+              ),
+            ),
+            Expanded(
+              child: GridView.builder(
+                padding: const EdgeInsets.all(16),
+                gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 0.86,
+                ),
+                itemCount: items.length,
+                itemBuilder: (_, i) =>
+                    _SoundTile(def: items[i], mixer: mixer),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _chip(String label, bool selected, VoidCallback onTap) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: FilterChip(
+        label: Text(label),
+        selected: selected,
+        showCheckmark: false,
+        onSelected: (_) => onTap(),
+      ),
+    );
+  }
+}
+
+class _SoundTile extends ConsumerWidget {
+  const _SoundTile({required this.def, required this.mixer});
+
+  final SoundDef def;
+  final MixerState mixer;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(stringsProvider);
+    final theme = Theme.of(context);
+    final active = mixer.volumes.containsKey(def.id);
+    final preparing = mixer.preparing.contains(def.id);
+
+    return Card(
+      color: active
+          ? def.color.withValues(alpha: 0.22)
+          : theme.cardTheme.color,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: active
+            ? BorderSide(color: def.color, width: 1.6)
+            : BorderSide.none,
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => ref.read(mixerProvider.notifier).toggleSound(def.id),
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (preparing)
+                SizedBox(
+                    width: 28,
+                    height: 28,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2.4, color: def.color))
+              else if (active)
+                _PlayingBars(color: def.color)
+              else
+                Icon(def.icon, size: 30, color: def.color),
+              const SizedBox(height: 10),
+              Text(
+                def.nameOf(s),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                preparing
+                    ? s.preparing
+                    : (active ? '${(mixer.volumes[def.id]! * 100).round()}%' : s.tapToPlay),
+                style: theme.textTheme.labelSmall
+                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Simple animated equalizer bars for the active state.
+class _PlayingBars extends StatefulWidget {
+  const _PlayingBars({required this.color});
+  final Color color;
+
+  @override
+  State<_PlayingBars> createState() => _PlayingBarsState();
+}
+
+class _PlayingBarsState extends State<_PlayingBars>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
+        ..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (_, _) => SizedBox(
+        height: 30,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            for (var i = 0; i < 3; i++)
+              Container(
+                width: 5,
+                height: 10 +
+                    18 *
+                        (0.5 +
+                            0.5 *
+                                (i.isEven ? _c.value : 1 - _c.value)),
+                margin: const EdgeInsets.symmetric(horizontal: 2),
+                decoration: BoxDecoration(
+                  color: widget.color,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

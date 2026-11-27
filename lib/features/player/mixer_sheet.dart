@@ -1,0 +1,177 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/audio/audio_engine.dart';
+import '../../core/audio/sound_catalog.dart';
+import '../../core/l10n/strings.dart';
+import '../../core/store/app_store.dart';
+
+/// Bottom sheet with per-sound volume sliders, sleep timer and mix saving.
+Future<void> showMixerSheet(BuildContext context) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => const MixerSheet(),
+  );
+}
+
+class MixerSheet extends ConsumerWidget {
+  const MixerSheet({super.key});
+
+  static const _timerOptions = <Duration?>[
+    null,
+    Duration(minutes: 5),
+    Duration(minutes: 10),
+    Duration(minutes: 15),
+    Duration(minutes: 30),
+    Duration(minutes: 45),
+    Duration(hours: 1),
+    Duration(hours: 2),
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(stringsProvider);
+    final mixer = ref.watch(mixerProvider);
+    final theme = Theme.of(context);
+    final notifier = ref.read(mixerProvider.notifier);
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(s.mixer,
+                style: theme.textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            for (final entry in mixer.volumes.entries)
+              _volumeRow(context, ref, entry.key, entry.value),
+            const SizedBox(height: 12),
+            Text(s.sleepTimer,
+                style: theme.textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final d in _timerOptions)
+                  ChoiceChip(
+                    label: Text(d == null
+                        ? s.timerOff
+                        : d.inHours >= 1
+                            ? s.timerHours(d.inHours)
+                            : s.timerMinutes(d.inMinutes)),
+                    selected: d == null
+                        ? mixer.timerEndsAt == null
+                        : mixer.timerEndsAt != null &&
+                            (mixer.timerEndsAt!
+                                        .difference(DateTime.now())
+                                        .inSeconds -
+                                    d.inSeconds)
+                                .abs() <
+                            90,
+                    onSelected: (_) {
+                      if (d == null) {
+                        notifier.cancelTimer();
+                      } else {
+                        notifier.startTimer(d);
+                      }
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(s.fadeOutNote, style: theme.textTheme.labelSmall),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.stop_outlined),
+                    label: Text(s.stopAll),
+                    onPressed: () {
+                      notifier.stopAll();
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton.icon(
+                    icon: const Icon(Icons.save_outlined),
+                    label: Text(s.saveMix),
+                    onPressed: () => _saveMix(context, ref),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _volumeRow(
+      BuildContext context, WidgetRef ref, String soundId, double volume) {
+    final s = ref.watch(stringsProvider);
+    final def = soundById(soundId);
+    return Row(
+      children: [
+        Icon(def.icon, color: def.color),
+        const SizedBox(width: 8),
+        SizedBox(
+            width: 96,
+            child: Text(def.nameOf(s),
+                maxLines: 1, overflow: TextOverflow.ellipsis)),
+        Expanded(
+          child: Slider(
+            value: volume,
+            onChanged: (v) =>
+                ref.read(mixerProvider.notifier).setVolume(soundId, v),
+          ),
+        ),
+        IconButton(
+          icon: const Icon(Icons.remove_circle_outline, size: 20),
+          onPressed: () =>
+              ref.read(mixerProvider.notifier).removeSound(soundId),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _saveMix(BuildContext context, WidgetRef ref) async {
+    final s = ref.read(stringsProvider);
+    final controller = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.saveMix),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(hintText: s.nameYourMix),
+          onSubmitted: (v) => Navigator.pop(ctx, v),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: Text(s.cancel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, controller.text),
+              child: Text(s.save)),
+        ],
+      ),
+    );
+    if (name == null || name.trim().isEmpty) return;
+    final volumes = ref.read(mixerProvider).volumes;
+    await ref.read(appProvider.notifier).saveMix(name.trim(), volumes);
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(s.mixSaved)));
+    }
+  }
+}
