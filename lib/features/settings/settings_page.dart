@@ -94,9 +94,27 @@ class SettingsPage extends ConsumerWidget {
                       padding: const EdgeInsets.only(top: 8),
                       child: SegmentedButton<int>(
                         segments: [
-                          ButtonSegment(value: 30, label: Text(s.fadeShort)),
-                          ButtonSegment(value: 120, label: Text(s.fadeMedium)),
-                          ButtonSegment(value: 300, label: Text(s.fadeLong)),
+                          ButtonSegment(
+                            value: 30,
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(s.fadeShort, maxLines: 1),
+                            ),
+                          ),
+                          ButtonSegment(
+                            value: 120,
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(s.fadeMedium, maxLines: 1),
+                            ),
+                          ),
+                          ButtonSegment(
+                            value: 300,
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(s.fadeLong, maxLines: 1),
+                            ),
+                          ),
                         ],
                         selected: {app.fadeSeconds},
                         onSelectionChanged: (v) =>
