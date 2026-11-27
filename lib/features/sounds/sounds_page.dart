@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/audio/audio_engine.dart';
 import '../../core/audio/sound_catalog.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/store/app_store.dart';
+import '../night/night_clock_page.dart';
 
 /// Home: the sound catalog grid with category filter and search.
 class SoundsPage extends ConsumerStatefulWidget {
@@ -15,14 +17,17 @@ class SoundsPage extends ConsumerStatefulWidget {
 
 class _SoundsPageState extends ConsumerState<SoundsPage> {
   SoundCategory? _category; // null = all
+  bool _favorites = false;
   String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final s = ref.watch(stringsProvider);
     final mixer = ref.watch(mixerProvider);
+    final favs = ref.watch(appProvider).favoriteSounds;
 
     final items = kSoundCatalog.where((d) {
+      if (_favorites && !favs.contains(d.id)) return false;
       if (_category != null && d.category != _category) return false;
       if (_query.isNotEmpty &&
           !d.nameOf(s).toLowerCase().contains(_query.toLowerCase())) {
@@ -32,7 +37,16 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
     }).toList();
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.soundsTitle)),
+      appBar: AppBar(
+        title: Text(s.soundsTitle),
+        actions: [
+          IconButton(
+            tooltip: s.nightClock,
+            icon: const Icon(Icons.nightlight_outlined),
+            onPressed: () => openNightClock(context),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
@@ -51,16 +65,36 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsetsDirectional.only(start: 16),
                 children: [
-                  _chip(s.catAll, _category == null,
-                      () => setState(() => _category = null)),
+                  _chip(s.catAll, _category == null && !_favorites,
+                      () => setState(() {
+                            _category = null;
+                            _favorites = false;
+                          })),
+                  _chip('★ ${s.catFavorites}', _favorites,
+                      () => setState(() {
+                            _category = null;
+                            _favorites = true;
+                          })),
                   for (final c in SoundCategory.values)
                     _chip(categoryName(s, c), _category == c,
-                        () => setState(() => _category = c)),
+                        () => setState(() {
+                              _category = c;
+                              _favorites = false;
+                            })),
                 ],
               ),
             ),
             Expanded(
-              child: GridView.builder(
+              child: items.isEmpty
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(32),
+                        child: Text(s.noFavorites,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyLarge),
+                      ),
+                    )
+                  : GridView.builder(
                 padding: const EdgeInsets.all(16),
                 gridDelegate:
                     const SliverGridDelegateWithFixedCrossAxisCount(
@@ -105,6 +139,7 @@ class _SoundTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final active = mixer.volumes.containsKey(def.id);
     final preparing = mixer.preparing.contains(def.id);
+    final fav = ref.watch(appProvider).favoriteSounds.contains(def.id);
 
     return Card(
       color: active
@@ -119,6 +154,8 @@ class _SoundTile extends ConsumerWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () => ref.read(mixerProvider.notifier).toggleSound(def.id),
+        onLongPress: () =>
+            ref.read(appProvider.notifier).toggleFavoriteSound(def.id),
         child: Padding(
           padding: const EdgeInsets.all(10),
           child: Column(
@@ -139,7 +176,7 @@ class _SoundTile extends ConsumerWidget {
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    def.nameOf(s),
+                    '${fav ? '★ ' : ''}${def.nameOf(s)}',
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     style: theme.textTheme.labelLarge?.copyWith(

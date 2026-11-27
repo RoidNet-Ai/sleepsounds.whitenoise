@@ -13,6 +13,7 @@ import 'package:sleep_sounds/app.dart';
 import 'package:sleep_sounds/core/audio/audio_engine.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
 import 'package:sleep_sounds/features/player/mixer_sheet.dart';
+import 'package:sleep_sounds/features/night/night_clock_page.dart';
 
 import 'store_test.dart' show FakeBackend, FakeCache;
 
@@ -32,8 +33,12 @@ Future<void> _loadFonts() async {
   await almaraiLoader.load();
 }
 
-Map<String, Object> _seed({required bool onboarded, String language = 'en'}) {
+Map<String, Object> _seed(
+    {required bool onboarded, String language = 'en', bool extras = false}) {
   return {
+    if (extras) 'favoriteSounds': ['rain', 'ocean', 'heartbeat'],
+    if (extras) 'favoriteMixes': ['curated_night_train'],
+    if (extras) 'reminderMinutes': 1350,
     'onboarded': onboarded,
     'languageCode': language,
     'themeCode': 'dark',
@@ -43,12 +48,12 @@ Map<String, Object> _seed({required bool onboarded, String language = 'en'}) {
 }
 
 Future<void> _pumpApp(WidgetTester tester,
-    {required bool onboarded, String language = 'en'}) async {
+    {required bool onboarded, String language = 'en', bool extras = false}) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues(
-      _seed(onboarded: onboarded, language: language));
+      _seed(onboarded: onboarded, language: language, extras: extras));
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     overrides: [
@@ -178,4 +183,38 @@ void main() {
     await _settle(tester);
     await _shot(tester, 'shot_onboarding_ar.png');
   });
+
+  for (final lang in ['en', 'ar']) {
+    final suf = lang == 'ar' ? '_ar' : '';
+    testWidgets('feature screens - $lang', tags: ['screenshots'],
+        (tester) async {
+      await _pumpApp(tester, onboarded: true, language: lang, extras: true);
+      _go(tester, '/sounds');
+      await _settle(tester);
+      await tester.tap(find.text(lang == 'ar' ? '★ المفضلة' : '★ Favorites'));
+      await _settle(tester);
+      await _shot(tester, 'feat_favorites$suf.png');
+      await tester.tap(find.text(lang == 'ar' ? 'الكل' : 'All').first);
+      await _settle(tester);
+      await tester.tap(find.byIcon(Icons.nightlight_outlined));
+      await tester.pump(const Duration(milliseconds: 600));
+      await _settle(tester);
+      await _shot(tester, 'feat_night$suf.png',
+          from: find.ancestor(
+                  of: find.byType(NightClockPage),
+                  matching: find.byType(RepaintBoundary))
+              .last);
+      await tester.tap(find.byType(NightClockPage));
+      await tester.pump(const Duration(milliseconds: 600));
+      await _settle(tester);
+      _go(tester, '/mixes');
+      await _settle(tester);
+      await _shot(tester, 'feat_mixes$suf.png');
+      _go(tester, '/settings');
+      await _settle(tester);
+      await tester.drag(find.byType(ListView).first, const Offset(0, -260));
+      await _settle(tester);
+      await _shot(tester, 'feat_settings$suf.png');
+    });
+  }
 }

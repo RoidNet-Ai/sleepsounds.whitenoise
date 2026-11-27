@@ -107,6 +107,9 @@ class RainGenerator extends SoundGenerator {
 
 /// Thunderstorm: rain bed plus scheduled low-frequency thunder rumbles.
 class ThunderstormGenerator extends SoundGenerator {
+  ThunderstormGenerator({this.rainMix = 0.75, this.rumble = 2.6});
+  final double rainMix;
+  final double rumble;
   final RainGenerator _rain = RainGenerator();
   final OnePoleLowPass _rumbleLp = OnePoleLowPass(120);
   double _rumbleEnv = 0;
@@ -125,7 +128,7 @@ class ThunderstormGenerator extends SoundGenerator {
       }
       _rumbleEnv *= _rumbleDecay;
       final w = random.nextDouble() * 2 - 1;
-      out[i] = (out[i] * 0.75 + _rumbleLp.next(w) * _rumbleEnv * 2.6)
+      out[i] = (out[i] * rainMix + _rumbleLp.next(w) * _rumbleEnv * rumble)
           .clamp(-1.0, 1.0);
     }
   }
@@ -170,10 +173,14 @@ class OceanGenerator extends SoundGenerator {
 
 /// River / stream: bright, lively babble from fast-wandering band filtering.
 class StreamGenerator extends SoundGenerator {
-  final _lp = OnePoleLowPass(2400);
-  final _hp = OnePoleHighPass(700);
+  StreamGenerator({double lowHz = 2400, double highHz = 700, double rateHz = 7})
+      : _lp = OnePoleLowPass(lowHz),
+        _hp = OnePoleHighPass(highHz),
+        _modRate = 2 * pi * rateHz / kSampleRate;
+  final OnePoleLowPass _lp;
+  final OnePoleHighPass _hp;
   double _modPhase = 0;
-  final double _modRate = 2 * pi * 7 / kSampleRate;
+  final double _modRate;
 
   @override
   void render(List<double> out, int frames, Random random) {
@@ -420,5 +427,152 @@ void normalize(List<double> samples, {double peak = 0.89}) {
   final g = peak / maxAbs;
   for (var i = 0; i < samples.length; i++) {
     samples[i] *= g;
+  }
+}
+
+
+/// Green noise: the mid-band of white noise, centered near 500 Hz.
+class GreenNoiseGenerator extends SoundGenerator {
+  final _lp = OnePoleLowPass(900);
+  final _lp2 = OnePoleLowPass(900);
+  final _hp = OnePoleHighPass(250);
+  final _hp2 = OnePoleHighPass(250);
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      final w = random.nextDouble() * 2 - 1;
+      out[i] = (_hp2.next(_hp.next(_lp2.next(_lp.next(w)))) * 4.2)
+          .clamp(-1.0, 1.0);
+    }
+  }
+}
+
+/// Rain on leaves: soft, bright patter with many small irregular drops.
+class RainLeavesGenerator extends SoundGenerator {
+  final _lp = OnePoleLowPass(5200);
+  final _hp = OnePoleHighPass(900);
+  final _tick = OnePoleHighPass(2200);
+  double _drop = 0;
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      final w = random.nextDouble() * 2 - 1;
+      var s = _hp.next(_lp.next(w)) * 1.5;
+      if (random.nextDouble() < 0.006) _drop = 0.4 + random.nextDouble() * 0.6;
+      _drop *= 0.992;
+      s += _tick.next(_drop * (random.nextDouble() * 2 - 1)) * 1.1;
+      out[i] = s.clamp(-1.0, 1.0);
+    }
+  }
+}
+
+/// Wind chimes: soft pentatonic bell pings that ring out and overlap.
+class WindChimesGenerator extends SoundGenerator {
+  static const _notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+  final List<double> _phase = List.filled(4, 0);
+  final List<double> _freq = List.filled(4, 880);
+  final List<double> _env = List.filled(4, 0);
+  final _air = OnePoleLowPass(300);
+  int _next = kSampleRate;
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      if (--_next <= 0) {
+        final v = random.nextInt(4);
+        _freq[v] = _notes[random.nextInt(_notes.length)];
+        _env[v] = 0.35 + random.nextDouble() * 0.4;
+        _next = (kSampleRate * (0.5 + random.nextDouble() * 2.5)).round();
+      }
+      var s = 0.0;
+      for (var v = 0; v < 4; v++) {
+        if (_env[v] < 0.0005) continue;
+        _phase[v] += 2 * pi * _freq[v] / kSampleRate;
+        if (_phase[v] > 2 * pi) _phase[v] -= 2 * pi;
+        s += (sin(_phase[v]) + 0.25 * sin(_phase[v] * 2.76)) * _env[v];
+        _env[v] *= 0.99993;
+      }
+      final air = _air.next(random.nextDouble() * 2 - 1) * 0.08;
+      out[i] = (s * 0.35 + air).clamp(-1.0, 1.0);
+    }
+  }
+}
+
+/// Night train: steady low rumble with a rhythmic double clack of the rails.
+class TrainGenerator extends SoundGenerator {
+  final _rumble = OnePoleLowPass(160);
+  final _clackLp = OnePoleLowPass(1400);
+  final _clackHp = OnePoleHighPass(300);
+  int _pos = 0;
+  final int _period = (kSampleRate * 0.62).round();
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      _pos = (_pos + 1) % _period;
+      final t = _pos / kSampleRate;
+      double env(double at) {
+        final d = t - at;
+        return d < 0 ? 0 : exp(-d * 38);
+      }
+      final clack = env(0.0) + 0.7 * env(0.14);
+      final w = random.nextDouble() * 2 - 1;
+      final bed = _rumble.next(w) * 3.0;
+      final click = _clackHp.next(_clackLp.next(w)) * clack * 1.6;
+      out[i] = (bed * 0.8 + click).clamp(-1.0, 1.0);
+    }
+  }
+}
+
+/// Washing machine: motor hum with a slow sloshing swell.
+class WashingMachineGenerator extends SoundGenerator {
+  final _lp = OnePoleLowPass(500);
+  final _slosh = OnePoleLowPass(1500);
+  double _phase = 0;
+  double _tone = 0;
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      _phase += 2 * pi * 0.45 / kSampleRate;
+      if (_phase > 2 * pi) _phase -= 2 * pi;
+      _tone += 2 * pi * 96 / kSampleRate;
+      if (_tone > 2 * pi) _tone -= 2 * pi;
+      final swell = 0.55 + 0.45 * sin(_phase);
+      final w = random.nextDouble() * 2 - 1;
+      final s = _lp.next(w) * 2.4 + _slosh.next(w) * 0.9 * swell +
+          sin(_tone) * 0.12;
+      out[i] = (s * 0.7).clamp(-1.0, 1.0);
+    }
+  }
+}
+
+/// Heartbeat: a slow, warm lub-dub at about 66 bpm over a soft low bed.
+class HeartbeatGenerator extends SoundGenerator {
+  final _lp = OnePoleLowPass(110);
+  final _bed = OnePoleLowPass(180);
+  int _pos = 0;
+  final int _period = (kSampleRate * 0.9).round();
+  double _phase = 0;
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      _pos = (_pos + 1) % _period;
+      final t = _pos / kSampleRate;
+      double thump(double at, double amp) {
+        final d = t - at;
+        return d < 0 ? 0 : amp * exp(-d * 24);
+      }
+      final env = thump(0.0, 1.0) + thump(0.26, 0.7);
+      _phase += 2 * pi * 58 / kSampleRate;
+      if (_phase > 2 * pi) _phase -= 2 * pi;
+      final w = random.nextDouble() * 2 - 1;
+      final beat = (sin(_phase) * 0.7 + _lp.next(w) * 2.0) * env;
+      final bed = _bed.next(w) * 0.5;
+      out[i] = (beat * 0.9 + bed * 0.4).clamp(-1.0, 1.0);
+    }
   }
 }

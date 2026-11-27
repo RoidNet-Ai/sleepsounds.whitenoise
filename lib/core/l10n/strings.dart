@@ -53,6 +53,24 @@ abstract class Strings {
   String get soundHairDryer;
   String get soundAirplane;
   String get soundCarRide;
+  String get bedtimeReminder;
+  String get reminderOff;
+  String get reminderTitle;
+  String get reminderBody;
+  String get reminderDenied;
+  String get soundGreenNoise;
+  String get soundRainLeaves;
+  String get soundDistantThunder;
+  String get soundBrook;
+  String get soundWindChimes;
+  String get soundTrain;
+  String get soundWashingMachine;
+  String get soundHeartbeat;
+  String get catFavorites;
+  String get nightClock;
+  String get customTimer;
+  String get noFavorites;
+  String get tapToExit;
 
   // Player / mixer
   String get nowPlaying;
@@ -207,6 +225,42 @@ class EnStrings extends Strings {
   String get soundAirplane => 'Airplane Cabin';
   @override
   String get soundCarRide => 'Car Ride';
+  @override
+  String get bedtimeReminder => 'Bedtime reminder';
+  @override
+  String get reminderOff => 'Off';
+  @override
+  String get reminderTitle => 'Time to wind down';
+  @override
+  String get reminderBody => 'Start your sleep sounds and drift off.';
+  @override
+  String get reminderDenied => 'Notifications are off. Allow them in system settings to get reminders.';
+  @override
+  String get soundGreenNoise => 'Green Noise';
+  @override
+  String get soundRainLeaves => 'Rain on Leaves';
+  @override
+  String get soundDistantThunder => 'Distant Thunder';
+  @override
+  String get soundBrook => 'Bubbling Brook';
+  @override
+  String get soundWindChimes => 'Wind Chimes';
+  @override
+  String get soundTrain => 'Night Train';
+  @override
+  String get soundWashingMachine => 'Washing Machine';
+  @override
+  String get soundHeartbeat => 'Heartbeat';
+  @override
+  String get catFavorites => 'Favorites';
+  @override
+  String get nightClock => 'Night clock';
+  @override
+  String get customTimer => 'Custom';
+  @override
+  String get noFavorites => 'Long-press a sound to add it to Favorites.';
+  @override
+  String get tapToExit => 'Tap to exit';
 
   @override
   String get nowPlaying => 'Now playing';
@@ -416,6 +470,42 @@ class ArStrings extends Strings {
   String get soundAirplane => 'مقصورة طائرة';
   @override
   String get soundCarRide => 'رحلة سيارة';
+  @override
+  String get bedtimeReminder => 'تذكير وقت النوم';
+  @override
+  String get reminderOff => 'متوقف';
+  @override
+  String get reminderTitle => 'حان وقت الاسترخاء';
+  @override
+  String get reminderBody => 'شغّل أصوات النوم واستسلم للنوم.';
+  @override
+  String get reminderDenied => 'الإشعارات متوقفة. اسمح بها من إعدادات النظام لتصلك التذكيرات.';
+  @override
+  String get soundGreenNoise => 'ضوضاء خضراء';
+  @override
+  String get soundRainLeaves => 'مطر على الأوراق';
+  @override
+  String get soundDistantThunder => 'رعد بعيد';
+  @override
+  String get soundBrook => 'جدول متدفق';
+  @override
+  String get soundWindChimes => 'أجراس الريح';
+  @override
+  String get soundTrain => 'قطار الليل';
+  @override
+  String get soundWashingMachine => 'غسالة';
+  @override
+  String get soundHeartbeat => 'نبض القلب';
+  @override
+  String get catFavorites => 'المفضلة';
+  @override
+  String get nightClock => 'ساعة الليل';
+  @override
+  String get customTimer => 'مخصص';
+  @override
+  String get noFavorites => 'اضغط مطولًا على صوت لإضافته إلى المفضلة.';
+  @override
+  String get tapToExit => 'اضغط للخروج';
 
   @override
   String get nowPlaying => 'يُشغَّل الآن';

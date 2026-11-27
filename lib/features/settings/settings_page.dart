@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/audio/audio_engine.dart';
 import '../../core/config/app_config.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/reminder/bedtime_reminder.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
@@ -15,6 +16,34 @@ class SettingsPage extends ConsumerWidget {
 
   Future<void> _open(String url) async {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  }
+
+  Future<void> _setReminder(BuildContext context, WidgetRef ref, Strings s,
+      AppState app, bool on) async {
+    final store = ref.read(appProvider.notifier);
+    if (!on) {
+      await BedtimeReminder.cancel();
+      await store.setReminderMinutes(null);
+      return;
+    }
+    final initial = app.reminderMinutes ?? 22 * 60 + 30;
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: initial ~/ 60, minute: initial % 60),
+    );
+    if (picked == null) return;
+    final allowed = await BedtimeReminder.requestPermission();
+    if (!allowed) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(s.reminderDenied)));
+      }
+      return;
+    }
+    final minutes = picked.hour * 60 + picked.minute;
+    await BedtimeReminder.schedule(minutes,
+        title: s.reminderTitle, body: s.reminderBody);
+    await store.setReminderMinutes(minutes);
   }
 
   @override
@@ -121,6 +150,22 @@ class SettingsPage extends ConsumerWidget {
                             store.setFadeSeconds(v.first),
                       ),
                     ),
+                  ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.alarm_outlined),
+                    title: Text(s.bedtimeReminder),
+                    subtitle: Text(app.reminderMinutes == null
+                        ? s.reminderOff
+                        : TimeOfDay(
+                                hour: app.reminderMinutes! ~/ 60,
+                                minute: app.reminderMinutes! % 60)
+                            .format(context)),
+                    trailing: Switch(
+                      value: app.reminderMinutes != null,
+                      onChanged: (on) => _setReminder(context, ref, s, app, on),
+                    ),
+                    onTap: () => _setReminder(context, ref, s, app, true),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(

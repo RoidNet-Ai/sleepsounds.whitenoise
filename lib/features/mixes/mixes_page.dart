@@ -15,6 +15,12 @@ class MixesPage extends ConsumerWidget {
     final s = ref.watch(stringsProvider);
     final app = ref.watch(appProvider);
     final theme = Theme.of(context);
+    List<SavedMix> favFirst(List<SavedMix> l) => [
+          ...l.where((m) => app.favoriteMixes.contains(m.id)),
+          ...l.where((m) => !app.favoriteMixes.contains(m.id)),
+        ];
+    final saved = favFirst(app.savedMixes);
+    final curated = favFirst(curatedMixes());
 
     return Scaffold(
       appBar: AppBar(title: Text(s.mixesTitle)),
@@ -49,11 +55,10 @@ class MixesPage extends ConsumerWidget {
               Card(
                 child: Column(
                   children: [
-                    for (var i = 0; i < app.savedMixes.length; i++) ...[
+                    for (var i = 0; i < saved.length; i++) ...[
                       if (i > 0)
                         const Divider(height: 1, indent: 16, endIndent: 16),
-                      _mixTile(context, ref, app.savedMixes[i],
-                          deletable: true),
+                      _mixTile(context, ref, saved[i], deletable: true),
                     ],
                   ],
                 ),
@@ -62,11 +67,10 @@ class MixesPage extends ConsumerWidget {
             Card(
               child: Column(
                 children: [
-                  for (var i = 0; i < curatedMixes().length; i++) ...[
+                  for (var i = 0; i < curated.length; i++) ...[
                     if (i > 0)
                       const Divider(height: 1, indent: 16, endIndent: 16),
-                    _mixTile(context, ref, curatedMixes()[i],
-                        deletable: false),
+                    _mixTile(context, ref, curated[i], deletable: false),
                   ],
                 ],
               ),
@@ -91,6 +95,7 @@ class MixesPage extends ConsumerWidget {
     final s = ref.watch(stringsProvider);
     final theme = Theme.of(context);
     final first = soundById(mix.volumes.keys.first);
+    final isFav = ref.watch(appProvider).favoriteMixes.contains(mix.id);
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: first.color.withValues(alpha: 0.2),
@@ -102,6 +107,13 @@ class MixesPage extends ConsumerWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          IconButton(
+            tooltip: s.catFavorites,
+            icon: Icon(isFav ? Icons.star : Icons.star_border),
+            color: isFav ? const Color(0xFFFFD54F) : null,
+            onPressed: () =>
+                ref.read(appProvider.notifier).toggleFavoriteMix(mix.id),
+          ),
           IconButton(
             icon: const Icon(Icons.play_circle_fill),
             color: theme.colorScheme.primary,
@@ -129,6 +141,10 @@ class MixesPage extends ConsumerWidget {
       'curated_deep_sleep' => ar ? 'نوم عميق' : 'Deep Sleep',
       'curated_cozy_cabin' => ar ? 'كوخ دافئ' : 'Cozy Cabin',
       'curated_focus' => ar ? 'تركيز' : 'Focus',
+      'curated_baby_calm' => ar ? 'هدوء الطفل' : 'Baby Calm',
+      'curated_night_train' => ar ? 'قطار الليل' : 'Night Train',
+      'curated_forest_rain' => ar ? 'مطر الغابة' : 'Forest Rain',
+      'curated_distant_storm' => ar ? 'عاصفة بعيدة' : 'Distant Storm',
       _ => id,
     };
   }

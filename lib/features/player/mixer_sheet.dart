@@ -83,6 +83,14 @@ class MixerSheet extends ConsumerWidget {
                       }
                     },
                   ),
+                ActionChip(
+                  avatar: const Icon(Icons.tune, size: 18),
+                  label: Text(s.customTimer),
+                  onPressed: () async {
+                    final m = await _pickMinutes(context, s);
+                    if (m != null) notifier.startTimer(Duration(minutes: m));
+                  },
+                ),
               ],
             ),
             const SizedBox(height: 4),
@@ -174,4 +182,42 @@ class MixerSheet extends ConsumerWidget {
           .showSnackBar(SnackBar(content: Text(s.mixSaved)));
     }
   }
+}
+
+
+Future<int?> _pickMinutes(BuildContext context, Strings s) {
+  var value = 45.0;
+  return showDialog<int>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setState) => AlertDialog(
+        title: Text(s.sleepTimer),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              value >= 60 && value % 60 == 0
+                  ? s.timerHours((value / 60).round())
+                  : s.timerMinutes(value.round()),
+              style: Theme.of(ctx).textTheme.headlineSmall,
+            ),
+            Slider(
+              value: value,
+              min: 5,
+              max: 180,
+              divisions: 35,
+              onChanged: (v) => setState(() => value = v),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, value.round()),
+              child: Text(s.customTimer)),
+        ],
+      ),
+    ),
+  );
 }

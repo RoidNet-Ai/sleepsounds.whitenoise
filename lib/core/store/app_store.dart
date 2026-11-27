@@ -66,6 +66,39 @@ List<SavedMix> curatedMixes() => [
         curated: true,
       ),
       SavedMix(
+        id: 'curated_baby_calm',
+        name: 'Baby Calm',
+        volumes: const {'heartbeat': 0.55, 'white_noise': 0.35},
+        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+        curated: true,
+      ),
+      SavedMix(
+        id: 'curated_night_train',
+        name: 'Night Train',
+        volumes: const {'train': 0.7, 'rain': 0.25},
+        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+        curated: true,
+      ),
+      SavedMix(
+        id: 'curated_forest_rain',
+        name: 'Forest Rain',
+        volumes: const {
+          'rain_leaves': 0.7,
+          'crickets': 0.25,
+          'wind_chimes': 0.2,
+          'brook': 0.3
+        },
+        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+        curated: true,
+      ),
+      SavedMix(
+        id: 'curated_distant_storm',
+        name: 'Distant Storm',
+        volumes: const {'distant_thunder': 0.7, 'rain': 0.3},
+        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+        curated: true,
+      ),
+      SavedMix(
         id: 'curated_focus',
         name: 'Focus',
         volumes: const {'pink_noise': 0.6, 'stream': 0.3},
@@ -81,6 +114,9 @@ class AppState {
     required this.themeCode, // 'system' | 'light' | 'dark'
     required this.fadeSeconds, // 30 | 120 | 300
     required this.savedMixes,
+    this.favoriteSounds = const [],
+    this.favoriteMixes = const [],
+    this.reminderMinutes,
   });
 
   final bool onboarded;
@@ -88,6 +124,11 @@ class AppState {
   final String themeCode;
   final int fadeSeconds;
   final List<SavedMix> savedMixes;
+  final List<String> favoriteSounds;
+  final List<String> favoriteMixes;
+
+  /// Bedtime reminder as minutes after midnight, null = off.
+  final int? reminderMinutes;
 
   static const initial = AppState(
     onboarded: false,
@@ -103,6 +144,9 @@ class AppState {
     String? themeCode,
     int? fadeSeconds,
     List<SavedMix>? savedMixes,
+    List<String>? favoriteSounds,
+    List<String>? favoriteMixes,
+    int? Function()? reminderMinutes,
   }) =>
       AppState(
         onboarded: onboarded ?? this.onboarded,
@@ -110,6 +154,10 @@ class AppState {
         themeCode: themeCode ?? this.themeCode,
         fadeSeconds: fadeSeconds ?? this.fadeSeconds,
         savedMixes: savedMixes ?? this.savedMixes,
+        favoriteSounds: favoriteSounds ?? this.favoriteSounds,
+        favoriteMixes: favoriteMixes ?? this.favoriteMixes,
+        reminderMinutes:
+            reminderMinutes != null ? reminderMinutes() : this.reminderMinutes,
       );
 }
 
@@ -119,6 +167,9 @@ class AppStore extends Notifier<AppState> {
   static const _kTheme = 'themeCode';
   static const _kFade = 'fadeSeconds';
   static const _kMixes = 'savedMixes';
+  static const _kFavSounds = 'favoriteSounds';
+  static const _kFavMixes = 'favoriteMixes';
+  static const _kReminder = 'reminderMinutes';
 
   SharedPreferences get _prefs => ref.read(prefsProvider);
 
@@ -131,6 +182,9 @@ class AppStore extends Notifier<AppState> {
       languageCode: p.getString(_kLanguage) ?? 'system',
       themeCode: p.getString(_kTheme) ?? 'system',
       fadeSeconds: p.getInt(_kFade) ?? 120,
+      favoriteSounds: p.getStringList(_kFavSounds) ?? const [],
+      favoriteMixes: p.getStringList(_kFavMixes) ?? const [],
+      reminderMinutes: p.getInt(_kReminder),
       savedMixes: [
         for (final s in mixesRaw)
           if (jsonDecode(s) is Map<String, dynamic>)
@@ -157,6 +211,29 @@ class AppStore extends Notifier<AppState> {
   Future<void> setFadeSeconds(int seconds) async {
     state = state.copyWith(fadeSeconds: seconds);
     await _prefs.setInt(_kFade, seconds);
+  }
+
+  Future<void> toggleFavoriteSound(String id) async {
+    final list = [...state.favoriteSounds];
+    list.contains(id) ? list.remove(id) : list.add(id);
+    state = state.copyWith(favoriteSounds: list);
+    await _prefs.setStringList(_kFavSounds, list);
+  }
+
+  Future<void> toggleFavoriteMix(String id) async {
+    final list = [...state.favoriteMixes];
+    list.contains(id) ? list.remove(id) : list.add(id);
+    state = state.copyWith(favoriteMixes: list);
+    await _prefs.setStringList(_kFavMixes, list);
+  }
+
+  Future<void> setReminderMinutes(int? minutes) async {
+    state = state.copyWith(reminderMinutes: () => minutes);
+    if (minutes == null) {
+      await _prefs.remove(_kReminder);
+    } else {
+      await _prefs.setInt(_kReminder, minutes);
+    }
   }
 
   Future<void> saveMix(String name, Map<String, double> volumes) async {
