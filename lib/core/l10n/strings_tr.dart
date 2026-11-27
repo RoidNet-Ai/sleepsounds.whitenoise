@@ -178,7 +178,7 @@ class TrStrings extends EnStrings {
   @override
   String get themeLabel => 'Tema';
   @override
-  String get themeSystem => 'Otomatik';
+  String get themeSystem => 'Oto';
   @override
   String get themeLight => 'Açık';
   @override

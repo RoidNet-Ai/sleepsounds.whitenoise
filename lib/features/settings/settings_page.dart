@@ -26,8 +26,13 @@ class SettingsPage extends ConsumerWidget {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   }
 
-  Future<void> _setReminder(BuildContext context, WidgetRef ref, Strings s,
-      AppState app, bool on) async {
+  Future<void> _setReminder(
+    BuildContext context,
+    WidgetRef ref,
+    Strings s,
+    AppState app,
+    bool on,
+  ) async {
     final store = ref.read(appProvider.notifier);
     if (!on) {
       await BedtimeReminder.cancel();
@@ -49,13 +54,21 @@ class SettingsPage extends ConsumerWidget {
       return;
     }
     final minutes = picked.hour * 60 + picked.minute;
-    await BedtimeReminder.schedule(minutes,
-        title: s.reminderTitle, body: s.reminderBody);
+    await BedtimeReminder.schedule(
+      minutes,
+      title: s.reminderTitle,
+      body: s.reminderBody,
+    );
     await store.setReminderMinutes(minutes);
   }
 
-  Future<void> _setAlarm(BuildContext context, WidgetRef ref, Strings s,
-      int? current, bool on) async {
+  Future<void> _setAlarm(
+    BuildContext context,
+    WidgetRef ref,
+    Strings s,
+    int? current,
+    bool on,
+  ) async {
     final ctl = ref.read(alarmProvider.notifier);
     if (!on) {
       await BedtimeReminder.cancelAlarm();
@@ -82,13 +95,20 @@ class SettingsPage extends ConsumerWidget {
       return;
     }
     final minutes = picked.hour * 60 + picked.minute;
-    await BedtimeReminder.scheduleAlarm(minutes,
-        title: s.alarmTitle, body: s.alarmBody);
+    await BedtimeReminder.scheduleAlarm(
+      minutes,
+      title: s.alarmTitle,
+      body: s.alarmBody,
+    );
     await ctl.set(minutes);
   }
 
   Widget _statsCard(
-      BuildContext context, WidgetRef ref, Strings s, ThemeData theme) {
+    BuildContext context,
+    WidgetRef ref,
+    Strings s,
+    ThemeData theme,
+  ) {
     final log = ref.watch(sleepStatsProvider);
     final week = SleepLog(log).week(DateTime.now());
     final total = week.fold<int>(0, (a, e) => a + e.$2);
@@ -112,9 +132,12 @@ class SettingsPage extends ConsumerWidget {
                 children: [
                   Text(s.statsWeek, style: theme.textTheme.labelLarge),
                   const SizedBox(height: 2),
-                  Text(s.statsDuration(total ~/ 60),
-                      style: theme.textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w800)),
+                  Text(
+                    s.statsDuration(total ~/ 60),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                   const SizedBox(height: 12),
                   SizedBox(
                     height: 84,
@@ -128,18 +151,23 @@ class SettingsPage extends ConsumerWidget {
                               children: [
                                 Container(
                                   height: 4 + 56.0 * e.$2 / maxSec,
-                                  margin:
-                                      const EdgeInsets.symmetric(horizontal: 5),
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 5,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: e.$2 > 0
                                         ? theme.colorScheme.primary
-                                        : theme.colorScheme.surfaceContainerHighest,
+                                        : theme
+                                              .colorScheme
+                                              .surfaceContainerHighest,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(DateFormat.E(locale).format(e.$1),
-                                    style: theme.textTheme.labelSmall),
+                                Text(
+                                  DateFormat.E(locale).format(e.$1),
+                                  style: theme.textTheme.labelSmall,
+                                ),
                               ],
                             ),
                           ),
@@ -147,11 +175,14 @@ class SettingsPage extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Text('${s.statsNights}: $nights',
-                      style: theme.textTheme.bodyMedium),
                   Text(
-                      '${s.statsAvg}: ${s.statsDuration(nights == 0 ? 0 : total ~/ 60 ~/ nights)}',
-                      style: theme.textTheme.bodyMedium),
+                    '${s.statsNights}: $nights',
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  Text(
+                    '${s.statsAvg}: ${s.statsDuration(nights == 0 ? 0 : total ~/ 60 ~/ nights)}',
+                    style: theme.textTheme.bodyMedium,
+                  ),
                   const SizedBox(height: 6),
                   Text(s.statsLocal, style: theme.textTheme.bodySmall),
                 ],
@@ -181,15 +212,19 @@ class SettingsPage extends ConsumerWidget {
                   children: [
                     ListTile(
                       leading: const Icon(Icons.nights_stay),
-                      title: Text(pro.isPro ? s.proActiveTitle : s.proName,
-                          style: const TextStyle(fontWeight: FontWeight.w700)),
-                      subtitle:
-                          Text(pro.isPro ? s.proActiveBody : s.proTagline),
+                      title: Text(
+                        pro.isPro ? s.proActiveTitle : s.proName,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(
+                        pro.isPro ? s.proActiveBody : s.proTagline,
+                      ),
                       trailing: pro.isPro
                           ? null
                           : FilledButton(
                               onPressed: () => showPaywall(context),
-                              child: Text(s.goPro)),
+                              child: Text(s.goPro),
+                            ),
                       onTap: pro.isPro ? null : () => showPaywall(context),
                     ),
                     if (pro.isPro) ...[
@@ -197,9 +232,11 @@ class SettingsPage extends ConsumerWidget {
                       ListTile(
                         leading: const Icon(Icons.manage_accounts_outlined),
                         title: Text(s.manageSubscription),
-                        onTap: () => _open(Platform.isIOS
-                            ? 'https://apps.apple.com/account/subscriptions'
-                            : 'https://play.google.com/store/account/subscriptions'),
+                        onTap: () => _open(
+                          Platform.isIOS
+                              ? 'https://apps.apple.com/account/subscriptions'
+                              : 'https://play.google.com/store/account/subscriptions',
+                        ),
                       ),
                     ],
                     const Divider(height: 1, indent: 16, endIndent: 16),
@@ -209,17 +246,24 @@ class SettingsPage extends ConsumerWidget {
                       onTap: () async {
                         final messenger = ScaffoldMessenger.of(context);
                         try {
-                          final ok =
-                              await ref.read(proProvider.notifier).restore();
+                          final ok = await ref
+                              .read(proProvider.notifier)
+                              .restore();
                           messenger
                             ..clearSnackBars()
-                            ..showSnackBar(SnackBar(
-                                content: Text(ok ? s.restoredOk : s.restoreNone)));
+                            ..showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  ok ? s.restoredOk : s.restoreNone,
+                                ),
+                              ),
+                            );
                         } catch (_) {
                           messenger
                             ..clearSnackBars()
                             ..showSnackBar(
-                                SnackBar(content: Text(s.purchaseFailed)));
+                              SnackBar(content: Text(s.purchaseFailed)),
+                            );
                         }
                       },
                     ),
@@ -238,14 +282,17 @@ class SettingsPage extends ConsumerWidget {
                     leading: const Icon(Icons.language),
                     title: Text(s.languageLabel),
                     trailing: DropdownButton<String>(
-                      value: app.languageCode == 'system' ||
+                      value:
+                          app.languageCode == 'system' ||
                               kLanguages.any((l) => l.$1 == app.languageCode)
                           ? app.languageCode
                           : 'system',
                       underline: const SizedBox.shrink(),
                       items: [
                         DropdownMenuItem(
-                            value: 'system', child: Text(s.themeSystem)),
+                          value: 'system',
+                          child: Text(s.themeSystem),
+                        ),
                         for (final l in kLanguages)
                           DropdownMenuItem(value: l.$1, child: Text(l.$2)),
                       ],
@@ -261,20 +308,18 @@ class SettingsPage extends ConsumerWidget {
                     subtitle: Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: SegmentedButton<String>(
+                        showSelectedIcon: false,
                         segments: [
                           ButtonSegment(
                             value: 'system',
-                            icon: const Icon(Icons.brightness_auto, size: 18),
                             label: Text(s.themeSystem),
                           ),
                           ButtonSegment(
                             value: 'light',
-                            icon: const Icon(Icons.light_mode, size: 18),
                             label: Text(s.themeLight),
                           ),
                           ButtonSegment(
                             value: 'dark',
-                            icon: const Icon(Icons.dark_mode, size: 18),
                             label: Text(s.themeDark),
                           ),
                         ],
@@ -329,12 +374,14 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.alarm_outlined),
                     title: Text(s.bedtimeReminder),
-                    subtitle: Text(app.reminderMinutes == null
-                        ? s.reminderOff
-                        : TimeOfDay(
-                                hour: app.reminderMinutes! ~/ 60,
-                                minute: app.reminderMinutes! % 60)
-                            .format(context)),
+                    subtitle: Text(
+                      app.reminderMinutes == null
+                          ? s.reminderOff
+                          : TimeOfDay(
+                              hour: app.reminderMinutes! ~/ 60,
+                              minute: app.reminderMinutes! % 60,
+                            ).format(context),
+                    ),
                     trailing: Switch(
                       value: app.reminderMinutes != null,
                       onChanged: (on) => _setReminder(context, ref, s, app, on),
@@ -345,10 +392,14 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.wb_twilight),
                     title: Text(s.alarmLabel),
-                    subtitle: Text(alarm == null
-                        ? s.alarmSub
-                        : TimeOfDay(hour: alarm ~/ 60, minute: alarm % 60)
-                            .format(context)),
+                    subtitle: Text(
+                      alarm == null
+                          ? s.alarmSub
+                          : TimeOfDay(
+                              hour: alarm ~/ 60,
+                              minute: alarm % 60,
+                            ).format(context),
+                    ),
                     trailing: Switch(
                       value: alarm != null,
                       onChanged: (on) => _setAlarm(context, ref, s, alarm, on),
@@ -403,14 +454,20 @@ class SettingsPage extends ConsumerWidget {
                   FutureBuilder<bool>(
                     future: AdService.privacyOptionsRequired,
                     builder: (context, snap) => snap.data == true
-                        ? Column(children: [
-                            const Divider(height: 1, indent: 16, endIndent: 16),
-                            ListTile(
-                              leading: const Icon(Icons.ads_click),
-                              title: Text(s.adPrivacyOptions),
-                              onTap: AdService.showPrivacyOptions,
-                            ),
-                          ])
+                        ? Column(
+                            children: [
+                              const Divider(
+                                height: 1,
+                                indent: 16,
+                                endIndent: 16,
+                              ),
+                              ListTile(
+                                leading: const Icon(Icons.ads_click),
+                                title: Text(s.adPrivacyOptions),
+                                onTap: AdService.showPrivacyOptions,
+                              ),
+                            ],
+                          )
                         : const SizedBox.shrink(),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),

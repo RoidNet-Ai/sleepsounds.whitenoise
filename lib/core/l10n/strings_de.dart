@@ -178,7 +178,7 @@ class DeStrings extends EnStrings {
   @override
   String get themeLabel => 'Design';
   @override
-  String get themeSystem => 'Automatisch';
+  String get themeSystem => 'Auto';
   @override
   String get themeLight => 'Hell';
   @override

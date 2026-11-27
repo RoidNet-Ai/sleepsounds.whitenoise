@@ -35,8 +35,12 @@ Future<void> _loadFonts() async {
 }
 
 Map<String, Object> _seed(
-    {required bool onboarded, String language = 'en', bool extras = false}) {
+    {required bool onboarded,
+    String language = 'en',
+    bool extras = false,
+    Map<String, Object> more = const {}}) {
   return {
+    ...more,
     if (extras) 'favoriteSounds': ['rain', 'ocean', 'heartbeat'],
     if (extras) 'favoriteMixes': ['curated_night_train'],
     if (extras) 'reminderMinutes': 1350,
@@ -49,12 +53,19 @@ Map<String, Object> _seed(
 }
 
 Future<void> _pumpApp(WidgetTester tester,
-    {required bool onboarded, String language = 'en', bool extras = false}) async {
+    {required bool onboarded,
+    String language = 'en',
+    bool extras = false,
+    Map<String, Object> more = const {}}) async {
   tester.view.physicalSize = const Size(1170, 2532);
   tester.view.devicePixelRatio = 3.0;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues(
-      _seed(onboarded: onboarded, language: language, extras: extras));
+      _seed(
+          onboarded: onboarded,
+          language: language,
+          extras: extras,
+          more: more));
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     overrides: [
@@ -279,6 +290,24 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -260));
       await _settle(tester);
       await _shot(tester, 'feat_settings_$lang.png');
+    });
+  }
+
+  for (final lang in ['en', 'ar', 'de', 'tr', 'es', 'fr']) {
+    testWidgets('stats card with data - $lang', tags: ['screenshots'],
+        (tester) async {
+      final now = DateTime.now();
+      final d = now.hour < 12 ? now.subtract(const Duration(days: 1)) : now;
+      String k(int back) {
+        final x = d.subtract(Duration(days: back));
+        return '${x.year}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
+      }
+      final log = '{"${k(0)}":21600,"${k(1)}":27000,"${k(2)}":0,"${k(3)}":18000,"${k(4)}":25200,"${k(5)}":9000}';
+      await _pumpApp(tester,
+          onboarded: true, language: lang, more: {'listenLog': log});
+      _go(tester, '/settings');
+      await _settle(tester);
+      await _shot(tester, 'stats_$lang.png');
     });
   }
 }

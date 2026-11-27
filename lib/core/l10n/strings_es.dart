@@ -178,7 +178,7 @@ class EsStrings extends EnStrings {
   @override
   String get themeLabel => 'Tema';
   @override
-  String get themeSystem => 'Automático';
+  String get themeSystem => 'Auto';
   @override
   String get themeLight => 'Claro';
   @override
