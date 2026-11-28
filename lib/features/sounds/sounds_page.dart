@@ -38,6 +38,15 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
     final mixer = ref.watch(mixerProvider);
     final favs = ref.watch(appProvider).favoriteSounds;
 
+    // Surface a sound that failed to prepare (e.g. storage full).
+    ref.listen<MixerState>(mixerProvider, (prev, next) {
+      if (next.errorSeq != (prev?.errorSeq ?? 0) && next.failedId != null) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(s.soundLoadError)));
+      }
+    });
+
     final items = kSoundCatalog.where((d) {
       if (_favorites && !favs.contains(d.id)) return false;
       if (_category != null && d.category != _category) return false;
@@ -98,13 +107,9 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
             ),
             Expanded(
               child: items.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(32),
-                        child: Text(s.noFavorites,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyLarge),
-                      ),
+                  ? _EmptyState(
+                      searching: _query.isNotEmpty,
+                      favorites: _favorites,
                     )
                   : GridView.builder(
                 padding: const EdgeInsets.all(16),
@@ -134,6 +139,51 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
         selected: selected,
         showCheckmark: false,
         onSelected: (_) => onTap(),
+      ),
+    );
+  }
+}
+
+/// Empty state for the grid: search with no hits, or an empty
+/// Favorites filter. Both get an icon, a title and a hint.
+class _EmptyState extends ConsumerWidget {
+  const _EmptyState({required this.searching, required this.favorites});
+
+  final bool searching;
+  final bool favorites;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(stringsProvider);
+    final theme = Theme.of(context);
+    final icon = searching
+        ? Icons.search_off_outlined
+        : (favorites ? Icons.star_outline : Icons.music_off_outlined);
+    final title = searching
+        ? s.noSearchResults
+        : (favorites ? s.noFavoritesTitle : s.noSearchResults);
+    final hint = favorites && !searching ? s.noFavorites : null;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 44, color: theme.colorScheme.onSurfaceVariant),
+            const SizedBox(height: 12),
+            Text(title,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleSmall),
+            if (hint != null) ...[
+              const SizedBox(height: 6),
+              Text(hint,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant)),
+            ],
+          ],
+        ),
       ),
     );
   }

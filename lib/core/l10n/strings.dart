@@ -75,6 +75,9 @@ abstract class Strings {
   String get nightClock;
   String get customTimer;
   String get noFavorites;
+  String get noFavoritesTitle;
+  String get noSearchResults;
+  String get soundLoadError;
   String get tapToExit;
 
   // Player / mixer
@@ -349,6 +352,13 @@ class EnStrings extends Strings {
   String get customTimer => 'Custom';
   @override
   String get noFavorites => 'Long-press a sound to add it to Favorites.';
+  @override
+  String get noFavoritesTitle => 'No favorite sounds yet';
+  @override
+  String get noSearchResults => 'No sounds match your search';
+  @override
+  String get soundLoadError =>
+      'This sound could not be prepared. Please try again.';
   @override
   String get tapToExit => 'Tap to exit';
 
@@ -804,6 +814,12 @@ class ArStrings extends Strings {
   String get customTimer => 'مخصص';
   @override
   String get noFavorites => 'اضغط مطولًا على صوت لإضافته إلى المفضلة.';
+  @override
+  String get noFavoritesTitle => 'لا أصوات مفضلة بعد';
+  @override
+  String get noSearchResults => 'لا توجد أصوات تطابق بحثك';
+  @override
+  String get soundLoadError => 'تعذّر تجهيز هذا الصوت. حاول مرة أخرى.';
   @override
   String get tapToExit => 'اضغط للخروج';
 

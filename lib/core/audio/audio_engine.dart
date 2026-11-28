@@ -25,6 +25,8 @@ class MixerState {
     required this.preparing, // soundIds currently being generated
     required this.timerEndsAt, // null = no timer
     required this.fadeSeconds,
+    this.failedId, // last sound that failed to prepare
+    this.errorSeq = 0, // bumps on every prepare failure
   });
 
   final Map<String, double> volumes;
@@ -32,6 +34,8 @@ class MixerState {
   final Set<String> preparing;
   final DateTime? timerEndsAt;
   final int fadeSeconds;
+  final String? failedId;
+  final int errorSeq;
 
   bool get hasActive => volumes.isNotEmpty;
 
@@ -49,6 +53,8 @@ class MixerState {
     Set<String>? preparing,
     DateTime? Function()? timerEndsAt,
     int? fadeSeconds,
+    String? Function()? failedId,
+    int? errorSeq,
   }) =>
       MixerState(
         volumes: volumes ?? this.volumes,
@@ -57,6 +63,8 @@ class MixerState {
         timerEndsAt:
             timerEndsAt != null ? timerEndsAt() : this.timerEndsAt,
         fadeSeconds: fadeSeconds ?? this.fadeSeconds,
+        failedId: failedId != null ? failedId() : this.failedId,
+        errorSeq: errorSeq ?? this.errorSeq,
       );
 }
 
@@ -263,11 +271,13 @@ class MixerController extends Notifier<MixerState> {
         playing: true,
       );
     } catch (_) {
-      // Roll back a sound that failed to prepare.
+      // Roll back a sound that failed to prepare and flag it to the UI.
       final v = {...state.volumes}..remove(soundId);
       state = state.copyWith(
         volumes: v,
         preparing: {...state.preparing}..remove(soundId),
+        failedId: () => soundId,
+        errorSeq: state.errorSeq + 1,
       );
       await _persistLastMix();
     }

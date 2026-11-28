@@ -122,6 +122,13 @@ class FrStrings extends EnStrings {
   @override
   String get noFavorites => 'Appuyez longuement sur un son pour l’ajouter aux favoris.';
   @override
+  String get noFavoritesTitle => 'Pas encore de sons favoris';
+  @override
+  String get noSearchResults => 'Aucun son ne correspond à votre recherche';
+  @override
+  String get soundLoadError =>
+      'Impossible de préparer ce son. Veuillez réessayer.';
+  @override
   String get tapToExit => 'Touchez pour quitter';
   @override
   String get nowPlaying => 'En lecture';

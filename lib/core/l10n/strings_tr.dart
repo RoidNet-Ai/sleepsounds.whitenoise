@@ -122,6 +122,12 @@ class TrStrings extends EnStrings {
   @override
   String get noFavorites => 'Favorilere eklemek için bir sese uzun bas.';
   @override
+  String get noFavoritesTitle => 'Henüz favori ses yok';
+  @override
+  String get noSearchResults => 'Aramanla eşleşen ses yok';
+  @override
+  String get soundLoadError => 'Bu ses hazırlanamadı. Tekrar dene.';
+  @override
   String get tapToExit => 'Çıkmak için dokun';
   @override
   String get nowPlaying => 'Şimdi çalıyor';

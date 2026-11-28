@@ -157,6 +157,32 @@ void main() {
     await _shot(tester, 'shot_onboarding.png');
   });
 
+  testWidgets('empty states', tags: ['screenshots'], (tester) async {
+    await _pumpApp(tester, onboarded: true);
+    _go(tester, '/sounds');
+    await _settle(tester);
+    // Favorites filter with nothing saved.
+    await tester.tap(find.text('★ Favorites'));
+    await _settle(tester);
+    await _shot(tester, 'empty_favorites.png');
+    // Search with no matches.
+    await tester.tap(find.text('All'));
+    await _settle(tester);
+    await tester.enterText(find.byType(SearchBar), 'zzzz');
+    await _settle(tester);
+    await _shot(tester, 'empty_search.png');
+  });
+
+  testWidgets('empty states - arabic', tags: ['screenshots'],
+      (tester) async {
+    await _pumpApp(tester, onboarded: true, language: 'ar');
+    _go(tester, '/sounds');
+    await _settle(tester);
+    await tester.tap(find.text('★ المفضلة'));
+    await _settle(tester);
+    await _shot(tester, 'empty_favorites_ar.png');
+  });
+
   testWidgets('store screenshots - arabic', tags: ['screenshots'],
       (tester) async {
     await _pumpApp(tester, onboarded: true, language: 'ar');

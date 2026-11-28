@@ -122,6 +122,13 @@ class EsStrings extends EnStrings {
   @override
   String get noFavorites => 'Mantén pulsado un sonido para añadirlo a Favoritos.';
   @override
+  String get noFavoritesTitle => 'Aún no hay sonidos favoritos';
+  @override
+  String get noSearchResults => 'Ningún sonido coincide con tu búsqueda';
+  @override
+  String get soundLoadError =>
+      'No se pudo preparar este sonido. Inténtalo de nuevo.';
+  @override
   String get tapToExit => 'Toca para salir';
   @override
   String get nowPlaying => 'Reproduciendo';

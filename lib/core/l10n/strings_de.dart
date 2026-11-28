@@ -122,6 +122,13 @@ class DeStrings extends EnStrings {
   @override
   String get noFavorites => 'Halte einen Sound gedrückt, um ihn zu den Favoriten hinzuzufügen.';
   @override
+  String get noFavoritesTitle => 'Noch keine Lieblingsklänge';
+  @override
+  String get noSearchResults => 'Keine Klänge für deine Suche gefunden';
+  @override
+  String get soundLoadError =>
+      'Dieser Klang konnte nicht vorbereitet werden. Bitte versuche es erneut.';
+  @override
   String get tapToExit => 'Zum Beenden tippen';
   @override
   String get nowPlaying => 'Aktuelle Wiedergabe';
