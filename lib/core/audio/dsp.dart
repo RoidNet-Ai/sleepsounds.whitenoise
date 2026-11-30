@@ -606,6 +606,28 @@ class HeartbeatGenerator extends SoundGenerator {
 }
 
 
+/// Rhythmic "shh": high-passed noise with a repeating swell, like a parent
+/// shushing. Period about 1.2 seconds.
+class ShushGenerator extends SoundGenerator {
+  final _hp = OnePoleHighPass(500);
+  final _lp = OnePoleLowPass(4000);
+  int _pos = 0;
+  final int _period = (kSampleRate * 1.2).round();
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    for (var i = 0; i < frames; i++) {
+      _pos = (_pos + 1) % _period;
+      final t = _pos / kSampleRate;
+      // Band-shaped noise with a swell that decays to near silence before
+      // the period wraps, so the loop seam stays inaudible.
+      final env = t < 0.3 ? t / 0.3 : exp(-(t - 0.3) * 5);
+      final w = random.nextDouble() * 2 - 1;
+      out[i] = (_lp.next(_hp.next(w)) * 1.7 * env * 0.8).clamp(-1.0, 1.0);
+    }
+  }
+}
+
 /// Deep space hum: slowly beating low sine drone over a dark noise bed.
 class SpaceHumGenerator extends SoundGenerator {
   static const _freqs = [55.0, 82.6, 110.3, 164.9];

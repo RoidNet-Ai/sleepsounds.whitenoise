@@ -105,6 +105,24 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
                 ],
               ),
             ),
+            if (_category == SoundCategory.baby)
+              Padding(
+                padding:
+                    const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.volume_down_outlined),
+                        const SizedBox(width: 8),
+                        Expanded(child: Text(s.babyVolumeNote)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             Expanded(
               child: items.isEmpty
                   ? _EmptyState(

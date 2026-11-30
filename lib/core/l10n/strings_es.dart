@@ -53,6 +53,13 @@ class EsStrings extends EnStrings {
   String get catHome => 'Hogar';
   @override
   String get catTravel => 'Viaje';
+  String get catBaby => 'Bebé';
+  String get babyVolumeNote =>
+      'Para bebés: mantén el volumen bajo y el teléfono lejos de la cuna. El sitio de la Academia Americana de Pediatría (healthychildren.org) advierte que el ruido fuerte puede dañar el oído de los niños.';
+  String get soundBabyShush => 'Sonido de shhh';
+  String get soundBabyWomb => 'Latido del vientre';
+  String get soundBabyPink => 'Ruido rosa suave';
+  String get soundBabyFan => 'Ventilador suave';
   @override
   String get soundWhiteNoise => 'Ruido blanco';
   @override

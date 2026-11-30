@@ -132,4 +132,36 @@ void main() {
       expect(s.map((e) => e.abs()).reduce(max), closeTo(0.9, 1e-9));
     });
   });
+
+test('shush generator: bounded, rhythmic, quieter between swells', () {
+  final g = ShushGenerator();
+  final r = Random(1);
+  final out = List<double>.filled(kSampleRate * 3, 0);
+  g.render(out, out.length, r);
+  expect(out.every((s) => s.abs() <= 1.0), isTrue);
+  double energy(int from, int to) {
+    var e = 0.0;
+    for (var i = from; i < to; i++) {
+      e += out[i] * out[i];
+    }
+    return e / (to - from);
+  }
+
+  // The swell starts each 1.2 s period; the tail is quiet.
+  final swell = energy((kSampleRate * 0.1).round(), (kSampleRate * 0.35).round());
+  final tail = energy((kSampleRate * 1.05).round(), (kSampleRate * 1.19).round());
+  expect(swell, greaterThan(tail * 4));
+});
+
+test('baby sounds exist in the catalog and are constructible', () {
+  final baby = kSoundCatalog.where((d) => d.category == SoundCategory.baby);
+  expect(baby.map((d) => d.id),
+      ['baby_shush', 'baby_womb', 'baby_pink', 'baby_fan']);
+  for (final d in baby) {
+    final g = d.make();
+    final out = List<double>.filled(2048, 0.0);
+    g.render(out, out.length, Random(7));
+    expect(out.every((s) => s.abs() <= 1.0), isTrue, reason: d.id);
+  }
+});
 }

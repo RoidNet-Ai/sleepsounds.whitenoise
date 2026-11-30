@@ -53,6 +53,13 @@ class DeStrings extends EnStrings {
   String get catHome => 'Zuhause';
   @override
   String get catTravel => 'Unterwegs';
+  String get catBaby => 'Baby';
+  String get babyVolumeNote =>
+      'Für Babys: Lautstärke niedrig halten und das Telefon weit vom Kinderbett entfernt aufstellen. Die Website der American Academy of Pediatrics (healthychildren.org) warnt, dass lauter Lärm das Gehör von Kindern schädigen kann.';
+  String get soundBabyShush => 'Schhh-Geräusch';
+  String get soundBabyWomb => 'Herzschlag im Mutterleib';
+  String get soundBabyPink => 'Sanftes Rosa-Rauschen';
+  String get soundBabyFan => 'Leiser Ventilator';
   @override
   String get soundWhiteNoise => 'Weißes Rauschen';
   @override

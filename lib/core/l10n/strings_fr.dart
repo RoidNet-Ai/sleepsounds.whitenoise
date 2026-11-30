@@ -53,6 +53,13 @@ class FrStrings extends EnStrings {
   String get catHome => 'Maison';
   @override
   String get catTravel => 'Voyage';
+  String get catBaby => 'Bébé';
+  String get babyVolumeNote =>
+      'Pour les bébés : gardez le volume bas et le téléphone loin du berceau. Le site de l\'Académie américaine de pédiatrie (healthychildren.org) avertit que le bruit fort peut nuire à l\'audition des enfants.';
+  String get soundBabyShush => 'Bruit de chut';
+  String get soundBabyWomb => 'Battement in utero';
+  String get soundBabyPink => 'Bruit rose doux';
+  String get soundBabyFan => 'Ventilateur doux';
   @override
   String get soundWhiteNoise => 'Bruit blanc';
   @override

@@ -53,6 +53,13 @@ class TrStrings extends EnStrings {
   String get catHome => 'Ev';
   @override
   String get catTravel => 'Yolculuk';
+  String get catBaby => 'Bebek';
+  String get babyVolumeNote =>
+      'Bebekler için: sesi kısın ve telefonu beşikten uzakta tutun. Amerikan Pediatri Akademisi\'nin sitesi (healthychildren.org) yüksek gürültünün çocukların işitmesine zarar verebileceği konusunda uyarıyor.';
+  String get soundBabyShush => 'Şşş sesi';
+  String get soundBabyWomb => 'Rahim kalp atışı';
+  String get soundBabyPink => 'Yumuşak pembe gürültü';
+  String get soundBabyFan => 'Yumuşak vantilatör';
   @override
   String get soundWhiteNoise => 'Beyaz Gürültü';
   @override

@@ -39,6 +39,8 @@ abstract class Strings {
   String get catNature;
   String get catHome;
   String get catTravel;
+  String get catBaby;
+  String get babyVolumeNote;
 
   // Sound names
   String get soundWhiteNoise;
@@ -71,6 +73,10 @@ abstract class Strings {
   String get soundTrain;
   String get soundWashingMachine;
   String get soundHeartbeat;
+  String get soundBabyShush;
+  String get soundBabyWomb;
+  String get soundBabyPink;
+  String get soundBabyFan;
   String get catFavorites;
   String get nightClock;
   String get customTimer;
@@ -283,6 +289,9 @@ class EnStrings extends Strings {
   String get catHome => 'Home';
   @override
   String get catTravel => 'Travel';
+  String get catBaby => 'Baby';
+  String get babyVolumeNote =>
+      'For babies: keep the volume low and the phone well away from the crib. The American Academy of Pediatrics\' parenting site (healthychildren.org) warns that loud noise can harm children\'s hearing.';
 
   @override
   String get soundWhiteNoise => 'White Noise';
@@ -344,6 +353,10 @@ class EnStrings extends Strings {
   String get soundWashingMachine => 'Washing Machine';
   @override
   String get soundHeartbeat => 'Heartbeat';
+  String get soundBabyShush => 'Shushing';
+  String get soundBabyWomb => 'Womb heartbeat';
+  String get soundBabyPink => 'Soft pink noise';
+  String get soundBabyFan => 'Gentle fan';
   @override
   String get catFavorites => 'Favorites';
   @override
@@ -745,6 +758,9 @@ class ArStrings extends Strings {
   String get catHome => 'المنزل';
   @override
   String get catTravel => 'سفر';
+  String get catBaby => 'رضّع';
+  String get babyVolumeNote =>
+      'للرضّع: اخفض الصوت وأبعد الهاتف عن المهد. يحذر موقع الأكاديمية الأمريكية لطب الأطفال (healthychildren.org) من أن الضوضاء العالية قد تضر بسمع الأطفال.';
 
   @override
   String get soundWhiteNoise => 'ضوضاء بيضاء';
@@ -806,6 +822,10 @@ class ArStrings extends Strings {
   String get soundWashingMachine => 'غسالة';
   @override
   String get soundHeartbeat => 'نبض القلب';
+  String get soundBabyShush => 'صوت الششش';
+  String get soundBabyWomb => 'نبض الرحم';
+  String get soundBabyPink => 'ضجيج وردي ناعم';
+  String get soundBabyFan => 'مروحة هادئة';
   @override
   String get catFavorites => 'المفضلة';
   @override

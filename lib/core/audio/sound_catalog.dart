@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/strings.dart';
 import 'dsp.dart';
 
-enum SoundCategory { noise, water, nature, home, travel }
+enum SoundCategory { noise, water, nature, home, travel, baby }
 
 class SoundDef {
   const SoundDef({
@@ -312,12 +312,47 @@ final List<SoundDef> kSoundCatalog = [
     nameOf: (s) => s.soundCaveDrips,
     color: const Color(0xFF9FA8DA),
   ),
+  // Baby: soft, steady sounds parents use for infant sleep. The baby
+  // category shows a safe-volume note (see strings: babyVolumeNote).
+  SoundDef(
+    id: 'baby_shush',
+    category: SoundCategory.baby,
+    icon: Icons.child_care,
+    make: ShushGenerator.new,
+    nameOf: (s) => s.soundBabyShush,
+    color: const Color(0xFFCE93D8),
+  ),
+  SoundDef(
+    id: 'baby_womb',
+    category: SoundCategory.baby,
+    icon: Icons.favorite_outline,
+    make: HeartbeatGenerator.new,
+    nameOf: (s) => s.soundBabyWomb,
+    color: const Color(0xFFF48FB1),
+  ),
+  SoundDef(
+    id: 'baby_pink',
+    category: SoundCategory.baby,
+    icon: Icons.cloud_outlined,
+    make: PinkNoiseGenerator.new,
+    nameOf: (s) => s.soundBabyPink,
+    color: const Color(0xFFB39DDB),
+  ),
+  SoundDef(
+    id: 'baby_fan',
+    category: SoundCategory.baby,
+    icon: Icons.air,
+    make: FanGenerator.new,
+    nameOf: (s) => s.soundBabyFan,
+    color: const Color(0xFF90CAF9),
+  )
 ];
 
 SoundDef soundById(String id) =>
     kSoundCatalog.firstWhere((d) => d.id == id, orElse: () => kSoundCatalog.first);
 
 String categoryName(Strings s, SoundCategory c) => switch (c) {
+      SoundCategory.baby => s.catBaby,
       SoundCategory.noise => s.catNoise,
       SoundCategory.water => s.catWater,
       SoundCategory.nature => s.catNature,
