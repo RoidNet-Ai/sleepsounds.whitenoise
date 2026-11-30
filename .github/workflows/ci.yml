@@ -1,13 +1,6 @@
 name: CI (analyze, test, debug-signed build)
 
-on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'store/**'
-      - '**.md'
-      - 'test/goldens/**'
-  workflow_dispatch:
+on: workflow_dispatch
 
 # One run per ref; a newer push cancels the older in-flight run.
 concurrency:
