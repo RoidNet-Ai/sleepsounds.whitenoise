@@ -10,6 +10,7 @@ import 'core/l10n/strings.dart';
 import 'core/store/app_store.dart';
 import 'core/theme/app_theme.dart';
 import 'features/mixes/mixes_page.dart';
+import 'features/sleep/sleep_page.dart';
 import 'features/onboarding/onboarding_page.dart';
 import 'features/paywall/paywall_page.dart';
 import 'core/pro/pro_store.dart';
@@ -95,6 +96,9 @@ class _SleepSoundsAppState extends ConsumerState<SleepSoundsApp> {
               GoRoute(path: '/mixes', builder: (_, _) => const MixesPage()),
             ]),
             StatefulShellBranch(routes: [
+              GoRoute(path: '/sleep-times', builder: (_, _) => const SleepPage()),
+            ]),
+            StatefulShellBranch(routes: [
               GoRoute(
                   path: '/settings',
                   builder: (_, _) => const SettingsPage()),
@@ -171,6 +175,7 @@ class _ShellState extends ConsumerState<_Shell> {
                 icon: const Icon(Icons.library_music_outlined),
                 selectedIcon: const Icon(Icons.library_music),
                 label: s.navMixes),
+            NavigationDestination(icon: const Icon(Icons.bedtime_outlined), label: sleepLabel(context)),
             NavigationDestination(
                 icon: const Icon(Icons.settings_outlined),
                 selectedIcon: const Icon(Icons.settings),
