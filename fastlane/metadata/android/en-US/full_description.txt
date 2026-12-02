@@ -1,10 +1,12 @@
-Offline sleep sounds, synthesized on your device in real time - nothing streams, nothing tracks.
+Offline sleep sounds, synthesized on your device in real time - nothing streams.
 
 - Rain, ocean, white, pink and brown noise and more
 - Mix sounds and save your mixes
 - Sleep timer with gentle fade-out
 - Baby category: shushing, womb heartbeat, soft pink noise and gentle fan, with a hearing-safety note
 - No accounts, no streaming, works fully offline
-- English.
+- English, German, Spanish, French and Turkish.
+
+The app includes Firebase services; see the privacy policy for details.
 
 For falling asleep, focusing or masking a noisy room.
