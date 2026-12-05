@@ -150,6 +150,7 @@ void main() {
     expect(st.gated, isFalse);
     expect(st.soundUnlocked('thunderstorm'), isTrue);
     expect(IAPConfig.freeSoundIds.contains('rain'), isTrue);
+    expect(IAPConfig.freeSoundIds.length, 8);
   });
 
   for (final lang in ['en', 'ar']) {

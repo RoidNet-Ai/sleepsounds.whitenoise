@@ -41,6 +41,7 @@ class IAPConfig {
     'brown_noise',
     'rain',
     'ocean',
+    'stream',
     'wind',
     'fan',
   };
