@@ -280,6 +280,12 @@ class TrStrings extends EnStrings {
   @override
   String get proBenefitMixer =>
       'Sesleri üst üste ekle, kendi karışımlarını kaydet';
+  String get notifChannelBedtime => 'Uyku zamanı hatırlatıcısı';
+  String get notifChannelBedtimeDesc => 'Uyku sesleriyle sakinleşmek için günlük hatırlatma';
+  String get notifChannelTrial => 'Deneme hatırlatıcısı';
+  String get notifChannelTrialDesc => 'Ücretsiz deneme bitmeden hatırlatma';
+  String get notifChannelWake => 'Uyanma alarmı';
+  String get notifChannelWakeDesc => 'Yavaşça yükselen nazik uyanma sesleri';
   @override
   String get proBenefitTimer => 'Yumuşakça kısılan uyku zamanlayıcısı';
   @override

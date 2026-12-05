@@ -88,6 +88,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               Duration(days: offer.trialDays! - 1),
               title: s.trialReminderTitle,
               body: s.trialReminderBody,
+              s: s,
             );
           }
         }

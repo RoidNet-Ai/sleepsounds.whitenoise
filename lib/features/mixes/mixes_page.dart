@@ -205,6 +205,7 @@ class MixesPage extends ConsumerWidget {
             r.bedtimeMinutes,
             title: s.reminderTitle,
             body: s.reminderBody,
+            s: s,
           );
           await ref
               .read(appProvider.notifier)

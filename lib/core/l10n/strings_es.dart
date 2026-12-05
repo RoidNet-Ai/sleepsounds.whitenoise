@@ -283,6 +283,12 @@ class EsStrings extends EnStrings {
       'Los 39 sonidos, incluidos lluvia, tormenta y tren';
   @override
   String get proBenefitMixer => 'Combina sonidos y guarda tus propias mezclas';
+  String get notifChannelBedtime => 'Recordatorio de hora de dormir';
+  String get notifChannelBedtimeDesc => 'Recordatorio diario para relajarte con sonidos de sueño';
+  String get notifChannelTrial => 'Recordatorio de prueba';
+  String get notifChannelTrialDesc => 'Aviso antes de que termine la prueba gratis';
+  String get notifChannelWake => 'Alarma de despertar';
+  String get notifChannelWakeDesc => 'Sonidos suaves de despertar que suben poco a poco';
   @override
   String get proBenefitTimer =>
       'Temporizador de sueño con desvanecimiento suave';

@@ -68,6 +68,7 @@ class SettingsPage extends ConsumerWidget {
       minutes,
       title: s.reminderTitle,
       body: s.reminderBody,
+      s: s,
     );
     await store.setReminderMinutes(minutes);
   }
@@ -109,6 +110,7 @@ class SettingsPage extends ConsumerWidget {
       minutes,
       title: s.alarmTitle,
       body: s.alarmBody,
+      s: s,
     );
     await ctl.set(minutes);
   }

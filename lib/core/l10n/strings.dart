@@ -163,6 +163,12 @@ abstract class Strings {
   String get proTagline;
   String get proBenefitSounds;
   String get proBenefitMixer;
+  String get notifChannelBedtime;
+  String get notifChannelBedtimeDesc;
+  String get notifChannelTrial;
+  String get notifChannelTrialDesc;
+  String get notifChannelWake;
+  String get notifChannelWakeDesc;
   String get proBenefitTimer;
   String get proBenefitAds;
   String get planWeekly;
@@ -517,6 +523,12 @@ class EnStrings extends Strings {
       'All 39 sounds, including rain, storm and train';
   @override
   String get proBenefitMixer => 'Layer sounds and save your own mixes';
+  String get notifChannelBedtime => 'Bedtime reminder';
+  String get notifChannelBedtimeDesc => 'Daily reminder to wind down with sleep sounds';
+  String get notifChannelTrial => 'Trial reminder';
+  String get notifChannelTrialDesc => 'Reminder before a free trial ends';
+  String get notifChannelWake => 'Wake-up alarm';
+  String get notifChannelWakeDesc => 'Gentle wake-up sounds that fade in';
   @override
   String get proBenefitTimer => 'Sleep timer with gentle fade-out';
   @override
@@ -836,7 +848,7 @@ class ArStrings extends Strings {
   String get soundHeartbeat => 'نبض القلب';
   String get soundBabyShush => 'صوت الششش';
   String get soundBabyWomb => 'نبض الرحم';
-  String get soundBabyPink => 'ضجيج وردي ناعم';
+  String get soundBabyPink => 'ضوضاء وردية ناعمة';
   String get soundBabyFan => 'مروحة هادئة';
   @override
   String get catFavorites => 'المفضلة';
@@ -995,7 +1007,13 @@ class ArStrings extends Strings {
   String get proBenefitSounds =>
       'كل الأصوات الـ39 ومنها المطر والعاصفة والقطار';
   @override
-  String get proBenefitMixer => 'اطبق الأصوات واحفظ خلطاتك';
+  String get proBenefitMixer => 'امزج الأصوات';
+  String get notifChannelBedtime => 'تذكير وقت النوم';
+  String get notifChannelBedtimeDesc => 'تذكير يومي بالاسترخاء مع أصوات النوم';
+  String get notifChannelTrial => 'تذكير التجربة';
+  String get notifChannelTrialDesc => 'تذكير قبل انتهاء التجربة المجانية';
+  String get notifChannelWake => 'منبه الاستيقاظ';
+  String get notifChannelWakeDesc => 'أصوات استيقاظ لطيفة تعلو تدريجياً';
   @override
   String get proBenefitTimer => 'مؤقت النوم مع خفوت تدريجي';
   @override

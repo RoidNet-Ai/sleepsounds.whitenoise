@@ -282,6 +282,12 @@ class DeStrings extends EnStrings {
       'Alle 39 Sounds, darunter Regen, Gewitter und Zug';
   @override
   String get proBenefitMixer => 'Sounds schichten und eigene Mixe speichern';
+  String get notifChannelBedtime => 'Schlafenszeit-Erinnerung';
+  String get notifChannelBedtimeDesc => 'Tägliche Erinnerung zum Entspannen mit Schlafgeräuschen';
+  String get notifChannelTrial => 'Testzeitraum-Erinnerung';
+  String get notifChannelTrialDesc => 'Erinnerung vor dem Ende der kostenlosen Testphase';
+  String get notifChannelWake => 'Weckalarm';
+  String get notifChannelWakeDesc => 'Sanfte Wecktöne, die langsam lauter werden';
   @override
   String get proBenefitTimer => 'Schlaftimer mit sanftem Ausblenden';
   @override

@@ -284,6 +284,12 @@ class FrStrings extends EnStrings {
   @override
   String get proBenefitMixer =>
       'Superposez les sons et enregistrez vos propres mix';
+  String get notifChannelBedtime => 'Rappel du coucher';
+  String get notifChannelBedtimeDesc => 'Rappel quotidien pour se détendre avec des sons de sommeil';
+  String get notifChannelTrial => 'Rappel d’essai';
+  String get notifChannelTrialDesc => 'Rappel avant la fin de l’essai gratuit';
+  String get notifChannelWake => 'Alarme de réveil';
+  String get notifChannelWakeDesc => 'Sons de réveil doux qui montent progressivement';
   @override
   String get proBenefitTimer => 'Minuterie de sommeil avec fondu en douceur';
   @override

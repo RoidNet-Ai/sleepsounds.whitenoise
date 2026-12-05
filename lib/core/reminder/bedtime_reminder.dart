@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../l10n/strings.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
@@ -57,6 +58,7 @@ class BedtimeReminder {
     int minutesAfterMidnight, {
     required String title,
     required String body,
+    required Strings s,
   }) async {
     try {
       await _init();
@@ -75,11 +77,11 @@ class BedtimeReminder {
         title: title,
         body: body,
         scheduledDate: at,
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'bedtime_reminder',
-            'Bedtime reminder',
-            channelDescription: 'Daily reminder to wind down with sleep sounds',
+            s.notifChannelBedtime,
+            channelDescription: s.notifChannelBedtimeDesc,
             importance: Importance.defaultImportance,
             priority: Priority.defaultPriority,
           ),
@@ -97,6 +99,7 @@ class BedtimeReminder {
     Duration after, {
     required String title,
     required String body,
+    required Strings s,
   }) async {
     try {
       await _init();
@@ -106,11 +109,11 @@ class BedtimeReminder {
         title: title,
         body: body,
         scheduledDate: at,
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'trial_reminder',
-            'Trial reminder',
-            channelDescription: 'Reminder before a free trial ends',
+            s.notifChannelTrial,
+            channelDescription: s.notifChannelTrialDesc,
             importance: Importance.defaultImportance,
             priority: Priority.defaultPriority,
           ),
@@ -150,6 +153,7 @@ class BedtimeReminder {
     int minutesAfterMidnight, {
     required String title,
     required String body,
+    required Strings s,
   }) async {
     try {
       await _init();
@@ -169,11 +173,11 @@ class BedtimeReminder {
         body: body,
         scheduledDate: at,
         payload: 'wake_alarm',
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'wake_alarm',
-            'Wake-up alarm',
-            channelDescription: 'Gentle wake-up sounds that fade in',
+            s.notifChannelWake,
+            channelDescription: s.notifChannelWakeDesc,
             importance: Importance.max,
             priority: Priority.high,
             category: AndroidNotificationCategory.alarm,
