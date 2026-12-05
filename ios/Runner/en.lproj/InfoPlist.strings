@@ -1,3 +1,2 @@
 "CFBundleDisplayName" = "Sleep Sounds";
-"CFBundleName" = "Sleep Sounds";
-"NSUserTrackingUsageDescription" = "Sleep Sounds uses this identifier to show ads that match your interests. Choosing Ask App Not to Track still shows ads, just less relevant ones.";
+"NSUserTrackingUsageDescription" = "Allow tracking so Sleep Sounds can show banner and app-open ads that match your interests. If you decline, you still get every feature and see non-personalized ads.";
