@@ -287,7 +287,7 @@ class FrStrings extends EnStrings {
   @override
   String get proBenefitTimer => 'Minuterie de sommeil avec fondu en douceur';
   @override
-  String get proBenefitAds => 'Supprimer les publicités';
+  String get proBenefitAds => 'Supprimer toutes les publicités';
   @override
   String get planWeekly => 'Hebdomadaire';
   @override

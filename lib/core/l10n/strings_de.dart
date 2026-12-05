@@ -285,7 +285,7 @@ class DeStrings extends EnStrings {
   @override
   String get proBenefitTimer => 'Schlaftimer mit sanftem Ausblenden';
   @override
-  String get proBenefitAds => 'Werbung entfernen';
+  String get proBenefitAds => 'Gesamte Werbung entfernen';
   @override
   String get planWeekly => 'Wöchentlich';
   @override

@@ -287,7 +287,7 @@ class EsStrings extends EnStrings {
   String get proBenefitTimer =>
       'Temporizador de sueño con desvanecimiento suave';
   @override
-  String get proBenefitAds => 'Quitar anuncios';
+  String get proBenefitAds => 'Quitar todos los anuncios';
   @override
   String get planWeekly => 'Semanal';
   @override

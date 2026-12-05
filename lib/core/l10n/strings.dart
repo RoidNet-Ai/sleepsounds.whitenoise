@@ -520,7 +520,7 @@ class EnStrings extends Strings {
   @override
   String get proBenefitTimer => 'Sleep timer with gentle fade-out';
   @override
-  String get proBenefitAds => 'Remove ads';
+  String get proBenefitAds => 'Remove all ads';
   @override
   String get planWeekly => 'Weekly';
   @override
@@ -999,7 +999,7 @@ class ArStrings extends Strings {
   @override
   String get proBenefitTimer => 'مؤقت النوم مع خفوت تدريجي';
   @override
-  String get proBenefitAds => 'إزالة الإعلانات';
+  String get proBenefitAds => 'إزالة كل الإعلانات';
   @override
   String get planWeekly => 'أسبوعي';
   @override

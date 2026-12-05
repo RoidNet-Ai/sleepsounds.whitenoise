@@ -26,7 +26,15 @@ class AdService {
   static AppOpenAd? _appOpen;
   static DateTime? _appOpenLoaded;
   static bool _loadingAppOpen = false;
-  static int _retry = 2;
+  static int _retry = 0;
+  static final DateTime _launch = DateTime.now();
+  static const _backoff = [
+    Duration(seconds: 30),
+    Duration(seconds: 60),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+    Duration(minutes: 5),
+  ];
   static DateTime? _pausedAt;
   static bool _observing = false;
 
@@ -104,14 +112,16 @@ class AdService {
           _appOpen = ad;
           _appOpenLoaded = DateTime.now();
           _loadingAppOpen = false;
-          _retry = 2;
+          _retry = 0;
           // No ad on cold start: the first screen is never blocked. App open
           // ads only show when the user returns after a long break.
         },
         onAdFailedToLoad: (e) {
           _loadingAppOpen = false;
-          Future.delayed(Duration(seconds: _retry), _loadAppOpen);
-          _retry = (_retry * 2).clamp(2, 64);
+          debugPrint('App open failed (${e.code}): ${e.message}');
+          if (_retry < _backoff.length) {
+            Future.delayed(_backoff[_retry++], _loadAppOpen);
+          }
         },
       ),
     );
@@ -120,6 +130,7 @@ class AdService {
   static void showAppOpen() {
     final ad = _appOpen;
     if (ad == null || _showing || proActive) return;
+    if (DateTime.now().difference(_launch) < const Duration(minutes: 1)) return;
     if (_appOpenLoaded != null &&
         DateTime.now().difference(_appOpenLoaded!) > const Duration(hours: 4)) {
       ad.dispose();
@@ -136,6 +147,7 @@ class AdService {
         _loadAppOpen();
       },
       onAdFailedToShowFullScreenContent: (a, e) {
+        debugPrint('App open show failed (${e.code}): ${e.message}');
         a.dispose();
         _appOpen = null;
         _showing = false;

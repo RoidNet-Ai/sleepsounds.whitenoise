@@ -283,7 +283,7 @@ class TrStrings extends EnStrings {
   @override
   String get proBenefitTimer => 'Yumuşakça kısılan uyku zamanlayıcısı';
   @override
-  String get proBenefitAds => 'Reklamları kaldır';
+  String get proBenefitAds => 'Tüm reklamları kaldır';
   @override
   String get planWeekly => 'Haftalık';
   @override
