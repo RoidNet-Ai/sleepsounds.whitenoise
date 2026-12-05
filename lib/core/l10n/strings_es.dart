@@ -266,7 +266,7 @@ class EsStrings extends EnStrings {
   @override
   String get proTagline => 'Todos los sonidos y herramientas listos para tu noche';
   @override
-  String get proBenefitSounds => 'Los 35 sonidos, incluidos lluvia, tormenta y tren';
+  String get proBenefitSounds => 'Los 39 sonidos, incluidos lluvia, tormenta y tren';
   @override
   String get proBenefitMixer => 'Combina sonidos y guarda tus propias mezclas';
   @override
@@ -416,7 +416,7 @@ class EsStrings extends EnStrings {
   @override
   String get reasonTimer => 'El temporizador de sueño forma parte de Pro.';
   @override
-  String get reasonSession => 'Esa fue tu primera noche. Desbloquea los 35 sonidos, las mezclas y el temporizador de sueño.';
+  String get reasonSession => 'Esa fue tu primera noche. Desbloquea los 39 sonidos, las mezclas y el temporizador de sueño.';
   @override
   String get offerTitle => 'Una oferta de bienvenida, solo una vez';
   @override
