@@ -18,15 +18,19 @@ Future<void> main() async {
   await FirebaseService.init();
 
   // Background audio with a media notification (screen-off playback).
-  MixerAudioHandler.instance = await AudioService.init(
-    builder: MixerAudioHandler.new,
-    config: AudioServiceConfig(
-      androidNotificationChannelId: '${AppConfig.packageName}.channel.audio',
-      androidNotificationChannelName: 'Sleep sounds playback',
-      androidNotificationOngoing: true,
-    ),
-  );
-  await configureAudioSession();
+  try {
+    MixerAudioHandler.instance = await AudioService.init(
+      builder: MixerAudioHandler.new,
+      config: AudioServiceConfig(
+        androidNotificationChannelId: '${AppConfig.packageName}.channel.audio',
+        androidNotificationChannelName: 'Sleep sounds playback',
+        androidNotificationOngoing: true,
+      ),
+    );
+    await configureAudioSession();
+  } catch (e, st) {
+    debugPrint('Audio init failed: $e\n$st');
+  }
 
   final prefs = await SharedPreferences.getInstance();
   final opens = (prefs.getInt('open_count') ?? 0) + 1;
