@@ -249,7 +249,7 @@ class EnStrings extends Strings {
   String get timerTitle => 'Sleep timer with fade-out';
   @override
   String get timerBody =>
-      'Drift off while the sound gently fades away. No sudden silence, no battery drain all night.';
+      'Drift off while the sound gently fades away. No sudden silence.';
   @override
   String get offlineTitle => 'Works fully offline';
   @override
@@ -718,7 +718,7 @@ class ArStrings extends Strings {
   String get timerTitle => 'مؤقت نوم مع خفوت تدريجي';
   @override
   String get timerBody =>
-      'استغرق في النوم بينما يخفت الصوت بلطف. لا صمت مفاجئ ولا استهلاك للبطارية طوال الليل.';
+      'استغرق في النوم بينما يخفت الصوت بلطف. لا صمت مفاجئ.';
   @override
   String get offlineTitle => 'يعمل دون إنترنت';
   @override
