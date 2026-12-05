@@ -6,10 +6,14 @@
 /// behaves as fully unlocked, so a build can never ship locked with no way to
 /// buy.
 class IAPConfig {
-  static const String rcKeyAndroid =
-      String.fromEnvironment('RC_ANDROID_KEY', defaultValue: '');
-  static const String rcKeyIos =
-      String.fromEnvironment('RC_IOS_KEY', defaultValue: '');
+  static const String rcKeyAndroid = String.fromEnvironment(
+    'RC_ANDROID_KEY',
+    defaultValue: '',
+  );
+  static const String rcKeyIos = String.fromEnvironment(
+    'RC_IOS_KEY',
+    defaultValue: '',
+  );
 
   /// RevenueCat entitlement that unlocks Pro.
   static const String entitlementId = 'pro';

@@ -41,8 +41,10 @@ class BedtimeReminder {
   static Future<bool> requestPermission() async {
     try {
       await _init();
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       return await android?.requestNotificationsPermission() ?? false;
     } catch (e) {
       debugPrint('reminder permission failed: $e');
@@ -59,8 +61,14 @@ class BedtimeReminder {
     try {
       await _init();
       final now = tz.TZDateTime.now(tz.local);
-      var at = tz.TZDateTime(tz.local, now.year, now.month, now.day,
-          minutesAfterMidnight ~/ 60, minutesAfterMidnight % 60);
+      var at = tz.TZDateTime(
+        tz.local,
+        now.year,
+        now.month,
+        now.day,
+        minutesAfterMidnight ~/ 60,
+        minutesAfterMidnight % 60,
+      );
       if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
       await _plugin.zonedSchedule(
         id: _id,
@@ -146,8 +154,14 @@ class BedtimeReminder {
     try {
       await _init();
       final now = tz.TZDateTime.now(tz.local);
-      var at = tz.TZDateTime(tz.local, now.year, now.month, now.day,
-          minutesAfterMidnight ~/ 60, minutesAfterMidnight % 60);
+      var at = tz.TZDateTime(
+        tz.local,
+        now.year,
+        now.month,
+        now.day,
+        minutesAfterMidnight ~/ 60,
+        minutesAfterMidnight % 60,
+      );
       if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
       await _plugin.zonedSchedule(
         id: _alarmId,

@@ -26,86 +26,88 @@ class SavedMix {
   final bool curated;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'volumes': volumes,
-        'createdAt': createdAt.toIso8601String(),
-      };
+    'id': id,
+    'name': name,
+    'volumes': volumes,
+    'createdAt': createdAt.toIso8601String(),
+  };
 
   factory SavedMix.fromJson(Map<String, dynamic> j) => SavedMix(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        volumes: (j['volumes'] as Map<String, dynamic>)
-            .map((k, v) => MapEntry(k, (v as num).toDouble())),
-        createdAt: DateTime.tryParse(j['createdAt'] as String? ?? '') ??
-            DateTime.fromMillisecondsSinceEpoch(0),
-      );
+    id: j['id'] as String,
+    name: j['name'] as String,
+    volumes: (j['volumes'] as Map<String, dynamic>).map(
+      (k, v) => MapEntry(k, (v as num).toDouble()),
+    ),
+    createdAt:
+        DateTime.tryParse(j['createdAt'] as String? ?? '') ??
+        DateTime.fromMillisecondsSinceEpoch(0),
+  );
 }
 
 /// Curated starter mixes (ids resolved against the catalog at play time).
 List<SavedMix> curatedMixes() => [
-      SavedMix(
-        id: 'curated_rainy_night',
-        name: 'Rainy Night',
-        volumes: const {'rain': 0.8, 'thunderstorm': 0.35, 'brown_noise': 0.25},
-        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-        curated: true,
-      ),
-      SavedMix(
-        id: 'curated_deep_sleep',
-        name: 'Deep Sleep',
-        volumes: const {'brown_noise': 0.7, 'ocean': 0.4},
-        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-        curated: true,
-      ),
-      SavedMix(
-        id: 'curated_cozy_cabin',
-        name: 'Cozy Cabin',
-        volumes: const {'fireplace': 0.75, 'wind': 0.3, 'crickets': 0.2},
-        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-        curated: true,
-      ),
-      SavedMix(
-        id: 'curated_baby_calm',
-        name: 'Baby Calm',
-        volumes: const {'heartbeat': 0.55, 'white_noise': 0.35},
-        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-        curated: true,
-      ),
-      SavedMix(
-        id: 'curated_night_train',
-        name: 'Night Train',
-        volumes: const {'train': 0.7, 'rain': 0.25},
-        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-        curated: true,
-      ),
-      SavedMix(
-        id: 'curated_forest_rain',
-        name: 'Forest Rain',
-        volumes: const {
-          'rain_leaves': 0.7,
-          'crickets': 0.25,
-          'wind_chimes': 0.2,
-          'brook': 0.3
-        },
-        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-        curated: true,
-      ),
-      SavedMix(
-        id: 'curated_distant_storm',
-        name: 'Distant Storm',
-        volumes: const {'distant_thunder': 0.7, 'rain': 0.3},
-        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-        curated: true,
-      ),
-      SavedMix(
-        id: 'curated_focus',
-        name: 'Focus',
-        volumes: const {'pink_noise': 0.6, 'stream': 0.3},
-        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
-        curated: true,
-      ),
-    ];
+  SavedMix(
+    id: 'curated_rainy_night',
+    name: 'Rainy Night',
+    volumes: const {'rain': 0.8, 'thunderstorm': 0.35, 'brown_noise': 0.25},
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    curated: true,
+  ),
+  SavedMix(
+    id: 'curated_deep_sleep',
+    name: 'Deep Sleep',
+    volumes: const {'brown_noise': 0.7, 'ocean': 0.4},
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    curated: true,
+  ),
+  SavedMix(
+    id: 'curated_cozy_cabin',
+    name: 'Cozy Cabin',
+    volumes: const {'fireplace': 0.75, 'wind': 0.3, 'crickets': 0.2},
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    curated: true,
+  ),
+  SavedMix(
+    id: 'curated_baby_calm',
+    name: 'Baby Calm',
+    volumes: const {'heartbeat': 0.55, 'white_noise': 0.35},
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    curated: true,
+  ),
+  SavedMix(
+    id: 'curated_night_train',
+    name: 'Night Train',
+    volumes: const {'train': 0.7, 'rain': 0.25},
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    curated: true,
+  ),
+  SavedMix(
+    id: 'curated_forest_rain',
+    name: 'Forest Rain',
+    volumes: const {
+      'rain_leaves': 0.7,
+      'crickets': 0.25,
+      'wind_chimes': 0.2,
+      'brook': 0.3,
+    },
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    curated: true,
+  ),
+  SavedMix(
+    id: 'curated_distant_storm',
+    name: 'Distant Storm',
+    volumes: const {'distant_thunder': 0.7, 'rain': 0.3},
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    curated: true,
+  ),
+  SavedMix(
+    id: 'curated_focus',
+    name: 'Focus',
+    volumes: const {'pink_noise': 0.6, 'stream': 0.3},
+    createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    curated: true,
+  ),
+];
 
 class AppState {
   const AppState({
@@ -152,19 +154,19 @@ class AppState {
     List<String>? favoriteMixes,
     int? Function()? reminderMinutes,
     String? goal,
-  }) =>
-      AppState(
-        onboarded: onboarded ?? this.onboarded,
-        languageCode: languageCode ?? this.languageCode,
-        themeCode: themeCode ?? this.themeCode,
-        fadeSeconds: fadeSeconds ?? this.fadeSeconds,
-        savedMixes: savedMixes ?? this.savedMixes,
-        favoriteSounds: favoriteSounds ?? this.favoriteSounds,
-        favoriteMixes: favoriteMixes ?? this.favoriteMixes,
-        reminderMinutes:
-            reminderMinutes != null ? reminderMinutes() : this.reminderMinutes,
-        goal: goal ?? this.goal,
-      );
+  }) => AppState(
+    onboarded: onboarded ?? this.onboarded,
+    languageCode: languageCode ?? this.languageCode,
+    themeCode: themeCode ?? this.themeCode,
+    fadeSeconds: fadeSeconds ?? this.fadeSeconds,
+    savedMixes: savedMixes ?? this.savedMixes,
+    favoriteSounds: favoriteSounds ?? this.favoriteSounds,
+    favoriteMixes: favoriteMixes ?? this.favoriteMixes,
+    reminderMinutes: reminderMinutes != null
+        ? reminderMinutes()
+        : this.reminderMinutes,
+    goal: goal ?? this.goal,
+  );
 }
 
 class AppStore extends Notifier<AppState> {
@@ -262,13 +264,15 @@ class AppStore extends Notifier<AppState> {
 
   Future<void> deleteMix(String id) async {
     state = state.copyWith(
-        savedMixes: state.savedMixes.where((m) => m.id != id).toList());
+      savedMixes: state.savedMixes.where((m) => m.id != id).toList(),
+    );
     await _persistMixes();
   }
 
   Future<void> _persistMixes() async {
-    await _prefs.setStringList(_kMixes,
-        [for (final m in state.savedMixes) jsonEncode(m.toJson())]);
+    await _prefs.setStringList(_kMixes, [
+      for (final m in state.savedMixes) jsonEncode(m.toJson()),
+    ]);
   }
 
   Future<void> resetAll() async {

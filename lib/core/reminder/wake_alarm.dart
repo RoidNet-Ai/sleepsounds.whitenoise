@@ -21,8 +21,9 @@ class AlarmController extends Notifier<int?> {
   }
 }
 
-final alarmProvider =
-    NotifierProvider<AlarmController, int?>(AlarmController.new);
+final alarmProvider = NotifierProvider<AlarmController, int?>(
+  AlarmController.new,
+);
 
 /// Soft morning mix used when the user has no saved last mix.
 const kWakeMix = {'wind_chimes': 0.5, 'brook': 0.5, 'crickets': 0.25};

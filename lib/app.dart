@@ -49,8 +49,7 @@ class _SleepSoundsAppState extends ConsumerState<SleepSoundsApp> {
     };
     return ProviderScope(
       overrides: [
-        stringsProvider
-            .overrideWithValue(stringsFor(locale.languageCode)),
+        stringsProvider.overrideWithValue(stringsFor(locale.languageCode)),
       ],
       child: MaterialApp.router(
         routerConfig: router,
@@ -78,31 +77,44 @@ class _SleepSoundsAppState extends ConsumerState<SleepSoundsApp> {
       initialLocation: '/splash',
       routes: [
         GoRoute(
-            path: '/paywall',
-            builder: (_, state) => PaywallPage(
-                args: state.extra is PaywallArgs
-                    ? state.extra as PaywallArgs
-                    : const PaywallArgs())),
+          path: '/paywall',
+          builder: (_, state) => PaywallPage(
+            args: state.extra is PaywallArgs
+                ? state.extra as PaywallArgs
+                : const PaywallArgs(),
+          ),
+        ),
         GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
-        GoRoute(
-            path: '/onboarding', builder: (_, _) => const OnboardingPage()),
+        GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingPage()),
         StatefulShellRoute.indexedStack(
           builder: (context, state, shell) => _Shell(shell: shell),
           branches: [
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/sounds', builder: (_, _) => const SoundsPage()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/mixes', builder: (_, _) => const MixesPage()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(path: '/sleep-times', builder: (_, _) => const SleepPage()),
-            ]),
-            StatefulShellBranch(routes: [
-              GoRoute(
+            StatefulShellBranch(
+              routes: [
+                GoRoute(path: '/sounds', builder: (_, _) => const SoundsPage()),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(path: '/mixes', builder: (_, _) => const MixesPage()),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: '/sleep-times',
+                  builder: (_, _) => const SleepPage(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
                   path: '/settings',
-                  builder: (_, _) => const SettingsPage()),
-            ]),
+                  builder: (_, _) => const SettingsPage(),
+                ),
+              ],
+            ),
           ],
         ),
       ],
@@ -126,7 +138,8 @@ class _ShellState extends ConsumerState<_Shell> {
     final s = ref.watch(stringsProvider);
     final shell = widget.shell;
     ref.listen<ProState>(proProvider, (prev, next) {
-      if (next.sessionPaywallPending && !(prev?.sessionPaywallPending ?? false)) {
+      if (next.sessionPaywallPending &&
+          !(prev?.sessionPaywallPending ?? false)) {
         ref.read(proProvider.notifier).sessionPaywallConsumed();
         showPaywall(context, reason: PaywallReason.session);
       }
@@ -145,10 +158,12 @@ class _ShellState extends ConsumerState<_Shell> {
           _lastBack = now;
           ScaffoldMessenger.of(context)
             ..clearSnackBars()
-            ..showSnackBar(SnackBar(
-              content: Text(s.pressBackAgainToExit),
-              duration: const Duration(seconds: 2),
-            ));
+            ..showSnackBar(
+              SnackBar(
+                content: Text(s.pressBackAgainToExit),
+                duration: const Duration(seconds: 2),
+              ),
+            );
         } else {
           SystemNavigator.pop();
         }
@@ -162,26 +177,32 @@ class _ShellState extends ConsumerState<_Shell> {
               const Center(child: BannerAdWidget()),
             ],
           ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) => shell.goBranch(i,
-              initialLocation: i == shell.currentIndex),
-          destinations: [
-            NavigationDestination(
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: (i) =>
+                shell.goBranch(i, initialLocation: i == shell.currentIndex),
+            destinations: [
+              NavigationDestination(
                 icon: const Icon(Icons.graphic_eq),
                 selectedIcon: const Icon(Icons.graphic_eq),
-                label: s.navSounds),
-            NavigationDestination(
+                label: s.navSounds,
+              ),
+              NavigationDestination(
                 icon: const Icon(Icons.library_music_outlined),
                 selectedIcon: const Icon(Icons.library_music),
-                label: s.navMixes),
-            NavigationDestination(icon: const Icon(Icons.bedtime_outlined), label: sleepLabel(context)),
-            NavigationDestination(
+                label: s.navMixes,
+              ),
+              NavigationDestination(
+                icon: const Icon(Icons.bedtime_outlined),
+                label: sleepLabel(context),
+              ),
+              NavigationDestination(
                 icon: const Icon(Icons.settings_outlined),
                 selectedIcon: const Icon(Icons.settings),
-                label: s.navSettings),
-          ],
-        ),
+                label: s.navSettings,
+              ),
+            ],
+          ),
         ),
       ),
     );

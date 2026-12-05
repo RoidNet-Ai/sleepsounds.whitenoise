@@ -45,7 +45,8 @@ class AdService {
         // ATT prompt once the app is active, before any ad request.
         await Future.delayed(const Duration(milliseconds: 1200));
         try {
-          final st = await AppTrackingTransparency.requestTrackingAuthorization();
+          final st =
+              await AppTrackingTransparency.requestTrackingAuthorization();
           nonPersonalized = st != TrackingStatus.authorized;
         } catch (_) {
           nonPersonalized = true;
@@ -77,11 +78,13 @@ class AdService {
   }
 
   static Future<void> _initAds() async {
-    await MobileAds.instance.updateRequestConfiguration(RequestConfiguration(
-      maxAdContentRating: MaxAdContentRating.g,
-      // General audience app: no child or teen treatment signal.
-      ageRestrictedTreatment: AgeRestrictedTreatment.unspecified,
-    ));
+    await MobileAds.instance.updateRequestConfiguration(
+      RequestConfiguration(
+        maxAdContentRating: MaxAdContentRating.g,
+        // General audience app: no child or teen treatment signal.
+        ageRestrictedTreatment: AgeRestrictedTreatment.unspecified,
+      ),
+    );
     await MobileAds.instance.initialize();
     _loadAppOpen();
     if (!_observing) {

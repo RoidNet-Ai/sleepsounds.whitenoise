@@ -11,7 +11,8 @@ class AppConfig {
   // Feature flags (hooks ready; no live third-party keys in this build).
   static const bool supportsHuawei = false;
   static const bool isReligiousApp = false;
-  static const bool firebaseEnabled = true; // runtime-guarded: needs google-services.json
+  static const bool firebaseEnabled =
+      true; // runtime-guarded: needs google-services.json
   static const bool adsEnabled = true; // AdConfig: banner + app open
   static const bool iapEnabled = false; // IAPConfig holds the hook points
 

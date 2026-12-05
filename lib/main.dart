@@ -1,10 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:just_audio_background/just_audio_background.dart';
+import 'package:audio_service/audio_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/audio/audio_engine.dart';
+import 'core/audio/mixer_audio_handler.dart';
 import 'core/config/app_config.dart';
 import 'core/firebase/firebase_service.dart';
 import 'core/pro/pro_store.dart';
@@ -17,10 +18,13 @@ Future<void> main() async {
   await FirebaseService.init();
 
   // Background audio with a media notification (screen-off playback).
-  await JustAudioBackground.init(
-    androidNotificationChannelId: '${AppConfig.packageName}.channel.audio',
-    androidNotificationChannelName: 'Sleep sounds playback',
-    androidNotificationOngoing: true,
+  MixerAudioHandler.instance = await AudioService.init(
+    builder: MixerAudioHandler.new,
+    config: AudioServiceConfig(
+      androidNotificationChannelId: '${AppConfig.packageName}.channel.audio',
+      androidNotificationChannelName: 'Sleep sounds playback',
+      androidNotificationOngoing: true,
+    ),
   );
   await configureAudioSession();
 
@@ -41,8 +45,10 @@ Future<void> main() async {
     Future.delayed(const Duration(seconds: 1), () => startWakeUp(container));
   }
 
-  runApp(UncontrolledProviderScope(
-    container: container,
-    child: const SleepSoundsApp(),
-  ));
+  runApp(
+    UncontrolledProviderScope(
+      container: container,
+      child: const SleepSoundsApp(),
+    ),
+  );
 }

@@ -61,7 +61,10 @@ class _NightClockPageState extends ConsumerState<NightClockPage> {
     final mixer = ref.watch(mixerProvider);
     // Large digits only need 3:1 on black; hints are fixed at >= 7:1.
     final amber = Color.lerp(
-        const Color(0xFF8A632E), const Color(0xFFFFC46B), _brightness)!;
+      const Color(0xFF8A632E),
+      const Color(0xFFFFC46B),
+      _brightness,
+    )!;
     const hint = Color(0xFFAAB2D0);
     final left = mixer.timerEndsAt?.difference(_now);
     final timerText = (left != null && !left.isNegative)
@@ -94,8 +97,7 @@ class _NightClockPageState extends ConsumerState<NightClockPage> {
               ),
               const SizedBox(height: 12),
               if (timerText != null)
-                Text(timerText,
-                    style: TextStyle(color: hint, fontSize: 20)),
+                Text(timerText, style: TextStyle(color: hint, fontSize: 20)),
               const Spacer(flex: 2),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 48),

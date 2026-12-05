@@ -8,7 +8,8 @@ import 'package:flutter/foundation.dart';
 /// test ids so development never produces invalid traffic.
 class AdConfig {
   // AdMob App IDs (also set in AndroidManifest.xml / Info.plist)
-  static const String admobAppIdAndroid = 'ca-app-pub-1953373847953177~7316928710';
+  static const String admobAppIdAndroid =
+      'ca-app-pub-1953373847953177~7316928710';
   static const String admobAppIdIos = 'ca-app-pub-1953373847953177~9727469639';
 
   // Real ad unit IDs
@@ -18,10 +19,13 @@ class AdConfig {
   static const String appOpenIos = 'ca-app-pub-1953373847953177/3106220963';
 
   // Google test ad unit IDs (debug / profile)
-  static const String _testBannerAndroid = 'ca-app-pub-3940256099942544/6300978111';
-  static const String _testAppOpenAndroid = 'ca-app-pub-3940256099942544/9257395921';
+  static const String _testBannerAndroid =
+      'ca-app-pub-3940256099942544/6300978111';
+  static const String _testAppOpenAndroid =
+      'ca-app-pub-3940256099942544/9257395921';
   static const String _testBannerIos = 'ca-app-pub-3940256099942544/2934735716';
-  static const String _testAppOpenIos = 'ca-app-pub-3940256099942544/5575463023';
+  static const String _testAppOpenIos =
+      'ca-app-pub-3940256099942544/5575463023';
 
   // Target audience & content rating
 

@@ -96,15 +96,17 @@ class RevenueCatBackend extends ProBackend {
           _ => null,
         };
       }
-      out.add(ProOffer(
-        id: p.identifier,
-        kind: kind,
-        priceString: p.storeProduct.priceString,
-        price: p.storeProduct.price,
-        currencyCode: p.storeProduct.currencyCode,
-        trialDays: trial,
-        native: p,
-      ));
+      out.add(
+        ProOffer(
+          id: p.identifier,
+          kind: kind,
+          priceString: p.storeProduct.priceString,
+          price: p.storeProduct.price,
+          currencyCode: p.storeProduct.currencyCode,
+          trialDays: trial,
+          native: p,
+        ),
+      );
     }
     return out;
   }
@@ -112,14 +114,18 @@ class RevenueCatBackend extends ProBackend {
   @override
   Future<ProCatalog> offers() async {
     final all = await Purchases.getOfferings();
-    return ProCatalog(_convert(all.current),
-        _convert(all.all[IAPConfig.welcomeOfferingId]));
+    return ProCatalog(
+      _convert(all.current),
+      _convert(all.all[IAPConfig.welcomeOfferingId]),
+    );
   }
 
   @override
   Future<bool?> purchase(ProOffer offer) async {
     try {
-      final r = await Purchases.purchase(PurchaseParams.package(offer.native as Package));
+      final r = await Purchases.purchase(
+        PurchaseParams.package(offer.native as Package),
+      );
       return _isPro(r.customerInfo);
     } on PlatformException catch (e) {
       if (PurchasesErrorHelper.getErrorCode(e) ==
@@ -161,7 +167,8 @@ class ProState {
   /// Locked state: IAP configured and no active entitlement.
   bool get gated => enabled && !isPro;
 
-  bool soundUnlocked(String id) => !gated || IAPConfig.freeSoundIds.contains(id);
+  bool soundUnlocked(String id) =>
+      !gated || IAPConfig.freeSoundIds.contains(id);
 
   ProState copyWith({
     bool? enabled,
@@ -172,18 +179,16 @@ class ProState {
     bool? busy,
     bool? offersFailed,
     bool? sessionPaywallPending,
-  }) =>
-      ProState(
-        enabled: enabled ?? this.enabled,
-        isPro: isPro ?? this.isPro,
-        offers: offers ?? this.offers,
-        welcomeOffers: welcomeOffers ?? this.welcomeOffers,
-        loading: loading ?? this.loading,
-        busy: busy ?? this.busy,
-        offersFailed: offersFailed ?? this.offersFailed,
-        sessionPaywallPending:
-            sessionPaywallPending ?? this.sessionPaywallPending,
-      );
+  }) => ProState(
+    enabled: enabled ?? this.enabled,
+    isPro: isPro ?? this.isPro,
+    offers: offers ?? this.offers,
+    welcomeOffers: welcomeOffers ?? this.welcomeOffers,
+    loading: loading ?? this.loading,
+    busy: busy ?? this.busy,
+    offersFailed: offersFailed ?? this.offersFailed,
+    sessionPaywallPending: sessionPaywallPending ?? this.sessionPaywallPending,
+  );
 }
 
 class ProController extends Notifier<ProState> {
@@ -218,10 +223,11 @@ class ProController extends Notifier<ProState> {
     try {
       final c = await _backend.offers();
       state = state.copyWith(
-          offers: c.main,
-          welcomeOffers: c.welcome,
-          loading: false,
-          offersFailed: c.main.isEmpty);
+        offers: c.main,
+        welcomeOffers: c.welcome,
+        loading: false,
+        offersFailed: c.main.isEmpty,
+      );
     } catch (_) {
       state = state.copyWith(loading: false, offersFailed: true);
     }
@@ -272,8 +278,8 @@ class ProController extends Notifier<ProState> {
       state = state.copyWith(sessionPaywallPending: false);
 }
 
-final proBackendProvider =
-    Provider<ProBackend>((ref) => RevenueCatBackend());
+final proBackendProvider = Provider<ProBackend>((ref) => RevenueCatBackend());
 
-final proProvider =
-    NotifierProvider<ProController, ProState>(ProController.new);
+final proProvider = NotifierProvider<ProController, ProState>(
+  ProController.new,
+);

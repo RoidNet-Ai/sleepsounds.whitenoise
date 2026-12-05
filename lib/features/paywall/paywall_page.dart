@@ -14,14 +14,19 @@ import '../../core/theme/app_theme.dart';
 enum PaywallReason { onboarding, sound, mixer, timer, session, settings }
 
 class PaywallArgs {
-  const PaywallArgs({this.reason = PaywallReason.settings, this.welcome = false});
+  const PaywallArgs({
+    this.reason = PaywallReason.settings,
+    this.welcome = false,
+  });
   final PaywallReason reason;
   final bool welcome;
 }
 
 /// Opens the full-screen paywall (always has a visible close button).
-void showPaywall(BuildContext context,
-    {PaywallReason reason = PaywallReason.settings}) {
+void showPaywall(
+  BuildContext context, {
+  PaywallReason reason = PaywallReason.settings,
+}) {
   context.push('/paywall', extra: PaywallArgs(reason: reason));
 }
 
@@ -47,8 +52,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     // First time the regular paywall is closed: show the welcome offer once.
     if (!widget.args.welcome && pro.welcomeAvailable) {
       pro.markWelcomeShown();
-      context.pushReplacement('/paywall',
-          extra: PaywallArgs(reason: widget.args.reason, welcome: true));
+      context.pushReplacement(
+        '/paywall',
+        extra: PaywallArgs(reason: widget.args.reason, welcome: true),
+      );
       return;
     }
     if (context.canPop()) {
@@ -62,12 +69,12 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       NumberFormat.simpleCurrency(locale: lang, name: code).format(v);
 
   String _reason(Strings s) => switch (widget.args.reason) {
-        PaywallReason.sound => s.reasonSound,
-        PaywallReason.mixer => s.reasonMixer,
-        PaywallReason.timer => s.reasonTimer,
-        PaywallReason.session => s.reasonSession,
-        _ => '',
-      };
+    PaywallReason.sound => s.reasonSound,
+    PaywallReason.mixer => s.reasonMixer,
+    PaywallReason.timer => s.reasonTimer,
+    PaywallReason.session => s.reasonSession,
+    _ => '',
+  };
 
   Future<void> _buy(ProOffer offer, Strings s) async {
     final pro = ref.read(proProvider.notifier);
@@ -108,7 +115,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       messenger
         ..clearSnackBars()
         ..showSnackBar(
-            SnackBar(content: Text(ok ? s.restoredOk : s.restoreNone)));
+          SnackBar(content: Text(ok ? s.restoredOk : s.restoreNone)),
+        );
       if (ok && mounted) _closeAfterPurchase();
     } catch (_) {
       messenger
@@ -151,15 +159,21 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       ProKind.yearly,
       ProKind.weekly,
       ProKind.monthly,
-      ProKind.lifetime
+      ProKind.lifetime,
     ];
-    final plans = [for (final k in order) if (byKind(k) != null) byKind(k)!];
+    final plans = [
+      for (final k in order)
+        if (byKind(k) != null) byKind(k)!,
+    ];
     if (plans.isNotEmpty && !plans.any((p) => p.kind == _selected)) {
       _selected = plans.first.kind;
     }
     final selected = plans.isEmpty
         ? null
-        : plans.firstWhere((p) => p.kind == _selected, orElse: () => plans.first);
+        : plans.firstWhere(
+            (p) => p.kind == _selected,
+            orElse: () => plans.first,
+          );
 
     int? savePct(ProOffer yearly) {
       if (welcome && regularYearly != null && regularYearly.price > 0) {
@@ -204,20 +218,25 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
             onTap: () => setState(() => _selected = o.kind),
             child: Container(
               padding: EdgeInsets.symmetric(
-                  horizontal: 16, vertical: isYearly ? 14 : 10),
+                horizontal: 16,
+                vertical: isYearly ? 14 : 10,
+              ),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
                 color: isSel
                     ? AppColors.accent.withValues(alpha: 0.16)
                     : Colors.white.withValues(alpha: 0.06),
                 border: Border.all(
-                    color: isSel ? AppColors.accent : const Color(0xFF8E97C0),
-                    width: isSel ? 2.4 : 1),
+                  color: isSel ? AppColors.accent : const Color(0xFF8E97C0),
+                  width: isSel ? 2.4 : 1,
+                ),
               ),
               child: Row(
                 children: [
-                  Icon(isSel ? Icons.radio_button_checked : Icons.radio_button_off,
-                      color: isSel ? AppColors.accent : const Color(0xFFB8C0DE)),
+                  Icon(
+                    isSel ? Icons.radio_button_checked : Icons.radio_button_off,
+                    color: isSel ? AppColors.accent : const Color(0xFFB8C0DE),
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -227,46 +246,64 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                           crossAxisAlignment: WrapCrossAlignment.center,
                           spacing: 8,
                           children: [
-                            Text(name,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w800)),
+                            Text(
+                              name,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
                             if (isYearly)
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 2),
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
-                                    color: AppColors.accent,
-                                    borderRadius: BorderRadius.circular(8)),
+                                  color: AppColors.accent,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
                                 child: Text(
-                                    pct != null && pct > 0
-                                        ? s.saveBadge(pct)
-                                        : s.bestValue,
-                                    style: const TextStyle(
-                                        color: AppColors.nightTop,
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 12)),
+                                  pct != null && pct > 0
+                                      ? s.saveBadge(pct)
+                                      : s.bestValue,
+                                  style: const TextStyle(
+                                    color: AppColors.nightTop,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 12,
+                                  ),
+                                ),
                               ),
                           ],
                         ),
                         if (sub != null)
-                          Text(sub,
-                              style: theme.textTheme.bodySmall
-                                  ?.copyWith(color: AppColors.onNightBody)),
+                          Text(
+                            sub,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: AppColors.onNightBody,
+                            ),
+                          ),
                       ],
                     ),
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(price,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                              color: Colors.white, fontWeight: FontWeight.w800)),
+                      Text(
+                        price,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
                       if (welcome && isYearly && regularYearly != null)
-                        Text(regularYearly.priceString,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                                color: AppColors.onNightBody,
-                                decoration: TextDecoration.lineThrough)),
+                        Text(
+                          regularYearly.priceString,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: AppColors.onNightBody,
+                            decoration: TextDecoration.lineThrough,
+                          ),
+                        ),
                     ],
                   ),
                 ],
@@ -283,12 +320,14 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
       s.proBenefitTimer,
       s.proBenefitAds,
     ];
-    final trialDays = selected?.kind == ProKind.yearly ? selected?.trialDays : null;
+    final trialDays = selected?.kind == ProKind.yearly
+        ? selected?.trialDays
+        : null;
     final cta = selected == null
         ? s.ctaContinue
         : trialDays != null
-            ? s.ctaTrial(trialDays)
-            : (welcome ? s.offerCta : s.ctaContinue);
+        ? s.ctaTrial(trialDays)
+        : (welcome ? s.offerCta : s.ctaContinue);
 
     return Scaffold(
       body: Container(
@@ -307,8 +346,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 child: IconButton(
                   tooltip: s.closeLabel,
                   iconSize: 28,
-                  constraints:
-                      const BoxConstraints(minWidth: 48, minHeight: 48),
+                  constraints: const BoxConstraints(
+                    minWidth: 48,
+                    minHeight: 48,
+                  ),
                   icon: const Icon(Icons.close, color: Colors.white),
                   onPressed: pro.busy ? null : _close,
                 ),
@@ -319,31 +360,46 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                   children: [
                     Icon(Icons.nights_stay, size: 34, color: AppColors.moon),
                     const SizedBox(height: 10),
-                    Text(welcome ? s.offerTitle : s.proName,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.headlineMedium?.copyWith(
-                            color: Colors.white, fontWeight: FontWeight.w800)),
+                    Text(
+                      welcome ? s.offerTitle : s.proName,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                     const SizedBox(height: 6),
                     Text(
-                        welcome && selected != null && savePct(selected) != null
-                            ? s.offerBody(savePct(selected)!)
-                            : (_reason(s).isNotEmpty ? _reason(s) : s.proTagline),
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyLarge
-                            ?.copyWith(color: AppColors.onNightBody)),
+                      welcome && selected != null && savePct(selected) != null
+                          ? s.offerBody(savePct(selected)!)
+                          : (_reason(s).isNotEmpty ? _reason(s) : s.proTagline),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: AppColors.onNightBody,
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     for (final b in benefits)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 2),
-                        child: Row(children: [
-                          const Icon(Icons.check_circle,
-                              color: AppColors.accent, size: 22),
-                          const SizedBox(width: 10),
-                          Expanded(
-                              child: Text(b,
-                                  style: theme.textTheme.bodyLarge?.copyWith(
-                                      color: Colors.white))),
-                        ]),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.check_circle,
+                              color: AppColors.accent,
+                              size: 22,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                b,
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     const SizedBox(height: 12),
                     if (pro.loading)
@@ -352,44 +408,65 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                         child: Center(child: CircularProgressIndicator()),
                       )
                     else if (plans.isEmpty)
-                      Column(children: [
-                        Text(s.offersUnavailable,
+                      Column(
+                        children: [
+                          Text(
+                            s.offersUnavailable,
                             textAlign: TextAlign.center,
-                            style: theme.textTheme.bodyMedium
-                                ?.copyWith(color: AppColors.onNightBody)),
-                        TextButton(
-                            onPressed: ref.read(proProvider.notifier).loadOffers,
-                            child: Text(s.tryAgain)),
-                      ])
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: AppColors.onNightBody,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: ref
+                                .read(proProvider.notifier)
+                                .loadOffers,
+                            child: Text(s.tryAgain),
+                          ),
+                        ],
+                      )
                     else
                       for (final o in plans) card(o),
                     const SizedBox(height: 4),
                     if (welcome && regularYearly != null)
-                      Text(s.welcomeRenewLine(regularYearly.priceString),
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                              color: Colors.white, fontSize: 12)),
-                    const SizedBox(height: 4),
-                    Text(s.autoRenewNote,
+                      Text(
+                        s.welcomeRenewLine(regularYearly.priceString),
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodySmall?.copyWith(
-                            color: AppColors.onNightBody, fontSize: 11)),
+                          color: Colors.white,
+                          fontSize: 12,
+                        ),
+                      ),
+                    const SizedBox(height: 4),
+                    Text(
+                      s.autoRenewNote,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppColors.onNightBody,
+                        fontSize: 11,
+                      ),
+                    ),
                     Wrap(
                       alignment: WrapAlignment.center,
                       children: [
                         TextButton(
-                            onPressed: pro.busy ? null : () => _restore(s),
-                            child: Text(s.restorePurchases)),
+                          onPressed: pro.busy ? null : () => _restore(s),
+                          child: Text(s.restorePurchases),
+                        ),
                         TextButton(
-                            onPressed: () => launchUrl(
-                                Uri.parse(AppConfig.termsOfUseUrl),
-                                mode: LaunchMode.externalApplication),
-                            child: Text(s.termsOfUse)),
+                          onPressed: () => launchUrl(
+                            Uri.parse(AppConfig.termsOfUseUrl),
+                            mode: LaunchMode.externalApplication,
+                          ),
+                          child: Text(s.termsOfUse),
+                        ),
                         TextButton(
-                            onPressed: () => launchUrl(
-                                Uri.parse(AppConfig.privacyPolicyUrl),
-                                mode: LaunchMode.externalApplication),
-                            child: Text(s.privacyPolicy)),
+                          onPressed: () => launchUrl(
+                            Uri.parse(AppConfig.privacyPolicyUrl),
+                            mode: LaunchMode.externalApplication,
+                          ),
+                          child: Text(s.privacyPolicy),
+                        ),
                       ],
                     ),
                   ],
@@ -400,14 +477,21 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 child: Column(
                   children: [
                     if (trialDays != null && selected != null) ...[
-                      Text(s.trialLine(trialDays, selected.priceString),
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                              color: Colors.white, fontWeight: FontWeight.w700)),
-                      Text(s.trialReminder,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall
-                              ?.copyWith(color: AppColors.onNightBody)),
+                      Text(
+                        s.trialLine(trialDays, selected.priceString),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        s.trialReminder,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.onNightBody,
+                        ),
+                      ),
                       const SizedBox(height: 8),
                     ],
                     SizedBox(
@@ -425,16 +509,24 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                             ? const SizedBox(
                                 width: 22,
                                 height: 22,
-                                child: CircularProgressIndicator(strokeWidth: 2.4))
-                            : Text(cta,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.4,
+                                ),
+                              )
+                            : Text(
+                                cta,
                                 style: const TextStyle(
-                                    fontSize: 17, fontWeight: FontWeight.w800)),
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
                       ),
                     ),
                     if (welcome)
                       TextButton(
-                          onPressed: pro.busy ? null : _close,
-                          child: Text(s.offerDismiss)),
+                        onPressed: pro.busy ? null : _close,
+                        child: Text(s.offerDismiss),
+                      ),
                   ],
                 ),
               ),

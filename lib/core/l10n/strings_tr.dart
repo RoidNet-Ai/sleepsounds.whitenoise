@@ -8,19 +8,23 @@ class TrStrings extends EnStrings {
   @override
   String get welcomeTitle => 'Daha hızlı uykuya dal';
   @override
-  String get welcomeBody => 'Sakinleştirici yağmur, okyanus dalgaları, beyaz gürültü ve daha fazlası, doğrudan telefonunda üretilir.';
+  String get welcomeBody =>
+      'Sakinleştirici yağmur, okyanus dalgaları, beyaz gürültü ve daha fazlası, doğrudan telefonunda üretilir.';
   @override
   String get mixTitle => 'Kendi mükemmel sesini karıştır';
   @override
-  String get mixBody => 'Sesleri üst üste ekle, her birinin ses seviyesini ayarla: okyanusun üstüne yağmur, kahverengi gürültünün üstüne gök gürültüsü. Karışımlarını kaydet.';
+  String get mixBody =>
+      'Sesleri üst üste ekle, her birinin ses seviyesini ayarla: okyanusun üstüne yağmur, kahverengi gürültünün üstüne gök gürültüsü. Karışımlarını kaydet.';
   @override
   String get timerTitle => 'Yumuşakça kısılan uyku zamanlayıcısı';
   @override
-  String get timerBody => 'Ses usulca kısılırken uykuya dal. Ani sessizlik yok.';
+  String get timerBody =>
+      'Ses usulca kısılırken uykuya dal. Ani sessizlik yok.';
   @override
   String get offlineTitle => 'Tamamen çevrimdışı çalışır';
   @override
-  String get offlineBody => 'Her ses cihazında üretilir. Akış yok, hesap gerekmez.';
+  String get offlineBody =>
+      'Her ses cihazında üretilir. Akış yok, hesap gerekmez.';
   @override
   String get getStarted => 'Başla';
   @override
@@ -103,7 +107,8 @@ class TrStrings extends EnStrings {
   @override
   String get reminderBody => 'Uyku seslerini başlat ve uykuya dal.';
   @override
-  String get reminderDenied => 'Bildirimler kapalı. Hatırlatıcı almak için sistem ayarlarından izin ver.';
+  String get reminderDenied =>
+      'Bildirimler kapalı. Hatırlatıcı almak için sistem ayarlarından izin ver.';
   @override
   String get soundGreenNoise => 'Yeşil Gürültü';
   @override
@@ -177,7 +182,8 @@ class TrStrings extends EnStrings {
   @override
   String get noMixesYet => 'Henüz kayıtlı karışım yok';
   @override
-  String get noMixesHint => 'Birkaç sesi birlikte çal, sonra oynatıcıda "Karışımı kaydet"e dokun.';
+  String get noMixesHint =>
+      'Birkaç sesi birlikte çal, sonra oynatıcıda "Karışımı kaydet"e dokun.';
   @override
   String get deleteMix => 'Karışımı sil';
   @override
@@ -207,13 +213,15 @@ class TrStrings extends EnStrings {
   @override
   String get fadeLong => '5 dk';
   @override
-  String get keepPlayingNote => 'Ekran kapalıyken de çalmaya devam eder. Otomatik durdurmak için uyku zamanlayıcısını kullan.';
+  String get keepPlayingNote =>
+      'Ekran kapalıyken de çalmaya devam eder. Otomatik durdurmak için uyku zamanlayıcısını kullan.';
   @override
   String get aboutSection => 'Hakkında';
   @override
   String get shareApp => 'Uygulamayı paylaş';
   @override
-  String get shareText => 'Ben bununla uyuyorum: yağmur, okyanus dalgaları, beyaz gürültü ve daha fazlası, hepsi çevrimdışı.\n';
+  String get shareText =>
+      'Ben bununla uyuyorum: yağmur, okyanus dalgaları, beyaz gürültü ve daha fazlası, hepsi çevrimdışı.\n';
   @override
   String get shareSubject => 'Uyku Sesleri: Beyaz Gürültü';
   @override
@@ -235,11 +243,13 @@ class TrStrings extends EnStrings {
   @override
   String get version => 'Sürüm';
   @override
-  String get aboutBody => 'Tüm sesler gerçek zamanlı olarak cihazında üretilir: akış yok, tamamen çevrimdışı. Karışımların ve ayarların cihazında kalır. Gösterilen reklamları Google AdMob sunar.';
+  String get aboutBody =>
+      'Tüm sesler gerçek zamanlı olarak cihazında üretilir: akış yok, tamamen çevrimdışı. Karışımların ve ayarların cihazında kalır. Gösterilen reklamları Google AdMob sunar.';
   @override
   String get resetApp => 'Uygulama verilerini sıfırla';
   @override
-  String get resetConfirm => 'Bu işlem kayıtlı karışımlarını ve ayarlarını siler. Sesler kullanılabilir kalır.';
+  String get resetConfirm =>
+      'Bu işlem kayıtlı karışımlarını ve ayarlarını siler. Sesler kullanılabilir kalır.';
   @override
   String get reset => 'Sıfırla';
   @override
@@ -247,7 +257,8 @@ class TrStrings extends EnStrings {
   @override
   String get goalTitle => 'Gecelerinden ne bekliyorsun?';
   @override
-  String get goalBody => 'Birini seç. Sana uygun sesleri ve karışımları önerelim.';
+  String get goalBody =>
+      'Birini seç. Sana uygun sesleri ve karışımları önerelim.';
   @override
   String get goalFallAsleep => 'Daha hızlı uykuya dalmak';
   @override
@@ -267,7 +278,8 @@ class TrStrings extends EnStrings {
   @override
   String get proBenefitSounds => 'Yağmur, fırtına ve tren dahil 39 sesin hepsi';
   @override
-  String get proBenefitMixer => 'Sesleri üst üste ekle, kendi karışımlarını kaydet';
+  String get proBenefitMixer =>
+      'Sesleri üst üste ekle, kendi karışımlarını kaydet';
   @override
   String get proBenefitTimer => 'Yumuşakça kısılan uyku zamanlayıcısı';
   @override
@@ -297,7 +309,8 @@ class TrStrings extends EnStrings {
   @override
   String trialLine(int n, String p) => '$n gün ücretsiz deneme, sonra yılda $p';
   @override
-  String get trialReminder => 'Deneme bitmeden bir gün önce sana hatırlatacağız. İstediğin zaman mağaza ayarlarından iptal edebilirsin.';
+  String get trialReminder =>
+      'Deneme bitmeden bir gün önce sana hatırlatacağız. İstediğin zaman mağaza ayarlarından iptal edebilirsin.';
   @override
   String ctaTrial(int n) => '$n gün ücretsiz denemeyi başlat';
   @override
@@ -313,7 +326,8 @@ class TrStrings extends EnStrings {
   @override
   String get purchaseFailed => 'Satın alma tamamlanamadı. Lütfen tekrar dene.';
   @override
-  String get offersUnavailable => 'Planlar şu an yüklenemiyor. Bağlantını kontrol edip tekrar dene.';
+  String get offersUnavailable =>
+      'Planlar şu an yüklenemiyor. Bağlantını kontrol edip tekrar dene.';
   @override
   String get tryAgain => 'Tekrar dene';
   @override
@@ -339,11 +353,11 @@ class TrStrings extends EnStrings {
 
   @override
   String routineName(String id) => switch (id) {
-        'wind_down' => 'Rahatlama',
-        'nap' => 'Kısa şekerleme',
-        'deep' => 'Derin uyku gecesi',
-        _ => 'Bebek sakinleştirme',
-      };
+    'wind_down' => 'Rahatlama',
+    'nap' => 'Kısa şekerleme',
+    'deep' => 'Derin uyku gecesi',
+    _ => 'Bebek sakinleştirme',
+  };
 
   @override
   String routineSub(int m) => 'Sesler + $m dk zamanlayıcı';
@@ -364,7 +378,8 @@ class TrStrings extends EnStrings {
   String get statsAvg => 'Gece başına ortalama';
 
   @override
-  String get statsEmpty => 'Henüz dinleme yok. Seslerle uyudukça haftanız dolar.';
+  String get statsEmpty =>
+      'Henüz dinleme yok. Seslerle uyudukça haftanız dolar.';
 
   @override
   String get statsLocal => 'Yalnızca bu cihazda saklanır.';
@@ -407,7 +422,8 @@ class TrStrings extends EnStrings {
   String get soundCaveDrips => 'Mağara Damlaları';
 
   @override
-  String get autoRenewNote => 'Abonelikler, mağaza hesabı ayarlarından iptal etmediğin sürece otomatik yenilenir. Onayladığında ödeme mağaza hesabından tahsil edilir.';
+  String get autoRenewNote =>
+      'Abonelikler, mağaza hesabı ayarlarından iptal etmediğin sürece otomatik yenilenir. Onayladığında ödeme mağaza hesabından tahsil edilir.';
   @override
   String get reasonSound => 'Bu ses Pro\'ya dahildir.';
   @override
@@ -415,11 +431,13 @@ class TrStrings extends EnStrings {
   @override
   String get reasonTimer => 'Uyku zamanlayıcısı Pro\'ya dahildir.';
   @override
-  String get reasonSession => 'İlk gecen bitti. 39 sesin hepsini, karışımları ve uyku zamanlayıcısını aç.';
+  String get reasonSession =>
+      'İlk gecen bitti. 39 sesin hepsini, karışımları ve uyku zamanlayıcısını aç.';
   @override
   String get offerTitle => 'Tek seferlik karşılama teklifi';
   @override
-  String offerBody(int n) => 'Pro\'nun ilk yılında %$n indirim. Bu teklif yalnızca bir kez gösterilir.';
+  String offerBody(int n) =>
+      'Pro\'nun ilk yılında %$n indirim. Bu teklif yalnızca bir kez gösterilir.';
   @override
   String get offerCta => 'Teklifi al';
   @override
@@ -433,7 +451,8 @@ class TrStrings extends EnStrings {
   @override
   String get trialReminderTitle => 'Deneme süren yarın bitiyor';
   @override
-  String get trialReminderBody => 'Pro sana uymuyorsa istediğin zaman mağaza ayarlarından iptal edebilirsin.';
+  String get trialReminderBody =>
+      'Pro sana uymuyorsa istediğin zaman mağaza ayarlarından iptal edebilirsin.';
   @override
   String get layerSounds => 'Daha fazla ses ekle';
   @override
@@ -442,14 +461,14 @@ class TrStrings extends EnStrings {
   String get goPro => 'Pro\'ya geç';
   @override
   String curatedMixName(String id) => switch (id) {
-      'curated_rainy_night' => 'Yağmurlu Gece',
-      'curated_deep_sleep' => 'Derin Uyku',
-      'curated_cozy_cabin' => 'Sıcak Kulübe',
-      'curated_focus' => 'Odak',
-      'curated_baby_calm' => 'Bebek Huzuru',
-      'curated_night_train' => 'Gece Treni',
-      'curated_forest_rain' => 'Orman Yağmuru',
-      'curated_distant_storm' => 'Uzak Fırtına',
-      _ => id,
-    };
+    'curated_rainy_night' => 'Yağmurlu Gece',
+    'curated_deep_sleep' => 'Derin Uyku',
+    'curated_cozy_cabin' => 'Sıcak Kulübe',
+    'curated_focus' => 'Odak',
+    'curated_baby_calm' => 'Bebek Huzuru',
+    'curated_night_train' => 'Gece Treni',
+    'curated_forest_rain' => 'Orman Yağmuru',
+    'curated_distant_storm' => 'Uzak Fırtına',
+    _ => id,
+  };
 }

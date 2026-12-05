@@ -1,4 +1,5 @@
 import '../../core/update/app_update_service.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -87,29 +88,37 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsetsDirectional.only(start: 16),
                 children: [
-                  _chip(s.catAll, _category == null && !_favorites,
-                      () => setState(() {
-                            _category = null;
-                            _favorites = false;
-                          })),
-                  _chip('★ ${s.catFavorites}', _favorites,
-                      () => setState(() {
-                            _category = null;
-                            _favorites = true;
-                          })),
+                  _chip(
+                    s.catAll,
+                    _category == null && !_favorites,
+                    () => setState(() {
+                      _category = null;
+                      _favorites = false;
+                    }),
+                  ),
+                  _chip(
+                    '★ ${s.catFavorites}',
+                    _favorites,
+                    () => setState(() {
+                      _category = null;
+                      _favorites = true;
+                    }),
+                  ),
                   for (final c in SoundCategory.values)
-                    _chip(categoryName(s, c), _category == c,
-                        () => setState(() {
-                              _category = c;
-                              _favorites = false;
-                            })),
+                    _chip(
+                      categoryName(s, c),
+                      _category == c,
+                      () => setState(() {
+                        _category = c;
+                        _favorites = false;
+                      }),
+                    ),
                 ],
               ),
             ),
             if (_category == SoundCategory.baby)
               Padding(
-                padding:
-                    const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
                 child: Card(
                   child: Padding(
                     padding: const EdgeInsets.all(12),
@@ -131,18 +140,18 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
                       favorites: _favorites,
                     )
                   : GridView.builder(
-                padding: const EdgeInsets.all(16),
-                gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 0.86,
-                ),
-                itemCount: items.length,
-                itemBuilder: (_, i) =>
-                    _SoundTile(def: items[i], mixer: mixer),
-              ),
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 12,
+                            childAspectRatio: 0.86,
+                          ),
+                      itemCount: items.length,
+                      itemBuilder: (_, i) =>
+                          _SoundTile(def: items[i], mixer: mixer),
+                    ),
             ),
           ],
         ),
@@ -191,15 +200,20 @@ class _EmptyState extends ConsumerWidget {
           children: [
             Icon(icon, size: 44, color: theme.colorScheme.onSurfaceVariant),
             const SizedBox(height: 12),
-            Text(title,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleSmall),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleSmall,
+            ),
             if (hint != null) ...[
               const SizedBox(height: 6),
-              Text(hint,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant)),
+              Text(
+                hint,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
             ],
           ],
         ),
@@ -224,9 +238,7 @@ class _SoundTile extends ConsumerWidget {
     final locked = !ref.watch(proProvider).soundUnlocked(def.id);
 
     return Card(
-      color: active
-          ? def.color.withValues(alpha: 0.22)
-          : theme.cardTheme.color,
+      color: active ? def.color.withValues(alpha: 0.22) : theme.cardTheme.color,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: active
@@ -241,7 +253,8 @@ class _SoundTile extends ConsumerWidget {
             // Before the first sleep session the paywall stays out of the
             // way: a short note says the sound is Pro. After the first night
             // a tap on a locked sound opens the paywall.
-            final firstNightDone = ref
+            final firstNightDone =
+                ref
                     .read(prefsProvider)
                     .getBool(IAPConfig.sessionPaywallShownKey) ??
                 false;
@@ -250,8 +263,11 @@ class _SoundTile extends ConsumerWidget {
             } else {
               ScaffoldMessenger.of(context)
                 ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(
-                    content: Text(ref.read(stringsProvider).reasonSound)));
+                ..showSnackBar(
+                  SnackBar(
+                    content: Text(ref.read(stringsProvider).reasonSound),
+                  ),
+                );
             }
             return;
           }
@@ -272,14 +288,21 @@ class _SoundTile extends ConsumerWidget {
             children: [
               if (preparing)
                 SizedBox(
-                    width: 28,
-                    height: 28,
-                    child: CircularProgressIndicator(
-                        strokeWidth: 2.4, color: def.color))
+                  width: 28,
+                  height: 28,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.4,
+                    color: def.color,
+                  ),
+                )
               else if (active)
                 _PlayingBars(color: def.color)
               else if (locked)
-                Icon(Icons.lock_outline, size: 30, color: theme.colorScheme.onSurfaceVariant)
+                Icon(
+                  Icons.lock_outline,
+                  size: 30,
+                  color: theme.colorScheme.onSurfaceVariant,
+                )
               else
                 Icon(def.icon, size: 30, color: def.color),
               const SizedBox(height: 10),
@@ -301,10 +324,11 @@ class _SoundTile extends ConsumerWidget {
                 preparing
                     ? s.preparing
                     : (active
-                        ? '${(mixer.volumes[def.id]! * 100).round()}%'
-                        : (locked ? s.proBadge : s.tapToPlay)),
-                style: theme.textTheme.labelSmall
-                    ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                          ? '${(mixer.volumes[def.id]! * 100).round()}%'
+                          : (locked ? s.proBadge : s.tapToPlay)),
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
           ),
@@ -325,9 +349,10 @@ class _PlayingBars extends StatefulWidget {
 
 class _PlayingBarsState extends State<_PlayingBars>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
-        ..repeat(reverse: true);
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..repeat(reverse: true);
 
   @override
   void dispose() {
@@ -348,11 +373,9 @@ class _PlayingBarsState extends State<_PlayingBars>
             for (var i = 0; i < 3; i++)
               Container(
                 width: 5,
-                height: 10 +
-                    18 *
-                        (0.5 +
-                            0.5 *
-                                (i.isEven ? _c.value : 1 - _c.value)),
+                height:
+                    10 +
+                    18 * (0.5 + 0.5 * (i.isEven ? _c.value : 1 - _c.value)),
                 margin: const EdgeInsets.symmetric(horizontal: 2),
                 decoration: BoxDecoration(
                   color: widget.color,

@@ -22,8 +22,9 @@ class FirebaseService {
           return true;
         };
       }
-      await FirebaseCrashlytics.instance
-          .setCrashlyticsCollectionEnabled(!kDebugMode);
+      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+        !kDebugMode,
+      );
       await FirebaseAnalytics.instance.logAppOpen();
     } catch (e) {
       ready = false;

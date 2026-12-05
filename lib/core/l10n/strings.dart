@@ -336,7 +336,8 @@ class EnStrings extends Strings {
   @override
   String get reminderBody => 'Start your sleep sounds and drift off.';
   @override
-  String get reminderDenied => 'Notifications are off. Allow them in system settings to get reminders.';
+  String get reminderDenied =>
+      'Notifications are off. Allow them in system settings to get reminders.';
   @override
   String get soundGreenNoise => 'Green Noise';
   @override
@@ -493,7 +494,8 @@ class EnStrings extends Strings {
   @override
   String get goalTitle => 'What do you want from your nights?';
   @override
-  String get goalBody => 'Pick one. We will point you to sounds and mixes that fit.';
+  String get goalBody =>
+      'Pick one. We will point you to sounds and mixes that fit.';
   @override
   String get goalFallAsleep => 'Fall asleep faster';
   @override
@@ -511,7 +513,8 @@ class EnStrings extends Strings {
   @override
   String get proTagline => 'Every sound and tool, ready for your night';
   @override
-  String get proBenefitSounds => 'All 39 sounds, including rain, storm and train';
+  String get proBenefitSounds =>
+      'All 39 sounds, including rain, storm and train';
   @override
   String get proBenefitMixer => 'Layer sounds and save your own mixes';
   @override
@@ -543,7 +546,8 @@ class EnStrings extends Strings {
   @override
   String trialLine(int n, String p) => '$n-day free trial, then $p per year';
   @override
-  String get trialReminder => 'We will remind you the day before the trial ends. Cancel anytime in your store settings.';
+  String get trialReminder =>
+      'We will remind you the day before the trial ends. Cancel anytime in your store settings.';
   @override
   String ctaTrial(int n) => 'Start $n-day free trial';
   @override
@@ -557,9 +561,11 @@ class EnStrings extends Strings {
   @override
   String get restoreNone => 'No earlier purchase found for this account.';
   @override
-  String get purchaseFailed => 'The purchase did not go through. Please try again.';
+  String get purchaseFailed =>
+      'The purchase did not go through. Please try again.';
   @override
-  String get offersUnavailable => 'Plans cannot load right now. Check your connection and try again.';
+  String get offersUnavailable =>
+      'Plans cannot load right now. Check your connection and try again.';
   @override
   String get tryAgain => 'Try again';
   @override
@@ -585,11 +591,11 @@ class EnStrings extends Strings {
 
   @override
   String routineName(String id) => switch (id) {
-        'wind_down' => 'Wind down',
-        'nap' => 'Power nap',
-        'deep' => 'Deep sleep night',
-        _ => 'Baby settle',
-      };
+    'wind_down' => 'Wind down',
+    'nap' => 'Power nap',
+    'deep' => 'Deep sleep night',
+    _ => 'Baby settle',
+  };
 
   @override
   String routineSub(int m) => 'Sounds + $m min timer';
@@ -610,7 +616,8 @@ class EnStrings extends Strings {
   String get statsAvg => 'Average per night';
 
   @override
-  String get statsEmpty => 'Nothing listened to yet. Your week fills in as you sleep with sounds.';
+  String get statsEmpty =>
+      'Nothing listened to yet. Your week fills in as you sleep with sounds.';
 
   @override
   String get statsLocal => 'Stored only on this device.';
@@ -653,7 +660,8 @@ class EnStrings extends Strings {
   String get soundCaveDrips => 'Cave Drips';
 
   @override
-  String get autoRenewNote => 'Subscriptions renew automatically until you cancel them in your store account settings. Payment is charged to your store account when you confirm.';
+  String get autoRenewNote =>
+      'Subscriptions renew automatically until you cancel them in your store account settings. Payment is charged to your store account when you confirm.';
   @override
   String get reasonSound => 'This sound is part of Pro.';
   @override
@@ -661,11 +669,13 @@ class EnStrings extends Strings {
   @override
   String get reasonTimer => 'The sleep timer is part of Pro.';
   @override
-  String get reasonSession => 'That was your first night. Unlock all 39 sounds, mixes and the sleep timer.';
+  String get reasonSession =>
+      'That was your first night. Unlock all 39 sounds, mixes and the sleep timer.';
   @override
   String get offerTitle => 'A welcome offer, once';
   @override
-  String offerBody(int n) => '$n% off your first year of Pro. This offer is shown only once.';
+  String offerBody(int n) =>
+      '$n% off your first year of Pro. This offer is shown only once.';
   @override
   String get offerCta => 'Claim the offer';
   @override
@@ -679,7 +689,8 @@ class EnStrings extends Strings {
   @override
   String get trialReminderTitle => 'Your trial ends tomorrow';
   @override
-  String get trialReminderBody => 'Cancel anytime in your store settings if Pro is not for you.';
+  String get trialReminderBody =>
+      'Cancel anytime in your store settings if Pro is not for you.';
   @override
   String get layerSounds => 'Layer more sounds';
   @override
@@ -688,16 +699,16 @@ class EnStrings extends Strings {
   String get goPro => 'Get Pro';
   @override
   String curatedMixName(String id) => switch (id) {
-      'curated_rainy_night' => 'Rainy Night',
-      'curated_deep_sleep' => 'Deep Sleep',
-      'curated_cozy_cabin' => 'Cozy Cabin',
-      'curated_focus' => 'Focus',
-      'curated_baby_calm' => 'Baby Calm',
-      'curated_night_train' => 'Night Train',
-      'curated_forest_rain' => 'Forest Rain',
-      'curated_distant_storm' => 'Distant Storm',
-      _ => id,
-    };
+    'curated_rainy_night' => 'Rainy Night',
+    'curated_deep_sleep' => 'Deep Sleep',
+    'curated_cozy_cabin' => 'Cozy Cabin',
+    'curated_focus' => 'Focus',
+    'curated_baby_calm' => 'Baby Calm',
+    'curated_night_train' => 'Night Train',
+    'curated_forest_rain' => 'Forest Rain',
+    'curated_distant_storm' => 'Distant Storm',
+    _ => id,
+  };
 }
 
 class ArStrings extends Strings {
@@ -805,7 +816,8 @@ class ArStrings extends Strings {
   @override
   String get reminderBody => 'شغّل أصوات النوم واستسلم للنوم.';
   @override
-  String get reminderDenied => 'الإشعارات متوقفة. اسمح بها من إعدادات النظام لتصلك التذكيرات.';
+  String get reminderDenied =>
+      'الإشعارات متوقفة. اسمح بها من إعدادات النظام لتصلك التذكيرات.';
   @override
   String get soundGreenNoise => 'ضوضاء خضراء';
   @override
@@ -885,7 +897,8 @@ class ArStrings extends Strings {
   @override
   String get noMixesYet => 'لا خلطات محفوظة بعد';
   @override
-  String get noMixesHint => 'شغّل بضعة أصوات معًا ثم اضغط "حفظ الخلطة" في المشغّل.';
+  String get noMixesHint =>
+      'شغّل بضعة أصوات معًا ثم اضغط "حفظ الخلطة" في المشغّل.';
   @override
   String get deleteMix => 'حذف الخلطة';
   @override
@@ -951,7 +964,8 @@ class ArStrings extends Strings {
   @override
   String get resetApp => 'إعادة تعيين بيانات التطبيق';
   @override
-  String get resetConfirm => 'سيمحو هذا خلطاتك المحفوظة وإعداداتك. تبقى الأصوات متاحة.';
+  String get resetConfirm =>
+      'سيمحو هذا خلطاتك المحفوظة وإعداداتك. تبقى الأصوات متاحة.';
   @override
   String get reset => 'إعادة تعيين';
   @override
@@ -959,7 +973,8 @@ class ArStrings extends Strings {
   @override
   String get goalTitle => 'ماذا تريد من لياليك؟';
   @override
-  String get goalBody => 'اختر هدفًا واحدًا. سنرشح لك الأصوات والخلطات المناسبة.';
+  String get goalBody =>
+      'اختر هدفًا واحدًا. سنرشح لك الأصوات والخلطات المناسبة.';
   @override
   String get goalFallAsleep => 'أنام أسرع';
   @override
@@ -977,7 +992,8 @@ class ArStrings extends Strings {
   @override
   String get proTagline => 'كل الأصوات والأدوات جاهزة لليلتك';
   @override
-  String get proBenefitSounds => 'كل الأصوات الـ39 ومنها المطر والعاصفة والقطار';
+  String get proBenefitSounds =>
+      'كل الأصوات الـ39 ومنها المطر والعاصفة والقطار';
   @override
   String get proBenefitMixer => 'اطبق الأصوات واحفظ خلطاتك';
   @override
@@ -1009,7 +1025,8 @@ class ArStrings extends Strings {
   @override
   String trialLine(int n, String p) => 'تجربة مجانية $n أيام، ثم $p في السنة';
   @override
-  String get trialReminder => 'سنذكّرك قبل انتهاء التجربة بيوم. يمكنك الإلغاء في أي وقت من إعدادات المتجر.';
+  String get trialReminder =>
+      'سنذكّرك قبل انتهاء التجربة بيوم. يمكنك الإلغاء في أي وقت من إعدادات المتجر.';
   @override
   String ctaTrial(int n) => 'ابدأ تجربة مجانية $n أيام';
   @override
@@ -1025,7 +1042,8 @@ class ArStrings extends Strings {
   @override
   String get purchaseFailed => 'لم تكتمل عملية الشراء. حاول مرة أخرى.';
   @override
-  String get offersUnavailable => 'تعذّر تحميل الخطط الآن. تحقق من الاتصال وحاول مرة أخرى.';
+  String get offersUnavailable =>
+      'تعذّر تحميل الخطط الآن. تحقق من الاتصال وحاول مرة أخرى.';
   @override
   String get tryAgain => 'حاول مرة أخرى';
   @override
@@ -1051,11 +1069,11 @@ class ArStrings extends Strings {
 
   @override
   String routineName(String id) => switch (id) {
-        'wind_down' => 'استرخاء قبل النوم',
-        'nap' => 'قيلولة سريعة',
-        'deep' => 'ليلة نوم عميق',
-        _ => 'تهدئة الرضيع',
-      };
+    'wind_down' => 'استرخاء قبل النوم',
+    'nap' => 'قيلولة سريعة',
+    'deep' => 'ليلة نوم عميق',
+    _ => 'تهدئة الرضيع',
+  };
 
   @override
   String routineSub(int m) => 'أصوات + مؤقت $m دقيقة';
@@ -1119,7 +1137,8 @@ class ArStrings extends Strings {
   String get soundCaveDrips => 'قطرات الكهف';
 
   @override
-  String get autoRenewNote => 'تتجدد الاشتراكات تلقائيًا حتى تلغيها من إعدادات حسابك في المتجر. يُخصم المبلغ من حسابك في المتجر عند التأكيد.';
+  String get autoRenewNote =>
+      'تتجدد الاشتراكات تلقائيًا حتى تلغيها من إعدادات حسابك في المتجر. يُخصم المبلغ من حسابك في المتجر عند التأكيد.';
   @override
   String get reasonSound => 'هذا الصوت ضمن برو.';
   @override
@@ -1127,11 +1146,13 @@ class ArStrings extends Strings {
   @override
   String get reasonTimer => 'مؤقت النوم ضمن برو.';
   @override
-  String get reasonSession => 'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ39 والخلطات ومؤقت النوم.';
+  String get reasonSession =>
+      'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ39 والخلطات ومؤقت النوم.';
   @override
   String get offerTitle => 'عرض ترحيب، مرة واحدة';
   @override
-  String offerBody(int n) => 'خصم $n% على سنتك الأولى في برو. يظهر هذا العرض مرة واحدة فقط.';
+  String offerBody(int n) =>
+      'خصم $n% على سنتك الأولى في برو. يظهر هذا العرض مرة واحدة فقط.';
   @override
   String get offerCta => 'احصل على العرض';
   @override
@@ -1145,7 +1166,8 @@ class ArStrings extends Strings {
   @override
   String get trialReminderTitle => 'تنتهي تجربتك غدًا';
   @override
-  String get trialReminderBody => 'يمكنك الإلغاء في أي وقت من إعدادات المتجر إذا لم يناسبك برو.';
+  String get trialReminderBody =>
+      'يمكنك الإلغاء في أي وقت من إعدادات المتجر إذا لم يناسبك برو.';
   @override
   String get layerSounds => 'أضف صوتًا آخر';
   @override
@@ -1154,27 +1176,27 @@ class ArStrings extends Strings {
   String get goPro => 'احصل على برو';
   @override
   String curatedMixName(String id) => switch (id) {
-      'curated_rainy_night' => 'ليلة ممطرة',
-      'curated_deep_sleep' => 'نوم عميق',
-      'curated_cozy_cabin' => 'كوخ دافئ',
-      'curated_focus' => 'تركيز',
-      'curated_baby_calm' => 'هدوء الطفل',
-      'curated_night_train' => 'قطار الليل',
-      'curated_forest_rain' => 'مطر الغابة',
-      'curated_distant_storm' => 'عاصفة بعيدة',
-      _ => id,
-    };
+    'curated_rainy_night' => 'ليلة ممطرة',
+    'curated_deep_sleep' => 'نوم عميق',
+    'curated_cozy_cabin' => 'كوخ دافئ',
+    'curated_focus' => 'تركيز',
+    'curated_baby_calm' => 'هدوء الطفل',
+    'curated_night_train' => 'قطار الليل',
+    'curated_forest_rain' => 'مطر الغابة',
+    'curated_distant_storm' => 'عاصفة بعيدة',
+    _ => id,
+  };
 }
 
 /// Language preference: 'system' or one of [kLanguages].
 Strings stringsFor(String languageCode) => switch (languageCode) {
-      'ar' => ArStrings(),
-      'tr' => TrStrings(),
-      'de' => DeStrings(),
-      'es' => EsStrings(),
-      'fr' => FrStrings(),
-      _ => EnStrings(),
-    };
+  'ar' => ArStrings(),
+  'tr' => TrStrings(),
+  'de' => DeStrings(),
+  'es' => EsStrings(),
+  'fr' => FrStrings(),
+  _ => EnStrings(),
+};
 
 /// Languages the UI supports (code, native name).
 const kLanguages = <(String, String)>[

@@ -22,8 +22,9 @@ class SleepLog {
   static Map<String, int> parse(String? raw) {
     if (raw == null || raw.isEmpty) return {};
     try {
-      return (jsonDecode(raw) as Map)
-          .map((k, v) => MapEntry(k as String, (v as num).toInt()));
+      return (jsonDecode(raw) as Map).map(
+        (k, v) => MapEntry(k as String, (v as num).toInt()),
+      );
     } catch (_) {
       return {};
     }
@@ -31,13 +32,17 @@ class SleepLog {
 
   /// Last 7 nights ending with the current night, oldest first.
   List<(DateTime, int)> week(DateTime now) {
-    final end = DateTime(now.year, now.month, now.day, 18)
-        .subtract(Duration(days: now.hour < 12 ? 1 : 0));
+    final end = DateTime(
+      now.year,
+      now.month,
+      now.day,
+      18,
+    ).subtract(Duration(days: now.hour < 12 ? 1 : 0));
     return [
       for (var i = 6; i >= 0; i--)
         (
           end.subtract(Duration(days: i)),
-          _log[nightKey(end.subtract(Duration(days: i)))] ?? 0
+          _log[nightKey(end.subtract(Duration(days: i)))] ?? 0,
         ),
     ];
   }
@@ -67,4 +72,5 @@ class SleepStatsController extends Notifier<Map<String, int>> {
 
 final sleepStatsProvider =
     NotifierProvider<SleepStatsController, Map<String, int>>(
-        SleepStatsController.new);
+      SleepStatsController.new,
+    );

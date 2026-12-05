@@ -27,20 +27,21 @@ class AppTheme {
   /// Latin falls back to the platform default (Roboto on Android).
   static ThemeData build(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.seed,
-      brightness: brightness,
-    ).copyWith(
-      // Strengthen secondary text and outlines so every text/background
-      // pair meets WCAG AA (4.5:1 body, 3:1 large) in both themes.
-      onSurfaceVariant: isDark
-          ? AppColors.darkOnSurfaceVariant
-          : AppColors.lightOnSurfaceVariant,
-      outline:
-          isDark ? AppColors.darkOutline : AppColors.lightOutline,
-      outlineVariant:
-          isDark ? AppColors.darkOutline : AppColors.lightOutline,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.seed,
+          brightness: brightness,
+        ).copyWith(
+          // Strengthen secondary text and outlines so every text/background
+          // pair meets WCAG AA (4.5:1 body, 3:1 large) in both themes.
+          onSurfaceVariant: isDark
+              ? AppColors.darkOnSurfaceVariant
+              : AppColors.lightOnSurfaceVariant,
+          outline: isDark ? AppColors.darkOutline : AppColors.lightOutline,
+          outlineVariant: isDark
+              ? AppColors.darkOutline
+              : AppColors.lightOutline,
+        );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
@@ -55,14 +56,16 @@ class AppTheme {
         // Unselected chips keep a clearly visible border and label.
         side: BorderSide(color: scheme.outline, width: 1.2),
         labelStyle: TextStyle(
-            fontFamily: 'Roboto',
-            fontFamilyFallback: const ['Almarai'],
-            color: scheme.onSurface,
-            fontWeight: FontWeight.w600),
+          fontFamily: 'Roboto',
+          fontFamilyFallback: const ['Almarai'],
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       appBarTheme: const AppBarTheme(centerTitle: false),
-      snackBarTheme:
-          const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+      ),
     );
   }
 }

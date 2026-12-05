@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:just_audio_background/just_audio_background.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../l10n/strings.dart';
@@ -15,6 +14,7 @@ import '../review_prompt.dart';
 import '../stats/sleep_stats.dart';
 import '../store/app_store.dart';
 import 'dsp.dart';
+import 'mixer_audio_handler.dart';
 import 'sound_catalog.dart';
 import 'wav_writer.dart';
 
@@ -56,24 +56,26 @@ class MixerState {
     int? fadeSeconds,
     String? Function()? failedId,
     int? errorSeq,
-  }) =>
-      MixerState(
-        volumes: volumes ?? this.volumes,
-        playing: playing ?? this.playing,
-        preparing: preparing ?? this.preparing,
-        timerEndsAt:
-            timerEndsAt != null ? timerEndsAt() : this.timerEndsAt,
-        fadeSeconds: fadeSeconds ?? this.fadeSeconds,
-        failedId: failedId != null ? failedId() : this.failedId,
-        errorSeq: errorSeq ?? this.errorSeq,
-      );
+  }) => MixerState(
+    volumes: volumes ?? this.volumes,
+    playing: playing ?? this.playing,
+    preparing: preparing ?? this.preparing,
+    timerEndsAt: timerEndsAt != null ? timerEndsAt() : this.timerEndsAt,
+    fadeSeconds: fadeSeconds ?? this.fadeSeconds,
+    failedId: failedId != null ? failedId() : this.failedId,
+    errorSeq: errorSeq ?? this.errorSeq,
+  );
 }
 
 /// Low-level audio backend so widget/unit tests can run without platform
 /// audio channels.
 abstract class AudioBackend {
-  Future<void> play(String soundId, String filePath, double volume,
-      String title);
+  Future<void> play(
+    String soundId,
+    String filePath,
+    double volume,
+    String title,
+  );
   Future<void> setVolume(String soundId, double volume);
   Future<void> stop(String soundId);
   Future<void> pauseAll();
@@ -82,21 +84,25 @@ abstract class AudioBackend {
 }
 
 /// just_audio-backed backend: one looping player per active sound. The
-/// MediaItem tag feeds the background media notification (screen-off play).
+/// [MixerAudioHandler] (audio_service) shows one notification for the mix and
+/// keeps playback alive with the screen off.
 class JustAudioBackend extends AudioBackend {
   final Map<String, AudioPlayer> _players = {};
 
   @override
-  Future<void> play(String soundId, String filePath, double volume,
-      String title) async {
+  Future<void> play(
+    String soundId,
+    String filePath,
+    double volume,
+    String title,
+  ) async {
     final player = _players.putIfAbsent(soundId, AudioPlayer.new);
-    await player.setAudioSource(AudioSource.file(
-      filePath,
-      tag: MediaItem(id: soundId, title: title, artist: 'RoidNet'),
-    ));
+    await player.setAudioSource(AudioSource.file(filePath));
     await player.setLoopMode(LoopMode.one);
     await player.setVolume(volume);
-    await player.play();
+    MixerAudioHandler.instance?.publish(playing: true);
+    // Do not await: play() completes only when playback ends.
+    unawaited(player.play());
   }
 
   @override
@@ -111,6 +117,7 @@ class JustAudioBackend extends AudioBackend {
       await p.stop();
       await p.dispose();
     }
+    if (_players.isEmpty) await MixerAudioHandler.instance?.end();
   }
 
   @override
@@ -118,13 +125,15 @@ class JustAudioBackend extends AudioBackend {
     for (final p in _players.values) {
       await p.pause();
     }
+    MixerAudioHandler.instance?.publish(playing: false);
   }
 
   @override
   Future<void> resumeAll() async {
     for (final p in _players.values) {
-      await p.play();
+      unawaited(p.play());
     }
+    MixerAudioHandler.instance?.publish(playing: true);
   }
 
   @override
@@ -240,8 +249,9 @@ class MixerController extends Notifier<MixerState> {
   }
 
   Future<void> _persistLastMix() async {
-    await ref.read(prefsProvider).setString(
-        _kLastMix, jsonEncode(state.volumes));
+    await ref
+        .read(prefsProvider)
+        .setString(_kLastMix, jsonEncode(state.volumes));
   }
 
   bool isActive(String soundId) => state.volumes.containsKey(soundId);
@@ -350,7 +360,11 @@ class MixerController extends Notifier<MixerState> {
     for (final id in state.volumes.keys.toList()) {
       await _backend.stop(id);
     }
-    state = state.copyWith(volumes: {}, playing: false, timerEndsAt: () => null);
+    state = state.copyWith(
+      volumes: {},
+      playing: false,
+      timerEndsAt: () => null,
+    );
     await _persistLastMix();
     _endSession();
   }
@@ -381,8 +395,9 @@ class MixerController extends Notifier<MixerState> {
     final totalMs = fade.inMilliseconds;
     var elapsed = 0;
     _fadeTicker?.cancel();
-    _fadeTicker =
-        Timer.periodic(const Duration(milliseconds: stepMs), (t) async {
+    _fadeTicker = Timer.periodic(const Duration(milliseconds: stepMs), (
+      t,
+    ) async {
       elapsed += stepMs;
       final k = (1 - elapsed / totalMs).clamp(0.0, 1.0);
       for (final e in baseVolumes.entries) {
@@ -404,11 +419,28 @@ Future<void> configureAudioSession() async {
 
 final audioBackendProvider = Provider<AudioBackend>((ref) {
   final b = JustAudioBackend();
+  final h = MixerAudioHandler.instance;
+  if (h != null) {
+    h.onPlayRequested = () async {
+      if (!ref.read(mixerProvider).playing) {
+        await ref.read(mixerProvider.notifier).playPause();
+      }
+    };
+    h.onPauseRequested = () async {
+      if (ref.read(mixerProvider).playing) {
+        await ref.read(mixerProvider.notifier).playPause();
+      }
+    };
+    h.onStopRequested = () => ref.read(mixerProvider.notifier).stopAll();
+  }
   ref.onDispose(b.dispose);
   return b;
 });
 
-final soundFileCacheProvider = Provider<SoundFileCache>((ref) => SoundFileCache());
+final soundFileCacheProvider = Provider<SoundFileCache>(
+  (ref) => SoundFileCache(),
+);
 
-final mixerProvider =
-    NotifierProvider<MixerController, MixerState>(MixerController.new);
+final mixerProvider = NotifierProvider<MixerController, MixerState>(
+  MixerController.new,
+);

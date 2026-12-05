@@ -236,7 +236,15 @@ final List<SoundDef> kSoundCatalog = [
     id: 'tin_roof_rain',
     category: SoundCategory.water,
     icon: Icons.roofing_outlined,
-    make: () => RainGenerator(lpHz: 5200, hpHz: 700, dropChance: 0.007, dropDecay: 0.994, dropHpHz: 4200, bodyGain: 0.55, dropGain: 0.9),
+    make: () => RainGenerator(
+      lpHz: 5200,
+      hpHz: 700,
+      dropChance: 0.007,
+      dropDecay: 0.994,
+      dropHpHz: 4200,
+      bodyGain: 0.55,
+      dropGain: 0.9,
+    ),
     nameOf: (s) => s.soundTinRoofRain,
     color: const Color(0xFF90CAF9),
   ),
@@ -244,7 +252,15 @@ final List<SoundDef> kSoundCatalog = [
     id: 'window_rain',
     category: SoundCategory.water,
     icon: Icons.window_outlined,
-    make: () => RainGenerator(lpHz: 2000, hpHz: 220, dropChance: 0.0024, dropDecay: 0.9985, dropHpHz: 1800, bodyGain: 0.55, dropGain: 1.0),
+    make: () => RainGenerator(
+      lpHz: 2000,
+      hpHz: 220,
+      dropChance: 0.0024,
+      dropDecay: 0.9985,
+      dropHpHz: 1800,
+      bodyGain: 0.55,
+      dropGain: 1.0,
+    ),
     nameOf: (s) => s.soundWindowRain,
     color: const Color(0xFF81D4FA),
   ),
@@ -268,7 +284,8 @@ final List<SoundDef> kSoundCatalog = [
     id: 'snow_wind',
     category: SoundCategory.nature,
     icon: Icons.ac_unit,
-    make: () => WindGenerator(baseHz: 120, rangeHz: 380, gustHz: 0.045, level: 1.7),
+    make: () =>
+        WindGenerator(baseHz: 120, rangeHz: 380, gustHz: 0.045, level: 1.7),
     nameOf: (s) => s.soundSnowWind,
     color: const Color(0xFFB3E5FC),
   ),
@@ -276,7 +293,12 @@ final List<SoundDef> kSoundCatalog = [
     id: 'campfire',
     category: SoundCategory.nature,
     icon: Icons.local_fire_department_outlined,
-    make: () => FireplaceGenerator(lowHz: 380, crackleChance: 0.0019, crackleGain: 1.0, bodyGain: 2.2),
+    make: () => FireplaceGenerator(
+      lowHz: 380,
+      crackleChance: 0.0019,
+      crackleGain: 1.0,
+      bodyGain: 2.2,
+    ),
     nameOf: (s) => s.soundCampfire,
     color: const Color(0xFFFFAB91),
   ),
@@ -345,17 +367,19 @@ final List<SoundDef> kSoundCatalog = [
     make: FanGenerator.new,
     nameOf: (s) => s.soundBabyFan,
     color: const Color(0xFF90CAF9),
-  )
+  ),
 ];
 
-SoundDef soundById(String id) =>
-    kSoundCatalog.firstWhere((d) => d.id == id, orElse: () => kSoundCatalog.first);
+SoundDef soundById(String id) => kSoundCatalog.firstWhere(
+  (d) => d.id == id,
+  orElse: () => kSoundCatalog.first,
+);
 
 String categoryName(Strings s, SoundCategory c) => switch (c) {
-      SoundCategory.baby => s.catBaby,
-      SoundCategory.noise => s.catNoise,
-      SoundCategory.water => s.catWater,
-      SoundCategory.nature => s.catNature,
-      SoundCategory.home => s.catHome,
-      SoundCategory.travel => s.catTravel,
-    };
+  SoundCategory.baby => s.catBaby,
+  SoundCategory.noise => s.catNoise,
+  SoundCategory.water => s.catWater,
+  SoundCategory.nature => s.catNature,
+  SoundCategory.home => s.catHome,
+  SoundCategory.travel => s.catTravel,
+};

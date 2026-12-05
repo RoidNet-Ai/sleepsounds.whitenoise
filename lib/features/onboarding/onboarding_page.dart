@@ -65,8 +65,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               children: [
                 Align(
                   alignment: AlignmentDirectional.topEnd,
-                  child: TextButton(
-                      onPressed: _finish, child: Text(s.skip)),
+                  child: TextButton(onPressed: _finish, child: Text(s.skip)),
                 ),
                 Expanded(
                   child: PageView.builder(
@@ -79,21 +78,22 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                           padding: const EdgeInsets.all(28),
                           children: [
                             const SizedBox(height: 12),
-                            Text(s.goalTitle,
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineSmall
-                                    ?.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w800)),
+                            Text(
+                              s.goalTitle,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineSmall
+                                  ?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                            ),
                             const SizedBox(height: 10),
-                            Text(s.goalBody,
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(color: AppColors.onNightBody)),
+                            Text(
+                              s.goalBody,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyLarge
+                                  ?.copyWith(color: AppColors.onNightBody),
+                            ),
                             const SizedBox(height: 20),
                             for (final g in goals)
                               Padding(
@@ -105,36 +105,48 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                                       .setGoal(g.$1),
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 16, vertical: 16),
+                                      horizontal: 16,
+                                      vertical: 16,
+                                    ),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(16),
                                       color: goal == g.$1
-                                          ? AppColors.accent
-                                              .withValues(alpha: 0.18)
-                                          : Colors.white
-                                              .withValues(alpha: 0.06),
+                                          ? AppColors.accent.withValues(
+                                              alpha: 0.18,
+                                            )
+                                          : Colors.white.withValues(
+                                              alpha: 0.06,
+                                            ),
                                       border: Border.all(
-                                          color: goal == g.$1
-                                              ? AppColors.accent
-                                              : const Color(0xFF8E97C0),
-                                          width: goal == g.$1 ? 2.2 : 1),
+                                        color: goal == g.$1
+                                            ? AppColors.accent
+                                            : const Color(0xFF8E97C0),
+                                        width: goal == g.$1 ? 2.2 : 1,
+                                      ),
                                     ),
-                                    child: Row(children: [
-                                      Icon(g.$3, color: AppColors.accent),
-                                      const SizedBox(width: 12),
-                                      Expanded(
-                                          child: Text(g.$2,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.w700))),
-                                      if (goal == g.$1)
-                                        const Icon(Icons.check_circle,
-                                            color: AppColors.accent),
-                                    ]),
+                                    child: Row(
+                                      children: [
+                                        Icon(g.$3, color: AppColors.accent),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Text(
+                                            g.$2,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium
+                                                ?.copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                          ),
+                                        ),
+                                        if (goal == g.$1)
+                                          const Icon(
+                                            Icons.check_circle,
+                                            color: AppColors.accent,
+                                          ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
@@ -152,29 +164,31 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                               height: 132,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color:
-                                    AppColors.accent.withValues(alpha: 0.12),
+                                color: AppColors.accent.withValues(alpha: 0.12),
                               ),
-                              child: Icon(icon,
-                                  size: 64, color: AppColors.accent),
+                              child: Icon(
+                                icon,
+                                size: 64,
+                                color: AppColors.accent,
+                              ),
                             ),
                             const SizedBox(height: 36),
-                            Text(title,
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineSmall
-                                    ?.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w800,
-                                    )),
+                            Text(
+                              title,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineSmall
+                                  ?.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                            ),
                             const SizedBox(height: 16),
-                            Text(body,
-                                textAlign: TextAlign.center,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(color: AppColors.onNightBody)),
+                            Text(
+                              body,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyLarge
+                                  ?.copyWith(color: AppColors.onNightBody),
+                            ),
                           ],
                         ),
                       );
@@ -214,8 +228,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                           _finish();
                         } else {
                           _controller.nextPage(
-                              duration: const Duration(milliseconds: 250),
-                              curve: Curves.easeOut);
+                            duration: const Duration(milliseconds: 250),
+                            curve: Curves.easeOut,
+                          );
                         }
                       },
                       child: Text(last ? s.getStarted : s.next),

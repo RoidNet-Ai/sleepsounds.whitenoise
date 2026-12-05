@@ -8,19 +8,23 @@ class FrStrings extends EnStrings {
   @override
   String get welcomeTitle => 'Endormez-vous plus vite';
   @override
-  String get welcomeBody => 'Pluie apaisante, vagues, bruit blanc et plus encore, générés directement sur votre téléphone.';
+  String get welcomeBody =>
+      'Pluie apaisante, vagues, bruit blanc et plus encore, générés directement sur votre téléphone.';
   @override
   String get mixTitle => 'Mixez votre son idéal';
   @override
-  String get mixBody => 'Superposez les sons et réglez chaque volume : pluie sur l’océan, tonnerre sur bruit brun. Enregistrez vos mix.';
+  String get mixBody =>
+      'Superposez les sons et réglez chaque volume : pluie sur l’océan, tonnerre sur bruit brun. Enregistrez vos mix.';
   @override
   String get timerTitle => 'Minuterie avec fondu sonore';
   @override
-  String get timerBody => 'Endormez-vous pendant que le son s’éteint doucement. Pas de silence brutal.';
+  String get timerBody =>
+      'Endormez-vous pendant que le son s’éteint doucement. Pas de silence brutal.';
   @override
   String get offlineTitle => 'Fonctionne entièrement hors ligne';
   @override
-  String get offlineBody => 'Chaque son est généré sur votre appareil. Pas de streaming, aucun compte requis.';
+  String get offlineBody =>
+      'Chaque son est généré sur votre appareil. Pas de streaming, aucun compte requis.';
   @override
   String get getStarted => 'Commencer';
   @override
@@ -101,9 +105,11 @@ class FrStrings extends EnStrings {
   @override
   String get reminderTitle => 'C’est l’heure de se détendre';
   @override
-  String get reminderBody => 'Lancez vos sons pour dormir et laissez-vous glisser dans le sommeil.';
+  String get reminderBody =>
+      'Lancez vos sons pour dormir et laissez-vous glisser dans le sommeil.';
   @override
-  String get reminderDenied => 'Les notifications sont désactivées. Autorisez-les dans les réglages du système pour recevoir des rappels.';
+  String get reminderDenied =>
+      'Les notifications sont désactivées. Autorisez-les dans les réglages du système pour recevoir des rappels.';
   @override
   String get soundGreenNoise => 'Bruit vert';
   @override
@@ -127,7 +133,8 @@ class FrStrings extends EnStrings {
   @override
   String get customTimer => 'Perso';
   @override
-  String get noFavorites => 'Appuyez longuement sur un son pour l’ajouter aux favoris.';
+  String get noFavorites =>
+      'Appuyez longuement sur un son pour l’ajouter aux favoris.';
   @override
   String get noFavoritesTitle => 'Pas encore de sons favoris';
   @override
@@ -178,7 +185,8 @@ class FrStrings extends EnStrings {
   @override
   String get noMixesYet => 'Aucun mix enregistré pour l’instant';
   @override
-  String get noMixesHint => 'Lancez plusieurs sons ensemble, puis touchez « Enregistrer le mix » dans le lecteur.';
+  String get noMixesHint =>
+      'Lancez plusieurs sons ensemble, puis touchez « Enregistrer le mix » dans le lecteur.';
   @override
   String get deleteMix => 'Supprimer le mix';
   @override
@@ -208,13 +216,15 @@ class FrStrings extends EnStrings {
   @override
   String get fadeLong => '5 min';
   @override
-  String get keepPlayingNote => 'La lecture continue écran éteint. Utilisez la minuterie de sommeil pour l’arrêter automatiquement.';
+  String get keepPlayingNote =>
+      'La lecture continue écran éteint. Utilisez la minuterie de sommeil pour l’arrêter automatiquement.';
   @override
   String get aboutSection => 'À propos';
   @override
   String get shareApp => 'Partager l’appli';
   @override
-  String get shareText => 'Je m’endors avec ça : pluie, vagues, bruit blanc et plus, le tout hors ligne.\n';
+  String get shareText =>
+      'Je m’endors avec ça : pluie, vagues, bruit blanc et plus, le tout hors ligne.\n';
   @override
   String get shareSubject => 'Sons pour Dormir';
   @override
@@ -236,11 +246,13 @@ class FrStrings extends EnStrings {
   @override
   String get version => 'Version';
   @override
-  String get aboutBody => 'Tous les sons sont générés en temps réel sur votre appareil : pas de streaming, entièrement hors ligne. Vos mix et réglages restent sur votre appareil. Les annonces affichées sont diffusées par Google AdMob.';
+  String get aboutBody =>
+      'Tous les sons sont générés en temps réel sur votre appareil : pas de streaming, entièrement hors ligne. Vos mix et réglages restent sur votre appareil. Les annonces affichées sont diffusées par Google AdMob.';
   @override
   String get resetApp => 'Réinitialiser les données';
   @override
-  String get resetConfirm => 'Cela efface vos mix enregistrés et vos réglages. Les sons restent disponibles.';
+  String get resetConfirm =>
+      'Cela efface vos mix enregistrés et vos réglages. Les sons restent disponibles.';
   @override
   String get reset => 'Réinitialiser';
   @override
@@ -248,7 +260,8 @@ class FrStrings extends EnStrings {
   @override
   String get goalTitle => 'Qu’attendez-vous de vos nuits ?';
   @override
-  String get goalBody => 'Choisissez-en un. Nous vous orienterons vers les sons et mix adaptés.';
+  String get goalBody =>
+      'Choisissez-en un. Nous vous orienterons vers les sons et mix adaptés.';
   @override
   String get goalFallAsleep => 'M’endormir plus vite';
   @override
@@ -266,9 +279,11 @@ class FrStrings extends EnStrings {
   @override
   String get proTagline => 'Tous les sons et outils prêts pour votre nuit';
   @override
-  String get proBenefitSounds => 'Les 39 sons, dont la pluie, l’orage et le train';
+  String get proBenefitSounds =>
+      'Les 39 sons, dont la pluie, l’orage et le train';
   @override
-  String get proBenefitMixer => 'Superposez les sons et enregistrez vos propres mix';
+  String get proBenefitMixer =>
+      'Superposez les sons et enregistrez vos propres mix';
   @override
   String get proBenefitTimer => 'Minuterie de sommeil avec fondu en douceur';
   @override
@@ -296,9 +311,11 @@ class FrStrings extends EnStrings {
   @override
   String saveBadge(int n) => 'Économisez $n %';
   @override
-  String trialLine(int n, String p) => '$n jours d’essai gratuit, puis $p par an';
+  String trialLine(int n, String p) =>
+      '$n jours d’essai gratuit, puis $p par an';
   @override
-  String get trialReminder => 'Nous vous rappellerons la veille de la fin de l’essai. Annulez à tout moment dans les réglages du store.';
+  String get trialReminder =>
+      'Nous vous rappellerons la veille de la fin de l’essai. Annulez à tout moment dans les réglages du store.';
   @override
   String ctaTrial(int n) => 'Commencer l’essai gratuit de $n jours';
   @override
@@ -314,7 +331,8 @@ class FrStrings extends EnStrings {
   @override
   String get purchaseFailed => 'L’achat n’a pas abouti. Veuillez réessayer.';
   @override
-  String get offersUnavailable => 'Les offres ne peuvent pas se charger pour le moment. Vérifiez votre connexion et réessayez.';
+  String get offersUnavailable =>
+      'Les offres ne peuvent pas se charger pour le moment. Vérifiez votre connexion et réessayez.';
   @override
   String get tryAgain => 'Réessayer';
   @override
@@ -327,7 +345,8 @@ class FrStrings extends EnStrings {
   String get alarmLabel => 'Alarme de réveil';
 
   @override
-  String get alarmSub => 'À l’heure choisie, des sons doux montent progressivement';
+  String get alarmSub =>
+      'À l’heure choisie, des sons doux montent progressivement';
 
   @override
   String get alarmTitle => 'Bonjour';
@@ -340,11 +359,11 @@ class FrStrings extends EnStrings {
 
   @override
   String routineName(String id) => switch (id) {
-        'wind_down' => 'Détente',
-        'nap' => 'Sieste express',
-        'deep' => 'Nuit de sommeil profond',
-        _ => 'Apaiser bébé',
-      };
+    'wind_down' => 'Détente',
+    'nap' => 'Sieste express',
+    'deep' => 'Nuit de sommeil profond',
+    _ => 'Apaiser bébé',
+  };
 
   @override
   String routineSub(int m) => 'Sons + minuterie $m min';
@@ -365,7 +384,8 @@ class FrStrings extends EnStrings {
   String get statsAvg => 'Moyenne par nuit';
 
   @override
-  String get statsEmpty => 'Rien d’écouté pour l’instant. Votre semaine se remplit quand vous dormez avec des sons.';
+  String get statsEmpty =>
+      'Rien d’écouté pour l’instant. Votre semaine se remplit quand vous dormez avec des sons.';
 
   @override
   String get statsLocal => 'Enregistré uniquement sur cet appareil.';
@@ -408,7 +428,8 @@ class FrStrings extends EnStrings {
   String get soundCaveDrips => 'Gouttes de grotte';
 
   @override
-  String get autoRenewNote => 'Les abonnements se renouvellent automatiquement jusqu’à leur annulation dans les réglages de votre compte store. Le paiement est débité sur votre compte store à la confirmation.';
+  String get autoRenewNote =>
+      'Les abonnements se renouvellent automatiquement jusqu’à leur annulation dans les réglages de votre compte store. Le paiement est débité sur votre compte store à la confirmation.';
   @override
   String get reasonSound => 'Ce son fait partie de Pro.';
   @override
@@ -416,11 +437,13 @@ class FrStrings extends EnStrings {
   @override
   String get reasonTimer => 'La minuterie de sommeil fait partie de Pro.';
   @override
-  String get reasonSession => 'Votre première nuit est terminée. Débloquez les 39 sons, les mix et la minuterie de sommeil.';
+  String get reasonSession =>
+      'Votre première nuit est terminée. Débloquez les 39 sons, les mix et la minuterie de sommeil.';
   @override
   String get offerTitle => 'Une offre de bienvenue, une seule fois';
   @override
-  String offerBody(int n) => '$n % de réduction sur votre première année de Pro. Cette offre n’apparaît qu’une fois.';
+  String offerBody(int n) =>
+      '$n % de réduction sur votre première année de Pro. Cette offre n’apparaît qu’une fois.';
   @override
   String get offerCta => 'Profiter de l’offre';
   @override
@@ -434,7 +457,8 @@ class FrStrings extends EnStrings {
   @override
   String get trialReminderTitle => 'Votre essai se termine demain';
   @override
-  String get trialReminderBody => 'Si Pro ne vous convient pas, annulez à tout moment dans les réglages du store.';
+  String get trialReminderBody =>
+      'Si Pro ne vous convient pas, annulez à tout moment dans les réglages du store.';
   @override
   String get layerSounds => 'Superposer d’autres sons';
   @override
@@ -443,14 +467,14 @@ class FrStrings extends EnStrings {
   String get goPro => 'Passer à Pro';
   @override
   String curatedMixName(String id) => switch (id) {
-      'curated_rainy_night' => 'Nuit pluvieuse',
-      'curated_deep_sleep' => 'Sommeil profond',
-      'curated_cozy_cabin' => 'Chalet douillet',
-      'curated_focus' => 'Concentration',
-      'curated_baby_calm' => 'Calme bébé',
-      'curated_night_train' => 'Train de nuit',
-      'curated_forest_rain' => 'Pluie en forêt',
-      'curated_distant_storm' => 'Orage lointain',
-      _ => id,
-    };
+    'curated_rainy_night' => 'Nuit pluvieuse',
+    'curated_deep_sleep' => 'Sommeil profond',
+    'curated_cozy_cabin' => 'Chalet douillet',
+    'curated_focus' => 'Concentration',
+    'curated_baby_calm' => 'Calme bébé',
+    'curated_night_train' => 'Train de nuit',
+    'curated_forest_rain' => 'Pluie en forêt',
+    'curated_distant_storm' => 'Orage lointain',
+    _ => id,
+  };
 }

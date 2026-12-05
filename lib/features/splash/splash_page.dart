@@ -17,8 +17,9 @@ class SplashPage extends ConsumerStatefulWidget {
 class _SplashPageState extends ConsumerState<SplashPage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1600))
-    ..forward();
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  )..forward();
 
   @override
   void initState() {
@@ -56,7 +57,9 @@ class _SplashPageState extends ConsumerState<SplashPage>
                 children: [
                   ScaleTransition(
                     scale: CurvedAnimation(
-                        parent: _c, curve: Curves.easeOutBack),
+                      parent: _c,
+                      curve: Curves.easeOutBack,
+                    ),
                     child: Container(
                       width: 108,
                       height: 108,
@@ -64,18 +67,22 @@ class _SplashPageState extends ConsumerState<SplashPage>
                         shape: BoxShape.circle,
                         color: AppColors.moon.withValues(alpha: 0.12),
                       ),
-                      child: const Icon(Icons.nights_stay,
-                          size: 56, color: AppColors.moon),
+                      child: const Icon(
+                        Icons.nights_stay,
+                        size: 56,
+                        color: AppColors.moon,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 24),
-                  Text(s.appName,
-                      textAlign: TextAlign.center,
-                      style:
-                          Theme.of(context).textTheme.titleLarge?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                              )),
+                  Text(
+                    s.appName,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                   const SizedBox(height: 28),
                   SizedBox(
                     width: 140,

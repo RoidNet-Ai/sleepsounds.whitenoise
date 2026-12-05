@@ -42,29 +42,34 @@ class NowPlayingBar extends ConsumerWidget {
                       names,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelLarge
-                          ?.copyWith(fontWeight: FontWeight.w700),
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     if (mixer.timerEndsAt != null)
                       Text(
                         s.timerEndsAt(
-                            DateFormat.jm(Localizations.localeOf(context).languageCode)
-                                .format(mixer.timerEndsAt!)),
+                          DateFormat.jm(
+                            Localizations.localeOf(context).languageCode,
+                          ).format(mixer.timerEndsAt!),
+                        ),
                         style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant),
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                   ],
                 ),
               ),
               IconButton(
                 tooltip: mixer.playing ? s.pause : s.play,
-                icon: Icon(mixer.playing
-                    ? Icons.pause_circle_filled
-                    : Icons.play_circle_fill),
+                icon: Icon(
+                  mixer.playing
+                      ? Icons.pause_circle_filled
+                      : Icons.play_circle_fill,
+                ),
                 iconSize: 34,
                 color: AppColors.accent,
-                onPressed: () =>
-                    ref.read(mixerProvider.notifier).playPause(),
+                onPressed: () => ref.read(mixerProvider.notifier).playPause(),
               ),
             ],
           ),

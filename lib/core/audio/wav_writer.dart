@@ -12,8 +12,11 @@ Future<void> writeWavFile(
 }
 
 /// Builds the full WAV byte payload (header + PCM data).
-Uint8List buildWavBytes(List<double> interleavedStereo,
-    {int sampleRate = 44100, int channels = 2}) {
+Uint8List buildWavBytes(
+  List<double> interleavedStereo, {
+  int sampleRate = 44100,
+  int channels = 2,
+}) {
   final frames = interleavedStereo.length ~/ channels;
   final dataSize = frames * channels * 2;
   final byteRate = sampleRate * channels * 2;

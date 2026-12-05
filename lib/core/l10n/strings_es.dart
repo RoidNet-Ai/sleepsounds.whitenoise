@@ -8,19 +8,23 @@ class EsStrings extends EnStrings {
   @override
   String get welcomeTitle => 'Duérmete más rápido';
   @override
-  String get welcomeBody => 'Lluvia relajante, olas del mar, ruido blanco y más, generados en tu propio teléfono.';
+  String get welcomeBody =>
+      'Lluvia relajante, olas del mar, ruido blanco y más, generados en tu propio teléfono.';
   @override
   String get mixTitle => 'Mezcla tu sonido perfecto';
   @override
-  String get mixBody => 'Combina sonidos y ajusta cada volumen: lluvia sobre el mar, truenos sobre ruido marrón. Guarda tus mezclas.';
+  String get mixBody =>
+      'Combina sonidos y ajusta cada volumen: lluvia sobre el mar, truenos sobre ruido marrón. Guarda tus mezclas.';
   @override
   String get timerTitle => 'Temporizador con desvanecimiento';
   @override
-  String get timerBody => 'Duérmete mientras el sonido se apaga poco a poco. Sin silencios bruscos.';
+  String get timerBody =>
+      'Duérmete mientras el sonido se apaga poco a poco. Sin silencios bruscos.';
   @override
   String get offlineTitle => 'Funciona sin conexión';
   @override
-  String get offlineBody => 'Cada sonido se genera en tu dispositivo. Sin streaming y sin cuenta.';
+  String get offlineBody =>
+      'Cada sonido se genera en tu dispositivo. Sin streaming y sin cuenta.';
   @override
   String get getStarted => 'Empezar';
   @override
@@ -103,7 +107,8 @@ class EsStrings extends EnStrings {
   @override
   String get reminderBody => 'Pon tus sonidos para dormir y quédate dormido.';
   @override
-  String get reminderDenied => 'Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir recordatorios.';
+  String get reminderDenied =>
+      'Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir recordatorios.';
   @override
   String get soundGreenNoise => 'Ruido verde';
   @override
@@ -127,7 +132,8 @@ class EsStrings extends EnStrings {
   @override
   String get customTimer => 'Personalizado';
   @override
-  String get noFavorites => 'Mantén pulsado un sonido para añadirlo a Favoritos.';
+  String get noFavorites =>
+      'Mantén pulsado un sonido para añadirlo a Favoritos.';
   @override
   String get noFavoritesTitle => 'Aún no hay sonidos favoritos';
   @override
@@ -178,7 +184,8 @@ class EsStrings extends EnStrings {
   @override
   String get noMixesYet => 'Aún no tienes mezclas guardadas';
   @override
-  String get noMixesHint => 'Reproduce varios sonidos a la vez y toca "Guardar mezcla" en el reproductor.';
+  String get noMixesHint =>
+      'Reproduce varios sonidos a la vez y toca "Guardar mezcla" en el reproductor.';
   @override
   String get deleteMix => 'Eliminar mezcla';
   @override
@@ -208,13 +215,15 @@ class EsStrings extends EnStrings {
   @override
   String get fadeLong => '5 min';
   @override
-  String get keepPlayingNote => 'La reproducción continúa con la pantalla apagada. Usa el temporizador de sueño para detenerla automáticamente.';
+  String get keepPlayingNote =>
+      'La reproducción continúa con la pantalla apagada. Usa el temporizador de sueño para detenerla automáticamente.';
   @override
   String get aboutSection => 'Acerca de';
   @override
   String get shareApp => 'Compartir app';
   @override
-  String get shareText => 'Yo me duermo con esto: lluvia, olas del mar, ruido blanco y más, todo sin conexión.\n';
+  String get shareText =>
+      'Yo me duermo con esto: lluvia, olas del mar, ruido blanco y más, todo sin conexión.\n';
   @override
   String get shareSubject => 'Sonidos para Dormir';
   @override
@@ -236,11 +245,13 @@ class EsStrings extends EnStrings {
   @override
   String get version => 'Versión';
   @override
-  String get aboutBody => 'Todos los sonidos se generan en tu dispositivo en tiempo real: sin streaming y sin conexión. Tus mezclas y ajustes se quedan en tu dispositivo. Los anuncios que se muestran los sirve Google AdMob.';
+  String get aboutBody =>
+      'Todos los sonidos se generan en tu dispositivo en tiempo real: sin streaming y sin conexión. Tus mezclas y ajustes se quedan en tu dispositivo. Los anuncios que se muestran los sirve Google AdMob.';
   @override
   String get resetApp => 'Borrar datos de la app';
   @override
-  String get resetConfirm => 'Se borrarán tus mezclas guardadas y tus ajustes. Los sonidos siguen disponibles.';
+  String get resetConfirm =>
+      'Se borrarán tus mezclas guardadas y tus ajustes. Los sonidos siguen disponibles.';
   @override
   String get reset => 'Restablecer';
   @override
@@ -248,7 +259,8 @@ class EsStrings extends EnStrings {
   @override
   String get goalTitle => '¿Qué quieres de tus noches?';
   @override
-  String get goalBody => 'Elige una. Te sugeriremos sonidos y mezclas que encajen.';
+  String get goalBody =>
+      'Elige una. Te sugeriremos sonidos y mezclas que encajen.';
   @override
   String get goalFallAsleep => 'Dormirme más rápido';
   @override
@@ -264,13 +276,16 @@ class EsStrings extends EnStrings {
   @override
   String get proName => 'Sonidos para Dormir Pro';
   @override
-  String get proTagline => 'Todos los sonidos y herramientas listos para tu noche';
+  String get proTagline =>
+      'Todos los sonidos y herramientas listos para tu noche';
   @override
-  String get proBenefitSounds => 'Los 39 sonidos, incluidos lluvia, tormenta y tren';
+  String get proBenefitSounds =>
+      'Los 39 sonidos, incluidos lluvia, tormenta y tren';
   @override
   String get proBenefitMixer => 'Combina sonidos y guarda tus propias mezclas';
   @override
-  String get proBenefitTimer => 'Temporizador de sueño con desvanecimiento suave';
+  String get proBenefitTimer =>
+      'Temporizador de sueño con desvanecimiento suave';
   @override
   String get proBenefitAds => 'Quitar anuncios';
   @override
@@ -296,9 +311,11 @@ class EsStrings extends EnStrings {
   @override
   String saveBadge(int n) => 'Ahorra un $n%';
   @override
-  String trialLine(int n, String p) => '$n días de prueba gratis, luego $p al año';
+  String trialLine(int n, String p) =>
+      '$n días de prueba gratis, luego $p al año';
   @override
-  String get trialReminder => 'Te avisaremos el día antes de que termine la prueba. Cancela cuando quieras en los ajustes de la tienda.';
+  String get trialReminder =>
+      'Te avisaremos el día antes de que termine la prueba. Cancela cuando quieras en los ajustes de la tienda.';
   @override
   String ctaTrial(int n) => 'Empezar prueba gratis de $n días';
   @override
@@ -314,7 +331,8 @@ class EsStrings extends EnStrings {
   @override
   String get purchaseFailed => 'La compra no se completó. Inténtalo de nuevo.';
   @override
-  String get offersUnavailable => 'Los planes no se pueden cargar ahora. Revisa tu conexión e inténtalo de nuevo.';
+  String get offersUnavailable =>
+      'Los planes no se pueden cargar ahora. Revisa tu conexión e inténtalo de nuevo.';
   @override
   String get tryAgain => 'Reintentar';
   @override
@@ -327,7 +345,8 @@ class EsStrings extends EnStrings {
   String get alarmLabel => 'Alarma para despertar';
 
   @override
-  String get alarmSub => 'A tu hora suenan sonidos suaves que suben poco a poco';
+  String get alarmSub =>
+      'A tu hora suenan sonidos suaves que suben poco a poco';
 
   @override
   String get alarmTitle => 'Buenos días';
@@ -340,11 +359,11 @@ class EsStrings extends EnStrings {
 
   @override
   String routineName(String id) => switch (id) {
-        'wind_down' => 'Relajación',
-        'nap' => 'Siesta rápida',
-        'deep' => 'Noche de sueño profundo',
-        _ => 'Calmar al bebé',
-      };
+    'wind_down' => 'Relajación',
+    'nap' => 'Siesta rápida',
+    'deep' => 'Noche de sueño profundo',
+    _ => 'Calmar al bebé',
+  };
 
   @override
   String routineSub(int m) => 'Sonidos + temporizador de $m min';
@@ -365,7 +384,8 @@ class EsStrings extends EnStrings {
   String get statsAvg => 'Promedio por noche';
 
   @override
-  String get statsEmpty => 'Aún no hay escucha. Tu semana se llena cuando duermes con sonidos.';
+  String get statsEmpty =>
+      'Aún no hay escucha. Tu semana se llena cuando duermes con sonidos.';
 
   @override
   String get statsLocal => 'Se guarda solo en este dispositivo.';
@@ -408,7 +428,8 @@ class EsStrings extends EnStrings {
   String get soundCaveDrips => 'Goteo en la cueva';
 
   @override
-  String get autoRenewNote => 'Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu cuenta de la tienda. El pago se carga a tu cuenta de la tienda al confirmar.';
+  String get autoRenewNote =>
+      'Las suscripciones se renuevan automáticamente hasta que las canceles en los ajustes de tu cuenta de la tienda. El pago se carga a tu cuenta de la tienda al confirmar.';
   @override
   String get reasonSound => 'Este sonido forma parte de Pro.';
   @override
@@ -416,11 +437,13 @@ class EsStrings extends EnStrings {
   @override
   String get reasonTimer => 'El temporizador de sueño forma parte de Pro.';
   @override
-  String get reasonSession => 'Esa fue tu primera noche. Desbloquea los 39 sonidos, las mezclas y el temporizador de sueño.';
+  String get reasonSession =>
+      'Esa fue tu primera noche. Desbloquea los 39 sonidos, las mezclas y el temporizador de sueño.';
   @override
   String get offerTitle => 'Una oferta de bienvenida, solo una vez';
   @override
-  String offerBody(int n) => '$n% de descuento en tu primer año de Pro. Esta oferta se muestra una sola vez.';
+  String offerBody(int n) =>
+      '$n% de descuento en tu primer año de Pro. Esta oferta se muestra una sola vez.';
   @override
   String get offerCta => 'Aprovechar la oferta';
   @override
@@ -428,13 +451,15 @@ class EsStrings extends EnStrings {
   @override
   String get proActiveTitle => 'Ya tienes Pro';
   @override
-  String get proActiveBody => 'Todos los sonidos y herramientas están desbloqueados.';
+  String get proActiveBody =>
+      'Todos los sonidos y herramientas están desbloqueados.';
   @override
   String get manageSubscription => 'Gestionar suscripción';
   @override
   String get trialReminderTitle => 'Tu prueba termina mañana';
   @override
-  String get trialReminderBody => 'Si Pro no es para ti, cancela cuando quieras en los ajustes de la tienda.';
+  String get trialReminderBody =>
+      'Si Pro no es para ti, cancela cuando quieras en los ajustes de la tienda.';
   @override
   String get layerSounds => 'Añadir más sonidos';
   @override
@@ -443,14 +468,14 @@ class EsStrings extends EnStrings {
   String get goPro => 'Obtener Pro';
   @override
   String curatedMixName(String id) => switch (id) {
-      'curated_rainy_night' => 'Noche de lluvia',
-      'curated_deep_sleep' => 'Sueño profundo',
-      'curated_cozy_cabin' => 'Cabaña acogedora',
-      'curated_focus' => 'Concentración',
-      'curated_baby_calm' => 'Calma para bebés',
-      'curated_night_train' => 'Tren nocturno',
-      'curated_forest_rain' => 'Lluvia en el bosque',
-      'curated_distant_storm' => 'Tormenta lejana',
-      _ => id,
-    };
+    'curated_rainy_night' => 'Noche de lluvia',
+    'curated_deep_sleep' => 'Sueño profundo',
+    'curated_cozy_cabin' => 'Cabaña acogedora',
+    'curated_focus' => 'Concentración',
+    'curated_baby_calm' => 'Calma para bebés',
+    'curated_night_train' => 'Tren nocturno',
+    'curated_forest_rain' => 'Lluvia en el bosque',
+    'curated_distant_storm' => 'Tormenta lejana',
+    _ => id,
+  };
 }

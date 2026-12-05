@@ -20,7 +20,7 @@ abstract class SoundGenerator {
 /// One-pole low-pass filter.
 class OnePoleLowPass {
   OnePoleLowPass(double cutoffHz, {int sampleRate = kSampleRate})
-      : _a = 1 - exp(-2 * pi * cutoffHz / sampleRate);
+    : _a = 1 - exp(-2 * pi * cutoffHz / sampleRate);
   double _a;
   double _y = 0;
 
@@ -156,8 +156,7 @@ class ThunderstormGenerator extends SoundGenerator {
 /// seamless before crossfading.
 class OceanGenerator extends SoundGenerator {
   OceanGenerator({int loopSeconds = 30, int swellCycles = 4})
-      : _swellPhaseStep =
-            2 * pi * swellCycles / (loopSeconds * kSampleRate);
+    : _swellPhaseStep = 2 * pi * swellCycles / (loopSeconds * kSampleRate);
   final double _swellPhaseStep;
   double _phase = 0;
   final _lp = OnePoleLowPass(900);
@@ -191,9 +190,9 @@ class OceanGenerator extends SoundGenerator {
 /// River / stream: bright, lively babble from fast-wandering band filtering.
 class StreamGenerator extends SoundGenerator {
   StreamGenerator({double lowHz = 2400, double highHz = 700, double rateHz = 7})
-      : _lp = OnePoleLowPass(lowHz),
-        _hp = OnePoleHighPass(highHz),
-        _modRate = 2 * pi * rateHz / kSampleRate;
+    : _lp = OnePoleLowPass(lowHz),
+      _hp = OnePoleHighPass(highHz),
+      _modRate = 2 * pi * rateHz / kSampleRate;
   final OnePoleLowPass _lp;
   final OnePoleHighPass _hp;
   double _modPhase = 0;
@@ -229,8 +228,12 @@ class WaterfallGenerator extends SoundGenerator {
 
 /// Wind: brown-ish noise through a slowly wandering low-pass with gusts.
 class WindGenerator extends SoundGenerator {
-  WindGenerator({this.baseHz = 250, this.rangeHz = 700, this.gustHz = 0.07,
-      this.level = 1.5});
+  WindGenerator({
+    this.baseHz = 250,
+    this.rangeHz = 700,
+    this.gustHz = 0.07,
+    this.level = 1.5,
+  });
   final double baseHz;
   final double rangeHz;
   final double gustHz;
@@ -270,7 +273,8 @@ class CricketsGenerator extends SoundGenerator {
       _samplesToPattern--;
       if (_samplesToPattern <= 0) {
         // New cricket pattern: chirp rate and tone vary slightly.
-        _samplesToPattern = (kSampleRate * (0.4 + random.nextDouble() * 1.4)).round();
+        _samplesToPattern = (kSampleRate * (0.4 + random.nextDouble() * 1.4))
+            .round();
         _patternDuty = random.nextDouble() < 0.6 ? 1.0 : 0.0;
         _freq = 3900 + random.nextDouble() * 900;
         _cricketGain = 0.25 + random.nextDouble() * 0.45;
@@ -289,8 +293,12 @@ class CricketsGenerator extends SoundGenerator {
 
 /// Fireplace: warm low rumble with random bright crackles.
 class FireplaceGenerator extends SoundGenerator {
-  FireplaceGenerator({this.lowHz = 500, this.crackleChance = 0.0007,
-      this.crackleGain = 0.8, this.bodyGain = 2.6});
+  FireplaceGenerator({
+    this.lowHz = 500,
+    this.crackleChance = 0.0007,
+    this.crackleGain = 0.8,
+    this.bodyGain = 2.6,
+  });
   final double lowHz;
   final double crackleChance;
   final double crackleGain;
@@ -308,7 +316,9 @@ class FireplaceGenerator extends SoundGenerator {
         _crackle = 0.4 + random.nextDouble() * 0.6;
       }
       _crackle *= 0.9955;
-      s += _crackleBp.next(_crackle * (random.nextDouble() * 2 - 1)) * crackleGain;
+      s +=
+          _crackleBp.next(_crackle * (random.nextDouble() * 2 - 1)) *
+          crackleGain;
       out[i] = s.clamp(-1.0, 1.0);
     }
   }
@@ -387,7 +397,8 @@ class CarRideGenerator extends SoundGenerator {
       _samplesToBump--;
       if (_samplesToBump <= 0) {
         _bumpEnv = 0.25 + random.nextDouble() * 0.2;
-        _samplesToBump = (kSampleRate * (2.5 + random.nextDouble() * 5)).round();
+        _samplesToBump = (kSampleRate * (2.5 + random.nextDouble() * 5))
+            .round();
       }
       _bumpEnv *= 0.9993;
       final w = random.nextDouble() * 2 - 1;
@@ -458,7 +469,6 @@ void normalize(List<double> samples, {double peak = 0.89}) {
   }
 }
 
-
 /// Green noise: the mid-band of white noise, centered near 500 Hz.
 class GreenNoiseGenerator extends SoundGenerator {
   final _lp = OnePoleLowPass(900);
@@ -470,8 +480,10 @@ class GreenNoiseGenerator extends SoundGenerator {
   void render(List<double> out, int frames, Random random) {
     for (var i = 0; i < frames; i++) {
       final w = random.nextDouble() * 2 - 1;
-      out[i] = (_hp2.next(_hp.next(_lp2.next(_lp.next(w)))) * 4.2)
-          .clamp(-1.0, 1.0);
+      out[i] = (_hp2.next(_hp.next(_lp2.next(_lp.next(w)))) * 4.2).clamp(
+        -1.0,
+        1.0,
+      );
     }
   }
 }
@@ -545,6 +557,7 @@ class TrainGenerator extends SoundGenerator {
         final d = t - at;
         return d < 0 ? 0 : exp(-d * 38);
       }
+
       final clack = env(0.0) + 0.7 * env(0.14);
       final w = random.nextDouble() * 2 - 1;
       final bed = _rumble.next(w) * 3.0;
@@ -570,8 +583,8 @@ class WashingMachineGenerator extends SoundGenerator {
       if (_tone > 2 * pi) _tone -= 2 * pi;
       final swell = 0.55 + 0.45 * sin(_phase);
       final w = random.nextDouble() * 2 - 1;
-      final s = _lp.next(w) * 2.4 + _slosh.next(w) * 0.9 * swell +
-          sin(_tone) * 0.12;
+      final s =
+          _lp.next(w) * 2.4 + _slosh.next(w) * 0.9 * swell + sin(_tone) * 0.12;
       out[i] = (s * 0.7).clamp(-1.0, 1.0);
     }
   }
@@ -594,6 +607,7 @@ class HeartbeatGenerator extends SoundGenerator {
         final d = t - at;
         return d < 0 ? 0 : amp * exp(-d * 24);
       }
+
       final env = thump(0.0, 1.0) + thump(0.26, 0.7);
       _phase += 2 * pi * 58 / kSampleRate;
       if (_phase > 2 * pi) _phase -= 2 * pi;
@@ -604,7 +618,6 @@ class HeartbeatGenerator extends SoundGenerator {
     }
   }
 }
-
 
 /// Rhythmic "shh": high-passed noise with a repeating swell, like a parent
 /// shushing. Period about 1.2 seconds.

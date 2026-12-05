@@ -51,9 +51,12 @@ class MixerSheet extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(s.mixer,
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w800)),
+            Text(
+              s.mixer,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+            ),
             const SizedBox(height: 8),
             for (final entry in mixer.volumes.entries)
               _volumeRow(context, ref, entry.key, entry.value),
@@ -67,9 +70,12 @@ class MixerSheet extends ConsumerWidget {
                 ),
               ),
             const SizedBox(height: 12),
-            Text(s.sleepTimer,
-                style: theme.textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              s.sleepTimer,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 4),
             Wrap(
               spacing: 8,
@@ -77,20 +83,22 @@ class MixerSheet extends ConsumerWidget {
               children: [
                 for (final d in _timerOptions)
                   ChoiceChip(
-                    label: Text(d == null
-                        ? s.timerOff
-                        : d.inHours >= 1
-                            ? s.timerHours(d.inHours)
-                            : s.timerMinutes(d.inMinutes)),
+                    label: Text(
+                      d == null
+                          ? s.timerOff
+                          : d.inHours >= 1
+                          ? s.timerHours(d.inHours)
+                          : s.timerMinutes(d.inMinutes),
+                    ),
                     selected: d == null
                         ? mixer.timerEndsAt == null
                         : mixer.timerEndsAt != null &&
-                            (mixer.timerEndsAt!
-                                        .difference(DateTime.now())
-                                        .inSeconds -
-                                    d.inSeconds)
-                                .abs() <
-                            90,
+                              (mixer.timerEndsAt!
+                                              .difference(DateTime.now())
+                                              .inSeconds -
+                                          d.inSeconds)
+                                      .abs() <
+                                  90,
                     onSelected: (_) {
                       if (d == null) {
                         notifier.cancelTimer();
@@ -149,7 +157,11 @@ class MixerSheet extends ConsumerWidget {
   }
 
   Widget _volumeRow(
-      BuildContext context, WidgetRef ref, String soundId, double volume) {
+    BuildContext context,
+    WidgetRef ref,
+    String soundId,
+    double volume,
+  ) {
     final s = ref.watch(stringsProvider);
     final def = soundById(soundId);
     return Row(
@@ -157,9 +169,13 @@ class MixerSheet extends ConsumerWidget {
         Icon(def.icon, color: def.color),
         const SizedBox(width: 8),
         SizedBox(
-            width: 96,
-            child: Text(def.nameOf(s),
-                maxLines: 1, overflow: TextOverflow.ellipsis)),
+          width: 96,
+          child: Text(
+            def.nameOf(s),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
         Expanded(
           child: Slider(
             value: volume,
@@ -191,10 +207,13 @@ class MixerSheet extends ConsumerWidget {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: Text(s.cancel)),
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(s.cancel),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, controller.text),
-              child: Text(s.save)),
+            onPressed: () => Navigator.pop(ctx, controller.text),
+            child: Text(s.save),
+          ),
         ],
       ),
     );
@@ -207,7 +226,6 @@ class MixerSheet extends ConsumerWidget {
     }
   }
 }
-
 
 Future<int?> _pickMinutes(BuildContext context, Strings s) {
   var value = 45.0;
@@ -236,10 +254,13 @@ Future<int?> _pickMinutes(BuildContext context, Strings s) {
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel)),
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(MaterialLocalizations.of(ctx).cancelButtonLabel),
+          ),
           FilledButton(
-              onPressed: () => Navigator.pop(ctx, value.round()),
-              child: Text(s.customTimer)),
+            onPressed: () => Navigator.pop(ctx, value.round()),
+            child: Text(s.customTimer),
+          ),
         ],
       ),
     ),

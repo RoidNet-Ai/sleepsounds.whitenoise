@@ -19,9 +19,9 @@ class MixesPage extends ConsumerWidget {
     final app = ref.watch(appProvider);
     final theme = Theme.of(context);
     List<SavedMix> favFirst(List<SavedMix> l) => [
-          ...l.where((m) => app.favoriteMixes.contains(m.id)),
-          ...l.where((m) => !app.favoriteMixes.contains(m.id)),
-        ];
+      ...l.where((m) => app.favoriteMixes.contains(m.id)),
+      ...l.where((m) => !app.favoriteMixes.contains(m.id)),
+    ];
     final saved = favFirst(app.savedMixes);
     final curated = favFirst(curatedMixes());
 
@@ -38,18 +38,21 @@ class MixesPage extends ConsumerWidget {
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
-                      Icon(Icons.library_music_outlined,
-                          size: 40,
-                          color: theme.colorScheme.onSurfaceVariant),
+                      Icon(
+                        Icons.library_music_outlined,
+                        size: 40,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                       const SizedBox(height: 8),
-                      Text(s.noMixesYet,
-                          style: theme.textTheme.titleSmall),
+                      Text(s.noMixesYet, style: theme.textTheme.titleSmall),
                       const SizedBox(height: 4),
-                      Text(s.noMixesHint,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                              color:
-                                  theme.colorScheme.onSurfaceVariant)),
+                      Text(
+                        s.noMixesHint,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -97,16 +100,23 @@ class MixesPage extends ConsumerWidget {
   }
 
   Widget _header(ThemeData theme, String label) => Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
-        child: Text(label.toUpperCase(),
-            style: theme.textTheme.labelMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w700)),
-      );
+    padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
+    child: Text(
+      label.toUpperCase(),
+      style: theme.textTheme.labelMedium?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+        letterSpacing: 1.2,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
 
-  Widget _mixTile(BuildContext context, WidgetRef ref, SavedMix mix,
-      {required bool deletable}) {
+  Widget _mixTile(
+    BuildContext context,
+    WidgetRef ref,
+    SavedMix mix, {
+    required bool deletable,
+  }) {
     final s = ref.watch(stringsProvider);
     final theme = Theme.of(context);
     final first = soundById(mix.volumes.keys.first);
@@ -116,12 +126,15 @@ class MixesPage extends ConsumerWidget {
         backgroundColor: first.color.withValues(alpha: 0.2),
         child: Icon(first.icon, color: first.color),
       ),
-      title: Text(mix.curated ? s.curatedMixName(mix.id) : mix.name,
-          style: const TextStyle(fontWeight: FontWeight.w600)),
+      title: Text(
+        mix.curated ? s.curatedMixName(mix.id) : mix.name,
+        style: const TextStyle(fontWeight: FontWeight.w600),
+      ),
       subtitle: Text(
-          mix.curated && _goalMix(ref.watch(appProvider).goal) == mix.id
-              ? '${s.mixSoundsCount(mix.volumes.length)} · ${s.pickedForYou}'
-              : s.mixSoundsCount(mix.volumes.length)),
+        mix.curated && _goalMix(ref.watch(appProvider).goal) == mix.id
+            ? '${s.mixSoundsCount(mix.volumes.length)} · ${s.pickedForYou}'
+            : s.mixSoundsCount(mix.volumes.length),
+      ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -140,8 +153,7 @@ class MixesPage extends ConsumerWidget {
           if (deletable)
             IconButton(
               icon: const Icon(Icons.delete_outline),
-              onPressed: () =>
-                  ref.read(appProvider.notifier).deleteMix(mix.id),
+              onPressed: () => ref.read(appProvider.notifier).deleteMix(mix.id),
             ),
         ],
       ),
@@ -150,17 +162,18 @@ class MixesPage extends ConsumerWidget {
   }
 
   static String? _goalMix(String? goal) => switch (goal) {
-        'fall_asleep' => 'curated_rainy_night',
-        'stay_asleep' => 'curated_deep_sleep',
-        'block_noise' => 'curated_night_train',
-        'baby' => 'curated_baby_calm',
-        'focus' => 'curated_focus',
-        _ => null,
-      };
+    'fall_asleep' => 'curated_rainy_night',
+    'stay_asleep' => 'curated_deep_sleep',
+    'block_noise' => 'curated_night_train',
+    'baby' => 'curated_baby_calm',
+    'focus' => 'curated_focus',
+    _ => null,
+  };
 
   void _play(BuildContext context, WidgetRef ref, SavedMix mix) {
     final pro = ref.read(proProvider);
-    final locked = mix.volumes.keys.any((id) => !pro.soundUnlocked(id)) ||
+    final locked =
+        mix.volumes.keys.any((id) => !pro.soundUnlocked(id)) ||
         (pro.gated && mix.volumes.length > 1);
     if (locked) {
       showPaywall(context, reason: PaywallReason.mixer);
@@ -173,8 +186,10 @@ class MixesPage extends ConsumerWidget {
     final s = ref.watch(stringsProvider);
     return ListTile(
       leading: Icon(r.icon),
-      title: Text(s.routineName(r.id),
-          style: const TextStyle(fontWeight: FontWeight.w700)),
+      title: Text(
+        s.routineName(r.id),
+        style: const TextStyle(fontWeight: FontWeight.w700),
+      ),
       subtitle: Text(s.routineSub(r.timerMinutes)),
       trailing: IconButton(
         tooltip: s.routineReminderTip,
@@ -186,15 +201,25 @@ class MixesPage extends ConsumerWidget {
             messenger.showSnackBar(SnackBar(content: Text(s.reminderDenied)));
             return;
           }
-          await BedtimeReminder.schedule(r.bedtimeMinutes,
-              title: s.reminderTitle, body: s.reminderBody);
-          await ref.read(appProvider.notifier).setReminderMinutes(r.bedtimeMinutes);
+          await BedtimeReminder.schedule(
+            r.bedtimeMinutes,
+            title: s.reminderTitle,
+            body: s.reminderBody,
+          );
+          await ref
+              .read(appProvider.notifier)
+              .setReminderMinutes(r.bedtimeMinutes);
           if (!context.mounted) return;
-          messenger.showSnackBar(SnackBar(
-              content: Text(TimeOfDay(
-                      hour: r.bedtimeMinutes ~/ 60,
-                      minute: r.bedtimeMinutes % 60)
-                  .format(context))));
+          messenger.showSnackBar(
+            SnackBar(
+              content: Text(
+                TimeOfDay(
+                  hour: r.bedtimeMinutes ~/ 60,
+                  minute: r.bedtimeMinutes % 60,
+                ).format(context),
+              ),
+            ),
+          );
         },
       ),
       onTap: () async {
@@ -213,8 +238,13 @@ class MixesPage extends ConsumerWidget {
 
 /// A bedtime routine: sounds, sleep timer and a suggested bedtime in one tap.
 class Routine {
-  const Routine(this.id, this.icon, this.mix, this.timerMinutes,
-      this.bedtimeMinutes);
+  const Routine(
+    this.id,
+    this.icon,
+    this.mix,
+    this.timerMinutes,
+    this.bedtimeMinutes,
+  );
   final String id;
   final IconData icon;
   final Map<String, double> mix;
@@ -223,12 +253,32 @@ class Routine {
 }
 
 const kRoutines = [
-  Routine('wind_down', Icons.self_improvement,
-      {'rain': 0.5, 'fireplace': 0.3}, 45, 22 * 60),
-  Routine('nap', Icons.airline_seat_recline_normal,
-      {'ocean': 0.55, 'wind': 0.2}, 30, 14 * 60),
-  Routine('deep', Icons.nights_stay,
-      {'brown_noise': 0.4, 'rain': 0.35, 'distant_thunder': 0.2}, 120, 22 * 60 + 30),
-  Routine('baby', Icons.child_care,
-      {'white_noise': 0.45, 'heartbeat': 0.3}, 60, 19 * 60 + 30),
+  Routine(
+    'wind_down',
+    Icons.self_improvement,
+    {'rain': 0.5, 'fireplace': 0.3},
+    45,
+    22 * 60,
+  ),
+  Routine(
+    'nap',
+    Icons.airline_seat_recline_normal,
+    {'ocean': 0.55, 'wind': 0.2},
+    30,
+    14 * 60,
+  ),
+  Routine(
+    'deep',
+    Icons.nights_stay,
+    {'brown_noise': 0.4, 'rain': 0.35, 'distant_thunder': 0.2},
+    120,
+    22 * 60 + 30,
+  ),
+  Routine(
+    'baby',
+    Icons.child_care,
+    {'white_noise': 0.45, 'heartbeat': 0.3},
+    60,
+    19 * 60 + 30,
+  ),
 ];

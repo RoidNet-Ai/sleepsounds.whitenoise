@@ -33,8 +33,7 @@ class _BannerAdWidgetState extends ConsumerState<BannerAdWidget> {
       await AdService.init();
       if (!mounted || !AdService.canRequestAds) return;
       final width = MediaQuery.of(context).size.width.truncate();
-      final size =
-          await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
+      final size = await AdSize.getLargeAnchoredAdaptiveBannerAdSize(width);
       if (size == null || !mounted) return;
       _ad = BannerAd(
         adUnitId: AdConfig.bannerAdUnitId,

@@ -49,7 +49,7 @@
         </receiver>
 
         <!-- Background audio: keeps playback alive with a media notification
-             when the screen is off (just_audio_background / audio_service). -->
+             when the screen is off (audio_service). -->
         <service
             android:name="com.ryanheise.audioservice.AudioService"
             android:foregroundServiceType="mediaPlayback"
