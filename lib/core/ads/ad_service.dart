@@ -29,7 +29,6 @@ class AdService {
   static int _retry = 2;
   static DateTime? _pausedAt;
   static bool _observing = false;
-  static bool _firstShown = false;
 
   static bool get supported =>
       AppConfig.adsEnabled && !kIsWeb && (Platform.isAndroid || Platform.isIOS);
@@ -103,11 +102,8 @@ class AdService {
           _appOpenLoaded = DateTime.now();
           _loadingAppOpen = false;
           _retry = 2;
-          // Cold start: show once as soon as it is ready.
-          if (!_firstShown) {
-            _firstShown = true;
-            showAppOpen();
-          }
+          // No ad on cold start: the first screen is never blocked. App open
+          // ads only show when the user returns after a long break.
         },
         onAdFailedToLoad: (e) {
           _loadingAppOpen = false;
@@ -174,7 +170,7 @@ class AdService {
   static void _paused() => _pausedAt = DateTime.now();
   static void _resumed() {
     final p = _pausedAt;
-    if (p != null && DateTime.now().difference(p).inSeconds > 15) {
+    if (p != null && DateTime.now().difference(p).inMinutes >= 5) {
       showAppOpen();
     }
   }

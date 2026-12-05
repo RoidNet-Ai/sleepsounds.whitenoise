@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import '../l10n/strings.dart';
 import '../config/iap_config.dart';
 import '../pro/pro_store.dart';
+import '../review_prompt.dart';
 import '../stats/sleep_stats.dart';
 import '../store/app_store.dart';
 import 'dsp.dart';
@@ -201,6 +202,7 @@ class MixerController extends Notifier<MixerState> {
     if (st != null &&
         DateTime.now().difference(st).inSeconds >= IAPConfig.sessionSeconds) {
       ref.read(proProvider.notifier).sessionEnded();
+      ReviewPrompt.afterSuccess();
     }
   }
 
