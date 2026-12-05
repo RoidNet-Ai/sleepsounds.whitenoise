@@ -2,14 +2,14 @@
 /// stores or RevenueCat from this file; it only names what the app expects.
 ///
 /// Gating is OFF until a RevenueCat public SDK key is supplied at build time
-/// (--dart-define=RC_KEY_ANDROID=... / RC_KEY_IOS=...). Without a key the app
+/// (--dart-define=RC_ANDROID_KEY=... / RC_IOS_KEY=...). Without a key the app
 /// behaves as fully unlocked, so a build can never ship locked with no way to
 /// buy.
 class IAPConfig {
   static const String rcKeyAndroid =
-      String.fromEnvironment('RC_KEY_ANDROID', defaultValue: '');
+      String.fromEnvironment('RC_ANDROID_KEY', defaultValue: '');
   static const String rcKeyIos =
-      String.fromEnvironment('RC_KEY_IOS', defaultValue: '');
+      String.fromEnvironment('RC_IOS_KEY', defaultValue: '');
 
   /// RevenueCat entitlement that unlocks Pro.
   static const String entitlementId = 'pro';
