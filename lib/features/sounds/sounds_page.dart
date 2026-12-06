@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audio/audio_engine.dart';
 import '../../core/audio/sound_catalog.dart';
-import '../../core/config/iap_config.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/pro/pro_store.dart';
 import '../paywall/paywall_page.dart';
@@ -119,7 +118,9 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
                 padding: const EdgeInsets.only(top: 4, bottom: 4),
                 child: PlayOrb(
                   playing: mixer2.playing,
-                  enabled: mixer2.hasActive,
+                  // Always tappable: with nothing selected the orb starts
+                  // the default sound instead of sitting dead.
+                  enabled: true,
                   timerProgress: progress,
                   onTap: () =>
                       ref.read(mixerProvider.notifier).playPause(),
@@ -304,25 +305,8 @@ class _SoundTile extends ConsumerWidget {
         onTap: () {
           final pro = ref.read(proProvider);
           if (!pro.soundUnlocked(def.id)) {
-            // Before the first sleep session the paywall stays out of the
-            // way: a short note says the sound is Pro. After the first night
-            // a tap on a locked sound opens the paywall.
-            final firstNightDone =
-                ref
-                    .read(prefsProvider)
-                    .getBool(IAPConfig.sessionPaywallShownKey) ??
-                false;
-            if (firstNightDone) {
-              showPaywall(context, reason: PaywallReason.sound);
-            } else {
-              ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(
-                    content: Text(ref.read(stringsProvider).reasonSound),
-                  ),
-                );
-            }
+            // Locked sound: a clear subscription prompt, not a passing toast.
+            showPaywall(context, reason: PaywallReason.sound);
             return;
           }
           final m = ref.read(mixerProvider.notifier);

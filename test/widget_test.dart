@@ -138,6 +138,64 @@ void main() {
     // failure is being diagnosed (pre-launch).
     expect(find.textContaining('prepare failed'), findsOneWidget);
   });
+  testWidgets(
+      'real startup path: tapping a sound plays it (stringsProvider must '
+      'never throw in the root container)', (tester) async {
+    // Regression for the 6 Dec 2026 field failure: stringsProvider threw
+    // UnimplementedError outside app.dart's nested scope, so every sound tap
+    // failed with "could not be prepared". No stringsTestOverride here: the
+    // app must supply strings itself in every container.
+    SharedPreferences.setMockInitialValues({'onboarded': true});
+    final prefs = await SharedPreferences.getInstance();
+    final backend = FakeBackend();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        audioBackendProvider.overrideWithValue(backend),
+        soundFileCacheProvider.overrideWithValue(FakeCache()),
+      ],
+      child: const SleepSoundsApp(),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 1));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+    await tester.tap(find.text('White Noise'));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+    expect(backend.played['white_noise'], isNotNull);
+    expect(find.textContaining('could not be prepared'), findsNothing);
+  });
+
+  testWidgets('big play with nothing selected starts the default sound',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({'onboarded': true});
+    final prefs = await SharedPreferences.getInstance();
+    final backend = FakeBackend();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        audioBackendProvider.overrideWithValue(backend),
+        soundFileCacheProvider.overrideWithValue(FakeCache()),
+        stringsTestOverride,
+      ],
+      child: const SleepSoundsApp(),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 1));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+    await tester.tap(find.byIcon(Icons.play_arrow_rounded).first);
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+    expect(backend.played['white_noise'], isNotNull);
+  });
 }
 
 class _FailingBackend extends FakeBackend {

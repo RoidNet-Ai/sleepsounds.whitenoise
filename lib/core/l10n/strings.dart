@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'strings_de.dart';
@@ -1227,5 +1228,15 @@ const kLanguages = <(String, String)>[
 ];
 
 final stringsProvider = Provider<Strings>((ref) {
-  throw UnimplementedError('override in app.dart');
+  // Safe default: device locale, English as fallback. app.dart overrides
+  // this with the user's chosen language for the widget tree, but providers
+  // resolved in the root container (audio engine, notification handler) get
+  // this default. It must never throw: a sound tap reads it for the media
+  // notification title (field failure 6 Dec 2026).
+  try {
+    final device = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    return stringsFor(device);
+  } catch (_) {
+    return EnStrings();
+  }
 });

@@ -39,6 +39,9 @@ class IAPConfig {
   static const String sessionPaywallShownKey = 'session_paywall_shown';
 
   /// Sounds available without Pro.
+  /// Started when the big play button is pressed with nothing selected.
+  static const String defaultSoundId = 'white_noise';
+
   static const Set<String> freeSoundIds = {
     'white_noise',
     'pink_noise',

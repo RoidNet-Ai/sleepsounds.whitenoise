@@ -67,6 +67,35 @@ Future<ProviderContainer> _container(
 }
 
 void main() {
+  group('root container (no test overrides)', () {
+    test('addSound works without a strings override (field failure 6 Dec)',
+        () async {
+      // Regression: stringsProvider threw UnimplementedError in the root
+      // container, so every sound tap on a real phone failed to prepare.
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final backend = FakeBackend();
+      final c = ProviderContainer(overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        audioBackendProvider.overrideWithValue(backend),
+        soundFileCacheProvider.overrideWithValue(FakeCache()),
+      ]);
+      addTearDown(c.dispose);
+      await c.read(mixerProvider.notifier).addSound('rain');
+      expect(c.read(mixerProvider).volumes.containsKey('rain'), isTrue);
+      expect(backend.played['rain'], isNotNull);
+      expect(c.read(mixerProvider).errorSeq, 0);
+    });
+
+    test('playPause with nothing selected starts the default sound', () async {
+      final backend = FakeBackend();
+      final c = await _container({}, backend);
+      await c.read(mixerProvider.notifier).playPause();
+      expect(c.read(mixerProvider).volumes.containsKey('white_noise'), isTrue);
+      expect(c.read(mixerProvider).playing, isTrue);
+    });
+  });
+
   group('AppStore', () {
     test('saves and deletes mixes with persistence', () async {
       final backend = FakeBackend();

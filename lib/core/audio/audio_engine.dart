@@ -415,6 +415,10 @@ class MixerController extends Notifier<MixerState> {
       await _backend.resumeAll();
       _startListen();
       state = state.copyWith(playing: true);
+    } else {
+      // Nothing selected: the big play button starts a sensible default
+      // (White Noise) instead of doing nothing.
+      await addSound(IAPConfig.defaultSoundId);
     }
   }
 
