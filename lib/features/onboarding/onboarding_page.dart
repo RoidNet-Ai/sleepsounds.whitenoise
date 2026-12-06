@@ -154,43 +154,51 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         );
                       }
                       final (icon, title, body) = slides[i];
-                      return Padding(
-                        padding: const EdgeInsets.all(32),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 132,
-                              height: 132,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: AppColors.accent.withValues(alpha: 0.12),
-                              ),
-                              child: Icon(
-                                icon,
-                                size: 64,
-                                color: AppColors.accent,
-                              ),
-                            ),
-                            const SizedBox(height: 36),
-                            Text(
-                              title,
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.headlineSmall
-                                  ?.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w800,
+                      return LayoutBuilder(
+                        builder: (context, constraints) {
+                          return SingleChildScrollView(
+                            padding: const EdgeInsets.all(32),
+                            child: ConstrainedBox(
+                              constraints:
+                                BoxConstraints(minHeight: constraints.maxHeight - 64),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    width: 132,
+                                    height: 132,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: AppColors.accent.withValues(alpha: 0.12),
+                                    ),
+                                    child: Icon(
+                                      icon,
+                                      size: 64,
+                                      color: AppColors.accent,
+                                    ),
                                   ),
+                                  const SizedBox(height: 36),
+                                  Text(
+                                    title,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context).textTheme.headlineSmall
+                                        ?.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  Text(
+                                    body,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context).textTheme.bodyLarge
+                                        ?.copyWith(color: AppColors.onNightBody),
+                                  ),
+                                ],
+                              ),
                             ),
-                            const SizedBox(height: 16),
-                            Text(
-                              body,
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyLarge
-                                  ?.copyWith(color: AppColors.onNightBody),
-                            ),
-                          ],
-                        ),
+                          );
+                        },
                       );
                     },
                   ),
