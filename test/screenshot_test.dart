@@ -36,6 +36,12 @@ Future<void> _loadFonts() async {
     almaraiLoader.addFont(Future.value(ByteData.sublistView(f)));
   }
   await almaraiLoader.load();
+  final quicksand = FontLoader('Quicksand');
+  for (final w in ['Light', 'Regular', 'Medium', 'SemiBold']) {
+    final f = await File('assets/fonts/quicksand/Quicksand-$w.ttf').readAsBytes();
+    quicksand.addFont(Future.value(ByteData.sublistView(f)));
+  }
+  await quicksand.load();
 }
 
 Map<String, Object> _seed(
@@ -104,6 +110,22 @@ Future<void> _shot(WidgetTester tester, String name, {Finder? from}) async {
 void _go(WidgetTester tester, String path) {
   final ctx = tester.element(find.byType(RepaintBoundary).first);
   GoRouter.of(ctx).go(path);
+}
+
+/// The category chip row is a lazy horizontal list; Quicksand's wider labels
+/// pushed some chips outside the initially built range. Scroll (either
+/// direction, RTL-safe) until the chip is visible, then tap it.
+Future<void> _tapCategoryChip(WidgetTester tester, String label) async {
+  final row = find.ancestor(
+      of: find.byType(FilterChip).first, matching: find.byType(Scrollable));
+  for (final dx in const [-150.0, 150.0]) {
+    try {
+      await tester.dragUntilVisible(find.text(label), row, Offset(dx, 0),
+          maxIteration: 8);
+      break;
+    } catch (_) {}
+  }
+  await tester.tap(find.text(label).first);
 }
 
 void main() {
@@ -236,10 +258,10 @@ void main() {
       await tester.tap(find.text(lang == 'ar' ? '★ المفضلة' : '★ Favorites'));
       await _settle(tester);
       await _shot(tester, 'feat_favorites$suf.png');
-      await tester.tap(find.text(lang == 'ar' ? 'ماء' : 'Water').first);
+      await _tapCategoryChip(tester, lang == 'ar' ? 'ماء' : 'Water');
       await _settle(tester);
       await _shot(tester, 'feat_water$suf.png');
-      await tester.tap(find.text(lang == 'ar' ? 'الكل' : 'All').first);
+      await _tapCategoryChip(tester, lang == 'ar' ? 'الكل' : 'All');
       await _settle(tester);
       await tester.tap(find.byIcon(Icons.nightlight_outlined));
       await tester.pump(const Duration(milliseconds: 600));
@@ -293,10 +315,10 @@ void main() {
       await tester.tap(find.text('★ ${st.catFavorites}'));
       await _settle(tester);
       await _shot(tester, 'feat_favorites_$lang.png');
-      await tester.tap(find.text(st.catWater).first);
+      await _tapCategoryChip(tester, st.catWater);
       await _settle(tester);
       await _shot(tester, 'feat_water_$lang.png');
-      await tester.tap(find.text(st.catAll).first);
+      await _tapCategoryChip(tester, st.catAll);
       await _settle(tester);
       await tester.tap(find.byIcon(Icons.nightlight_outlined));
       await tester.pump(const Duration(milliseconds: 600));
