@@ -56,6 +56,16 @@ flutter:
           weight: 700
         - asset: assets/fonts/Almarai-ExtraBold.ttf
           weight: 800
+    - family: Quicksand
+      fonts:
+        - asset: assets/fonts/quicksand/Quicksand-Light.ttf
+          weight: 300
+        - asset: assets/fonts/quicksand/Quicksand-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/quicksand/Quicksand-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/quicksand/Quicksand-SemiBold.ttf
+          weight: 600
 
 flutter_launcher_icons:
   android: true
