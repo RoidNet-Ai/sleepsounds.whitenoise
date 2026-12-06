@@ -1,0 +1,30 @@
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.roidnet.sleepsounds.whitenoise
+      vars:
+        APP_STORE_CONNECT_PRIVATE_KEY: Encrypted(Z0FBQUFBQnJGYVpNa0hWeHlQRkRScjJQUWgtMUFLV0g4SW1qeUJCc3VvOEw2cGxpeFBrU1h2OUh2TVF2Y3E0VzJBT2Z2a0V0c1NIVzBmRzQ1SldDTF85VHdKNEU4T000amlTRU9sLTJrRHEwRzVlTnA0VnFVMkoyVkZJNXZVWjQxREprZkxtOUt1ZURqYmhlR2J5V2dqQWlBVTIxNjZ3VTVGaG96QTFUZGp4a2VyS1VkOXhKSmRsZkdZNF9Qd0pjc1VTRFprMjFTcmxwWkRWN19hN1U4cFZqQjRyNWcxOEZkNDE5Y3AwNXVfNkI3YmpWZFdKeFQ0U1FlR1BRN1NJby1hbUpPQ0U1NDBISGdVcTBCdGJjNDJwTFA3VGZLUEdZc1Bqd0dKcG9UMXJaSTdLakxDdjZXWVNUcDFqVmNNUFVVUF9oLV8weUZXai01dTFRRV9UWHhNSDBxMWZMYVU4a1Y4TjlONnRsdURtY3RGUWp5WURfZERIUUkxWUY5cWlYWW9BWGtJVXVNMC1SZmpQaDAzT182MllJbmJpd3M4UkZHMl9aazlHaXJxMUhDQ0dvRzdSRWsxaz0=)
+        APP_STORE_CONNECT_KEY_IDENTIFIER: XNCL6YSP92
+        APP_STORE_CONNECT_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    scripts:
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles
+      - name: Flutter packages
+        script: flutter packages pub get
+      - name: Build ipa
+        script: flutter build ipa --release --export-options-plist=$HOME/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
