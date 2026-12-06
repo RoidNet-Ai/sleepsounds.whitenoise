@@ -444,7 +444,7 @@ class SettingsPage extends ConsumerWidget {
                           : box.localToGlobal(Offset.zero) & box.size;
                       SharePlus.instance.share(
                         ShareParams(
-                          text: '${s.shareText}${AppConfig.playStoreUrl}',
+                          text: '${s.shareText}${Platform.isIOS ? AppConfig.appStoreUrl : AppConfig.playStoreUrl}',
                           subject: s.shareSubject,
                           sharePositionOrigin: origin,
                         ),
@@ -455,7 +455,7 @@ class SettingsPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.star_outline),
                     title: Text(s.rateApp),
-                    onTap: () => _open(AppConfig.playStoreUrl),
+                    onTap: () => _open(Platform.isIOS ? AppConfig.appStoreUrl : AppConfig.playStoreUrl),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   ListTile(
