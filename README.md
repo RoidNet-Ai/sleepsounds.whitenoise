@@ -17,3 +17,5 @@ locales (EN, AR, DE, ES, FR, TR); fastlane store text is EN only.
 
 ## Sleep planner
 Bedtime/wake calculator with approximate 90-minute cycles, editable sleep latency, CDC age ranges and EN+AR UI (Arabic not native-reviewed). CDC: https://cdc.gov/sleep/about/ and NSF: https://www.thensf.org/what-are-the-sleep-stages/ fetched Nov 30 2026. Cycles vary; this is a planning aid, not a medical prediction or alarm. No workflow was run, local gates only.
+
+iOS metadata: `fastlane/metadata/ios/<locale>/` is the canonical iOS source; top-level `fastlane/metadata/<locale>/` dirs are synced copies of it.
