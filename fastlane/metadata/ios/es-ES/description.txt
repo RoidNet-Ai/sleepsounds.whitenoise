@@ -1,0 +1,12 @@
+Sonidos para dormir sin conexión, sintetizados en tu dispositivo en tiempo real: nada se transmite, nada rastrea.
+
+- Lluvia, océano, ruido blanco, rosa y marrón, y más
+- Mezcla sonidos y guarda tus mezclas
+- Temporizador de sueño con desvanecimiento suave
+- Categoría bebé: shhh, latido del vientre, ruido rosa suave y ventilador ligero, con nota de seguridad auditiva
+- Sin cuentas, sin transmisión, funciona totalmente sin conexión
+- Inglés, alemán, español, francés y turco.
+
+La app incluye servicios de Firebase; consulta la política de privacidad para más detalles.
+
+Para conciliar el sueño, concentrarte o enmascarar una habitación ruidosa.

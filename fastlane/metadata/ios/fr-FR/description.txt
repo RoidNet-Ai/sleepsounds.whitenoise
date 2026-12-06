@@ -1,0 +1,12 @@
+Sons de sommeil hors ligne, synthétisés sur votre appareil en temps réel - rien n'est diffusé, rien ne piste.
+
+- Pluie, océan, bruit blanc, rose et brun, et plus
+- Mixez les sons et enregistrez vos mixages
+- Minuteur de sommeil avec fondu en douceur
+- Catégorie bébé : chut, battements de cœur in utero, bruit rose doux et ventilateur léger, avec une note sur la sécurité auditive
+- Aucun compte, aucune diffusion, fonctionne entièrement hors ligne
+- Anglais, allemand, espagnol, français et turc.
+
+L'application inclut des services Firebase ; voir la politique de confidentialité pour les détails.
+
+Pour s'endormir, se concentrer ou masquer une pièce bruyante.

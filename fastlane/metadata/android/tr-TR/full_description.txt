@@ -1,0 +1,12 @@
+Çevrimdışı uyku sesleri, cihazınızda gerçek zamanlı üretilir - hiçbir şey yayınlanmaz.
+
+- Yağmur, okyanus, beyaz, pembe ve kahverengi gürültü ve daha fazlası
+- Sesleri karıştırın ve miksinizi kaydedin
+- Yumuşak ses azalmasıyla uyku zamanlayıcısı
+- Bebek kategorisi: şıpırtı sesi, rahim kalp atışı, yumuşak pembe gürültü ve hafif vantilatör sesi, işitme güvenliği notuyla
+- Hesap yok, yayın yok, tamamen çevrimdışı çalışır
+- İngilizce, Almanca, İspanyolca, Fransızca ve Türkçe.
+
+Uygulama Firebase hizmetleri içerir; ayrıntılar için gizlilik politikasına bakın.
+
+Uykuya dalmak, odaklanmak veya gürültülü bir odayı maskelemek için.

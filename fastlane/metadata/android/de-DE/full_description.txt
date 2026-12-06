@@ -1,0 +1,12 @@
+Offline-Schlafgeräusche, in Echtzeit auf deinem Gerät erzeugt - nichts wird gestreamt.
+
+- Regen, Meer, weißes, rosa und braunes Rauschen und mehr
+- Geräusche mischen und eigene Mixe speichern
+- Sleep-Timer mit sanftem Ausblenden
+- Baby-Kategorie: Schhhh, Herzschlag des Mutterleibs, sanftes rosa Rauschen und leiser Ventilator, mit Hinweis zur Hörsicherheit
+- Keine Konten, kein Streaming, funktioniert komplett offline
+- Englisch, Deutsch, Spanisch, Französisch und Türkisch.
+
+Die App enthält Firebase-Dienste; Details siehe Datenschutzerklärung.
+
+Zum Einschlafen, Konzentrieren oder zum Übertönen eines lauten Raums.
