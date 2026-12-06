@@ -155,5 +155,40 @@ void main() {
       expect(restored.keys, ['ocean']);
       expect(c2.read(mixerProvider).playing, isFalse);
     });
+
+    test('failed prepare rolls back, records the error, and a retry works',
+        () async {
+      final backend = _FlakyBackend();
+      final c = await _container({}, backend);
+      final mixer = c.read(mixerProvider.notifier);
+
+      await mixer.addSound('rain');
+      var st = c.read(mixerProvider);
+      expect(st.volumes, isEmpty);
+      expect(st.failedId, 'rain');
+      expect(st.errorSeq, 1);
+      expect(st.lastError, contains('no audio output'));
+
+      // The next tap must be able to succeed (fresh attempt, not stuck).
+      await mixer.addSound('rain', volume: 0.7);
+      st = c.read(mixerProvider);
+      expect(st.volumes['rain'], 0.7);
+      expect(st.playing, isTrue);
+      expect(backend.played['rain'], 0.7);
+    });
   });
+}
+
+class _FlakyBackend extends FakeBackend {
+  int failures = 1;
+
+  @override
+  Future<void> play(
+      String soundId, String filePath, double volume, String title) {
+    if (failures > 0) {
+      failures--;
+      throw StateError('no audio output on this device');
+    }
+    return super.play(soundId, filePath, volume, title);
+  }
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:just_audio/just_audio.dart';
@@ -28,6 +29,7 @@ class MixerState {
     required this.fadeSeconds,
     this.failedId, // last sound that failed to prepare
     this.errorSeq = 0, // bumps on every prepare failure
+    this.lastError, // description of the last prepare failure (diagnostics)
   });
 
   final Map<String, double> volumes;
@@ -37,6 +39,7 @@ class MixerState {
   final int fadeSeconds;
   final String? failedId;
   final int errorSeq;
+  final String? lastError;
 
   bool get hasActive => volumes.isNotEmpty;
 
@@ -56,6 +59,7 @@ class MixerState {
     int? fadeSeconds,
     String? Function()? failedId,
     int? errorSeq,
+    String? Function()? lastError,
   }) => MixerState(
     volumes: volumes ?? this.volumes,
     playing: playing ?? this.playing,
@@ -64,6 +68,7 @@ class MixerState {
     fadeSeconds: fadeSeconds ?? this.fadeSeconds,
     failedId: failedId != null ? failedId() : this.failedId,
     errorSeq: errorSeq ?? this.errorSeq,
+    lastError: lastError != null ? lastError() : this.lastError,
   );
 }
 
@@ -97,12 +102,22 @@ class JustAudioBackend extends AudioBackend {
     String title,
   ) async {
     final player = _players.putIfAbsent(soundId, AudioPlayer.new);
-    await player.setAudioSource(AudioSource.file(filePath));
-    await player.setLoopMode(LoopMode.one);
-    await player.setVolume(volume);
-    MixerAudioHandler.instance?.publish(playing: true);
-    // Do not await: play() completes only when playback ends.
-    unawaited(player.play());
+    try {
+      await player.setAudioSource(AudioSource.file(filePath));
+      await player.setLoopMode(LoopMode.one);
+      await player.setVolume(volume);
+      MixerAudioHandler.instance?.publish(playing: true);
+      // Do not await: play() completes only when playback ends.
+      unawaited(player.play());
+    } catch (_) {
+      // A failed prepare can leave the player unusable. Drop it so the next
+      // tap retries with a fresh instance instead of the broken one.
+      if (identical(_players[soundId], player)) {
+        _players.remove(soundId);
+        await player.dispose();
+      }
+      rethrow;
+    }
   }
 
   @override
@@ -282,14 +297,18 @@ class MixerController extends Notifier<MixerState> {
         preparing: {...state.preparing}..remove(soundId),
         playing: true,
       );
-    } catch (_) {
+    } catch (e, st) {
       // Roll back a sound that failed to prepare and flag it to the UI.
+      // Keep the real error visible in logs: the old empty catch made field
+      // failures (e.g. environments with no audio output) undiagnosable.
+      debugPrint('Sound prepare failed for $soundId: $e\n$st');
       final v = {...state.volumes}..remove(soundId);
       state = state.copyWith(
         volumes: v,
         preparing: {...state.preparing}..remove(soundId),
         failedId: () => soundId,
         errorSeq: state.errorSeq + 1,
+        lastError: () => '$e',
       );
       await _persistLastMix();
     }
