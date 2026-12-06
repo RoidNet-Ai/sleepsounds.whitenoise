@@ -1,5 +1,7 @@
 import '../../core/update/app_update_service.dart';
 
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,6 +12,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/pro/pro_store.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/store/app_store.dart';
+import '../../core/theme/night_scene.dart';
 import '../night/night_clock_page.dart';
 
 /// Home: the sound catalog grid with category filter and search.
@@ -25,6 +28,10 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
   bool _favorites = false;
   String _query = '';
 
+  // Ticks the timer ring and the gradual scene dimming while a sleep
+  // timer is running.
+  Timer? _ticker;
+
   @override
   void initState() {
     super.initState();
@@ -32,6 +39,16 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) AppUpdateService.instance.checkForUpdates(context);
     });
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      final ends = ref.read(mixerProvider).timerEndsAt;
+      if (mounted && ends != null) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
   }
 
   @override
@@ -59,8 +76,21 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
       return true;
     }).toList();
 
+    final mixer2 = ref.watch(mixerProvider);
+    final timerEnds = mixer2.timerEndsAt;
+    final fade = mixer2.fadeSeconds;
+    double? progress;
+    var dim = 0.0;
+    if (timerEnds != null) {
+      final left = timerEnds.difference(DateTime.now()).inMilliseconds / 1000.0;
+      progress = (left / fade).clamp(0.0, 1.0);
+      // Dim gradually as the timer runs out (never fully black).
+      dim = (1 - progress) * 0.8;
+    }
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
         title: Text(s.soundsTitle),
         actions: [
           IconButton(
@@ -70,9 +100,23 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
           ),
         ],
       ),
-      body: SafeArea(
+      body: NightScene(
+        dim: dim,
+        child: SafeArea(
         child: Column(
           children: [
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 4, bottom: 4),
+                child: PlayOrb(
+                  playing: mixer2.playing,
+                  enabled: mixer2.hasActive,
+                  timerProgress: progress,
+                  onTap: () =>
+                      ref.read(mixerProvider.notifier).playPause(),
+                ),
+              ),
+            ),
             Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 8),
               child: SearchBar(
@@ -154,6 +198,7 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
                     ),
             ),
           ],
+        ),
         ),
       ),
     );
