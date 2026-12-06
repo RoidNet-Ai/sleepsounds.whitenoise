@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
@@ -508,6 +509,12 @@ class SettingsPage extends ConsumerWidget {
                     title: Text(s.aboutApp),
                     onTap: () => _showAbout(context, s),
                   ),
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(Icons.library_music_outlined),
+                    title: Text(s.soundCredits),
+                    onTap: () => _showCredits(context, s),
+                  ),
                 ],
               ),
             ),
@@ -556,6 +563,43 @@ class SettingsPage extends ConsumerWidget {
           color: theme.colorScheme.onSurfaceVariant,
           letterSpacing: 1.2,
           fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+
+
+  Future<void> _showCredits(BuildContext context, Strings s) async {
+    final credits =
+        await rootBundle.loadString('assets/sounds/CREDITS.md');
+    if (!context.mounted) return;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.7,
+        maxChildSize: 0.95,
+        builder: (ctx, ctrl) => Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 0, 24, 32),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                s.soundCredits,
+                style: Theme.of(ctx).textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 12),
+              Expanded(
+                child: SingleChildScrollView(
+                  controller: ctrl,
+                  child: Text(credits),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -56,6 +56,22 @@ abstract class Strings {
   String get soundWind;
   String get soundCrickets;
   String get soundFireplace;
+  String get soundBees;
+  String get soundCatPurr;
+  String get soundDawnBirds;
+  String get soundForestMorning;
+  String get soundFrogsPond;
+  String get soundHelicopter;
+  String get soundLibrary;
+  String get soundLoons;
+  String get soundOwlNight;
+  String get soundRainTent;
+  String get soundRiverFlow;
+  String get soundSeaWavesRocks;
+  String get soundSeagulls;
+  String get soundTibetanBowl;
+  String get soundWhale;
+  String get soundWindTrees;
   String get soundFan;
   String get soundAirConditioner;
   String get soundHairDryer;
@@ -142,6 +158,54 @@ abstract class Strings {
   String get aboutApp;
   String get version;
   String get aboutBody;
+  String get soundCredits;
+  String get soundDrizzle;
+  String get soundMonsoonRain;
+  String get soundPorchRain;
+  String get soundRainGutter;
+  String get soundRollingThunder;
+  String get soundApproachingStorm;
+  String get soundHeavyStorm;
+  String get soundGentleSurf;
+  String get soundDeepSwell;
+  String get soundStormySea;
+  String get soundBabblingCreek;
+  String get soundSlowRiver;
+  String get soundFountain;
+  String get soundBreeze;
+  String get soundStormWind;
+  String get soundCanyonWind;
+  String get soundWinterWind;
+  String get soundCracklingFire;
+  String get soundEmbers;
+  String get soundDeskFan;
+  String get soundCeilingFan;
+  String get soundExhaustFan;
+  String get soundRainAndThunder;
+  String get soundWindAndRain;
+  String get soundOceanWind;
+  String get soundFireCrickets;
+  String get soundRainCrickets;
+  String get soundStreamWind;
+  String get soundThunderOcean;
+  String get soundChimesBreeze;
+  String get soundWaterfallRain;
+  String get soundNightForest;
+  String get soundRainFan;
+  String get soundTrainRain;
+  String get soundShushRain;
+  String get soundHeartbeatShush;
+  String get soundBrownRain;
+  String get soundPinkOcean;
+  String get soundAirplaneRain;
+  String get soundCarRain;
+  String get soundWhiteFan;
+  String get soundBrownWind;
+  String get soundPinkRain;
+  String get soundFireWind;
+  String get soundStreamCrickets;
+  String get soundChimesRain;
+  String get soundCaveWind;
   String get resetApp;
   String get resetConfirm;
   String get reset;
@@ -324,6 +388,22 @@ class EnStrings extends Strings {
   String get soundCrickets => 'Night Crickets';
   @override
   String get soundFireplace => 'Fireplace';
+  String get soundBees => 'Bees';
+  String get soundCatPurr => 'Cat purring';
+  String get soundDawnBirds => 'Dawn birds';
+  String get soundForestMorning => 'Forest morning';
+  String get soundFrogsPond => 'Pond frogs';
+  String get soundHelicopter => 'Helicopter';
+  String get soundLibrary => 'Library';
+  String get soundLoons => 'Loons';
+  String get soundOwlNight => 'Night owl';
+  String get soundRainTent => 'Rain on tent';
+  String get soundRiverFlow => 'River flow';
+  String get soundSeaWavesRocks => 'Waves on rocks';
+  String get soundSeagulls => 'Seagulls';
+  String get soundTibetanBowl => 'Tibetan bowl';
+  String get soundWhale => 'Whale song';
+  String get soundWindTrees => 'Wind in trees';
   @override
   String get soundFan => 'Fan';
   @override
@@ -488,7 +568,8 @@ class EnStrings extends Strings {
   String get version => 'Version';
   @override
   String get aboutBody =>
-      'All sounds are generated on your device in real time: no streaming, fully offline. Your mixes and settings stay on your device. Ads that are shown are served by Google AdMob.';
+      'Mix ambient sounds: noise colors are generated on your device in real time, and ambient scenes are bundled real recordings. No streaming, fully offline. Your mixes and settings stay on your device. Ads that are shown are served by Google AdMob.';
+  String get soundCredits => 'Sound credits';
   @override
   String get resetApp => 'Reset app data';
   @override
@@ -722,6 +803,53 @@ class EnStrings extends Strings {
     'curated_distant_storm' => 'Distant Storm',
     _ => id,
   };
+  String get soundDrizzle => 'Drizzle';
+  String get soundMonsoonRain => 'Monsoon rain';
+  String get soundPorchRain => 'Rain on porch';
+  String get soundRainGutter => 'Rain in gutter';
+  String get soundRollingThunder => 'Rolling thunder';
+  String get soundApproachingStorm => 'Approaching storm';
+  String get soundHeavyStorm => 'Heavy storm';
+  String get soundGentleSurf => 'Gentle surf';
+  String get soundDeepSwell => 'Deep swell';
+  String get soundStormySea => 'Stormy sea';
+  String get soundBabblingCreek => 'Babbling creek';
+  String get soundSlowRiver => 'Slow river';
+  String get soundFountain => 'Fountain';
+  String get soundBreeze => 'Breeze';
+  String get soundStormWind => 'Storm wind';
+  String get soundCanyonWind => 'Canyon wind';
+  String get soundWinterWind => 'Winter wind';
+  String get soundCracklingFire => 'Crackling fire';
+  String get soundEmbers => 'Embers';
+  String get soundDeskFan => 'Desk fan';
+  String get soundCeilingFan => 'Ceiling fan';
+  String get soundExhaustFan => 'Exhaust fan';
+  String get soundRainAndThunder => 'Rain and thunder';
+  String get soundWindAndRain => 'Wind and rain';
+  String get soundOceanWind => 'Ocean wind';
+  String get soundFireCrickets => 'Fire and crickets';
+  String get soundRainCrickets => 'Rain and crickets';
+  String get soundStreamWind => 'Stream and wind';
+  String get soundThunderOcean => 'Thunder over ocean';
+  String get soundChimesBreeze => 'Chimes in breeze';
+  String get soundWaterfallRain => 'Waterfall and rain';
+  String get soundNightForest => 'Night forest';
+  String get soundRainFan => 'Rain with fan';
+  String get soundTrainRain => 'Train in rain';
+  String get soundShushRain => 'Shush and rain';
+  String get soundHeartbeatShush => 'Heartbeat and shush';
+  String get soundBrownRain => 'Brown noise and rain';
+  String get soundPinkOcean => 'Pink noise and ocean';
+  String get soundAirplaneRain => 'Airplane in rain';
+  String get soundCarRain => 'Car ride in rain';
+  String get soundWhiteFan => 'White noise and fan';
+  String get soundBrownWind => 'Brown noise and wind';
+  String get soundPinkRain => 'Pink noise and rain';
+  String get soundFireWind => 'Fire and wind';
+  String get soundStreamCrickets => 'Stream and crickets';
+  String get soundChimesRain => 'Chimes in rain';
+  String get soundCaveWind => 'Cave drips and wind';
 }
 
 class ArStrings extends Strings {
@@ -810,6 +938,22 @@ class ArStrings extends Strings {
   String get soundCrickets => 'صرصرة الليل';
   @override
   String get soundFireplace => 'موقد نار';
+  String get soundBees => 'نحل';
+  String get soundCatPurr => 'خرخرة قطة';
+  String get soundDawnBirds => 'طيور الفجر';
+  String get soundForestMorning => 'صباح الغابة';
+  String get soundFrogsPond => 'ضفادع البركة';
+  String get soundHelicopter => 'مروحية';
+  String get soundLibrary => 'مكتبة';
+  String get soundLoons => 'طيور الغواص';
+  String get soundOwlNight => 'بومة الليل';
+  String get soundRainTent => 'مطر على الخيمة';
+  String get soundRiverFlow => 'تدفق النهر';
+  String get soundSeaWavesRocks => 'أمواج على الصخور';
+  String get soundSeagulls => 'نوارس';
+  String get soundTibetanBowl => 'وعاء التبت';
+  String get soundWhale => 'غناء الحوت';
+  String get soundWindTrees => 'رياح في الأشجار';
   @override
   String get soundFan => 'مروحة';
   @override
@@ -973,7 +1117,8 @@ class ArStrings extends Strings {
   String get version => 'الإصدار';
   @override
   String get aboutBody =>
-      'جميع الأصوات تُولَّد على جهازك لحظيًا: لا بث، وتعمل دون إنترنت بالكامل. خلطاتك وإعداداتك تبقى على جهازك. الإعلانات التي تظهر تقدمها Google AdMob.';
+      'امزج أصواتًا محيطة: أصوات الضوضاء تُولَّد على جهازك لحظيًا، والمشاهد المحيطة تسجيلات حقيقية مضمّنة. لا بث، وتعمل دون إنترنت بالكامل. خلطاتك وإعداداتك تبقى على جهازك. الإعلانات التي تظهر تقدمها Google AdMob.';
+  String get soundCredits => 'مصادر الأصوات';
   @override
   String get resetApp => 'إعادة تعيين بيانات التطبيق';
   @override
@@ -1205,6 +1350,53 @@ class ArStrings extends Strings {
     'curated_distant_storm' => 'عاصفة بعيدة',
     _ => id,
   };
+  String get soundDrizzle => 'رذاذ خفيف';
+  String get soundMonsoonRain => 'مطر موسمي';
+  String get soundPorchRain => 'مطر على الشرفة';
+  String get soundRainGutter => 'مطر في المزراب';
+  String get soundRollingThunder => 'رعد متداول';
+  String get soundApproachingStorm => 'عاصفة تقترب';
+  String get soundHeavyStorm => 'عاصفة شديدة';
+  String get soundGentleSurf => 'أمواج هادئة';
+  String get soundDeepSwell => 'مد عميق';
+  String get soundStormySea => 'بحر عاصف';
+  String get soundBabblingCreek => 'جدول مرقرق';
+  String get soundSlowRiver => 'نهر بطيء';
+  String get soundFountain => 'نافورة';
+  String get soundBreeze => 'نسيم عليل';
+  String get soundStormWind => 'ريح عاصفة';
+  String get soundCanyonWind => 'ريح الوادي';
+  String get soundWinterWind => 'ريح الشتاء';
+  String get soundCracklingFire => 'نار تطرق';
+  String get soundEmbers => 'جمر متقد';
+  String get soundDeskFan => 'مروحة مكتب';
+  String get soundCeilingFan => 'مروحة سقف';
+  String get soundExhaustFan => 'مروحة شفط';
+  String get soundRainAndThunder => 'مطر ورعد';
+  String get soundWindAndRain => 'ريح ومطر';
+  String get soundOceanWind => 'ريح المحيط';
+  String get soundFireCrickets => 'نار وصراصير';
+  String get soundRainCrickets => 'مطر وصراصير';
+  String get soundStreamWind => 'جدول وريح';
+  String get soundThunderOcean => 'رعد فوق المحيط';
+  String get soundChimesBreeze => 'أجراس في النسيم';
+  String get soundWaterfallRain => 'شلال ومطر';
+  String get soundNightForest => 'غابة الليل';
+  String get soundRainFan => 'مطر مع مروحة';
+  String get soundTrainRain => 'قطار في المطر';
+  String get soundShushRain => 'هسهسة ومطر';
+  String get soundHeartbeatShush => 'نبض وهسهسة';
+  String get soundBrownRain => 'ضجيج بني ومطر';
+  String get soundPinkOcean => 'ضجيج وردي ومحيط';
+  String get soundAirplaneRain => 'طائرة في المطر';
+  String get soundCarRain => 'قيادة في المطر';
+  String get soundWhiteFan => 'ضجيج أبيض ومروحة';
+  String get soundBrownWind => 'ضجيج بني وريح';
+  String get soundPinkRain => 'ضجيج وردي ومطر';
+  String get soundFireWind => 'نار وريح';
+  String get soundStreamCrickets => 'جدول وصراصير';
+  String get soundChimesRain => 'أجراس في المطر';
+  String get soundCaveWind => 'قطرات كهف وريح';
 }
 
 /// Language preference: 'system' or one of [kLanguages].

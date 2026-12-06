@@ -8,9 +8,9 @@ import 'package:sleep_sounds/core/audio/sound_catalog.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
 
 void main() {
-  test('catalog has 39 unique sounds and every curated mix resolves', () {
-    expect(kSoundCatalog.length, 39);
-    expect(kSoundCatalog.map((d) => d.id).toSet().length, 39);
+  test('catalog has 102 unique sounds and every curated mix resolves', () {
+    expect(kSoundCatalog.length, 102);
+    expect(kSoundCatalog.map((d) => d.id).toSet().length, 102);
     for (final m in curatedMixes()) {
       for (final id in m.volumes.keys) {
         expect(kSoundCatalog.any((d) => d.id == id), isTrue,
@@ -21,7 +21,8 @@ void main() {
 
   test('every sound is audible but not clipping hot (RMS 0.01..0.75)', () {
     for (final def in kSoundCatalog) {
-      final gen = def.make();
+      if (def.asset != null) continue;
+      final gen = def.make!();
       final out = List<double>.filled(kSampleRate * 3, 0);
       gen.render(out, out.length, Random(5));
       var sum = 0.0;

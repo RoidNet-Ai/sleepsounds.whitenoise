@@ -724,3 +724,25 @@ class CaveDripsGenerator extends SoundGenerator {
     }
   }
 }
+/// Mixes two generators into one layered ambience. Each layer renders
+/// independently; the sum is scaled to stay clear of clipping.
+class Mix2Generator extends SoundGenerator {
+  Mix2Generator({required this.a, required this.b, this.gainB = 0.8});
+
+  final SoundGenerator Function() a;
+  final SoundGenerator Function() b;
+  final double gainB;
+
+  late final SoundGenerator _a = a();
+  late final SoundGenerator _b = b();
+
+  @override
+  void render(List<double> out, int frames, Random random) {
+    _a.render(out, frames, random);
+    final tmp = List<double>.filled(out.length, 0);
+    _b.render(tmp, frames, random);
+    for (var i = 0; i < out.length; i++) {
+      out[i] = (out[i] + tmp[i] * gainB) * 0.5;
+    }
+  }
+}

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:audio_session/audio_session.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -172,7 +173,8 @@ class SoundFileCache {
   static const loopSeconds = 30;
 
   Future<String> fileFor(SoundDef def) {
-    final fut = _inFlight.putIfAbsent(def.id, () => _generate(def));
+    final fut = _inFlight.putIfAbsent(def.id,
+        () => def.asset != null ? _materializeAsset(def) : _generate(def));
     // A failed generate must not poison the cache: evict it so the next tap
     // retries with a fresh render instead of replaying the same error.
     return fut.catchError((Object e) {
@@ -186,10 +188,30 @@ class SoundFileCache {
     _inFlight.remove(def.id);
     try {
       final dir = await directoryProvider();
-      final f = File('${dir.path}/loop_${def.id}_$loopSeconds.wav');
-      if (await f.exists()) await f.delete();
+      for (final name in [
+        'loop_${def.id}_$loopSeconds.wav',
+        'asset_${def.id}.ogg',
+      ]) {
+        final f = File('${dir.path}/$name');
+        if (await f.exists()) await f.delete();
+      }
     } catch (_) {}
     return fileFor(def);
+  }
+
+  /// Copies a bundled real recording to the support directory once so
+  /// just_audio can play it from a file path (same path as generated loops).
+  Future<String> _materializeAsset(SoundDef def) async {
+    final dir = await directoryProvider();
+    final path = '${dir.path}/asset_${def.id}.ogg';
+    final f = File(path);
+    // A truncated copy (app killed mid-write) must be re-copied.
+    if (await f.exists() && await f.length() > 10 * 1024) return path;
+    final data = await rootBundle.load(def.asset!);
+    await f.writeAsBytes(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+        flush: true);
+    return path;
   }
 
   Future<String> _generate(SoundDef def) async {
@@ -202,7 +224,7 @@ class SoundFileCache {
     // Heavy DSP off the UI isolate is unnecessary at this size (30 s stereo
     // renders in well under a second), but keep it async-friendly.
     final samples = renderSeamlessStereoLoop(
-      make: def.make,
+      make: def.make!,
       seconds: loopSeconds,
       seed: def.id.hashCode & 0x7fffffff,
     );

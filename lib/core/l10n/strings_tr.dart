@@ -88,6 +88,22 @@ class TrStrings extends EnStrings {
   String get soundCrickets => 'Gece Cırcır Böcekleri';
   @override
   String get soundFireplace => 'Şömine';
+  String get soundBees => 'Arılar';
+  String get soundCatPurr => 'Kedi mırlaması';
+  String get soundDawnBirds => 'Şafak kuşları';
+  String get soundForestMorning => 'Orman sabahı';
+  String get soundFrogsPond => 'Göl kurbağaları';
+  String get soundHelicopter => 'Helikopter';
+  String get soundLibrary => 'Kütüphane';
+  String get soundLoons => 'Dalgıç kuşları';
+  String get soundOwlNight => 'Gece baykuşu';
+  String get soundRainTent => 'Çadıra yağmur';
+  String get soundRiverFlow => 'Nehir akışı';
+  String get soundSeaWavesRocks => 'Kayalarda dalgalar';
+  String get soundSeagulls => 'Martılar';
+  String get soundTibetanBowl => 'Tibet kasesi';
+  String get soundWhale => 'Balina şarkısı';
+  String get soundWindTrees => 'Ağaçlarda rüzgar';
   @override
   String get soundFan => 'Vantilatör';
   @override
@@ -244,7 +260,8 @@ class TrStrings extends EnStrings {
   String get version => 'Sürüm';
   @override
   String get aboutBody =>
-      'Tüm sesler gerçek zamanlı olarak cihazında üretilir: akış yok, tamamen çevrimdışı. Karışımların ve ayarların cihazında kalır. Gösterilen reklamları Google AdMob sunar.';
+      'Ortam seslerini karıştır: gürültü renkleri cihazında gerçek zamanlı üretilir, ortam sahneleri ise uygulamayla gelen gerçek kayıtlardır. Yayın yok, tamamen çevrimdışı çalışır. Karışımların ve ayarların cihazında kalır. Gösterilen reklamlar Google AdMob tarafından sunulur.';
+  String get soundCredits => 'Ses kaynakları';
   @override
   String get resetApp => 'Uygulama verilerini sıfırla';
   @override
@@ -477,4 +494,51 @@ class TrStrings extends EnStrings {
     'curated_distant_storm' => 'Uzak Fırtına',
     _ => id,
   };
+  String get soundDrizzle => 'Çisenti';
+  String get soundMonsoonRain => 'Muson yağmuru';
+  String get soundPorchRain => 'Verandada yağmur';
+  String get soundRainGutter => 'Oluk yağmuru';
+  String get soundRollingThunder => 'Gürleyen gök gürültüsü';
+  String get soundApproachingStorm => 'Yaklaşan fırtına';
+  String get soundHeavyStorm => 'Şiddetli fırtına';
+  String get soundGentleSurf => 'Sakin dalgalar';
+  String get soundDeepSwell => 'Derin dalga';
+  String get soundStormySea => 'Fırtınalı deniz';
+  String get soundBabblingCreek => 'Şırıl şırıl dere';
+  String get soundSlowRiver => 'Yavaş nehir';
+  String get soundFountain => 'Fıskiye';
+  String get soundBreeze => 'Esinti';
+  String get soundStormWind => 'Fırtına rüzgarı';
+  String get soundCanyonWind => 'Kanyon rüzgarı';
+  String get soundWinterWind => 'Kış rüzgarı';
+  String get soundCracklingFire => 'Çıtırdayan ateş';
+  String get soundEmbers => 'Kor';
+  String get soundDeskFan => 'Masa vantilatörü';
+  String get soundCeilingFan => 'Tavan vantilatörü';
+  String get soundExhaustFan => 'Aspiratör';
+  String get soundRainAndThunder => 'Yağmur ve gök gürültüsü';
+  String get soundWindAndRain => 'Rüzgar ve yağmur';
+  String get soundOceanWind => 'Okyanus rüzgarı';
+  String get soundFireCrickets => 'Ateş ve cırcır böcekleri';
+  String get soundRainCrickets => 'Yağmur ve cırcır böcekleri';
+  String get soundStreamWind => 'Dere ve rüzgar';
+  String get soundThunderOcean => 'Okyanusta gök gürültüsü';
+  String get soundChimesBreeze => 'Esintide rüzgar çanları';
+  String get soundWaterfallRain => 'Şelale ve yağmur';
+  String get soundNightForest => 'Gece ormanı';
+  String get soundRainFan => 'Vantilatör ve yağmur';
+  String get soundTrainRain => 'Yağmurda tren';
+  String get soundShushRain => 'Şşş ve yağmur';
+  String get soundHeartbeatShush => 'Kalp atışı ve şşş';
+  String get soundBrownRain => 'Kahverengi gürültü ve yağmur';
+  String get soundPinkOcean => 'Pembe gürültü ve okyanus';
+  String get soundAirplaneRain => 'Yağmurda uçak';
+  String get soundCarRain => 'Yağmurda araba';
+  String get soundWhiteFan => 'Beyaz gürültü ve vantilatör';
+  String get soundBrownWind => 'Kahverengi gürültü ve rüzgar';
+  String get soundPinkRain => 'Pembe gürültü ve yağmur';
+  String get soundFireWind => 'Ateş ve rüzgar';
+  String get soundStreamCrickets => 'Dere ve cırcır böcekleri';
+  String get soundChimesRain => 'Yağmurda rüzgar çanları';
+  String get soundCaveWind => 'Mağara damlaları ve rüzgar';
 }

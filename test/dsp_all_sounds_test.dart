@@ -7,8 +7,9 @@ import 'package:sleep_sounds/core/audio/sound_catalog.dart';
 void main() {
   test('every catalog sound renders a valid 30s WAV', () {
     for (final def in kSoundCatalog) {
+      if (def.asset != null) continue;
       final samples = renderSeamlessStereoLoop(
-          make: def.make, seconds: 30, seed: def.id.hashCode & 0x7fffffff);
+          make: def.make!, seconds: 30, seed: def.id.hashCode & 0x7fffffff);
       normalize(samples);
       final bytes = buildWavBytes(samples);
       expect(samples.any((s) => s.isNaN || s.isInfinite), false,

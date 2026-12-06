@@ -10,7 +10,8 @@ void main() {
   group('generators', () {
     test('every catalog sound renders finite samples in range', () {
       for (final def in kSoundCatalog) {
-        final gen = def.make();
+        if (def.asset != null) continue;
+        final gen = def.make!();
         final out = List<double>.filled(44100, 0);
         gen.render(out, 44100, Random(7));
         var peak = 0.0;
@@ -156,9 +157,16 @@ test('shush generator: bounded, rhythmic, quieter between swells', () {
 test('baby sounds exist in the catalog and are constructible', () {
   final baby = kSoundCatalog.where((d) => d.category == SoundCategory.baby);
   expect(baby.map((d) => d.id),
-      ['baby_shush', 'baby_womb', 'baby_pink', 'baby_fan']);
+      [
+        'baby_shush',
+        'baby_womb',
+        'baby_pink',
+        'baby_fan',
+        'shush_rain',
+        'heartbeat_shush',
+      ]);
   for (final d in baby) {
-    final g = d.make();
+    final g = d.make!();
     final out = List<double>.filled(2048, 0.0);
     g.render(out, out.length, Random(7));
     expect(out.every((s) => s.abs() <= 1.0), isTrue, reason: d.id);

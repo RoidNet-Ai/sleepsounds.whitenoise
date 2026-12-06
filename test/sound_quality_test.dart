@@ -14,8 +14,9 @@ void main() {
     final rows = <String>[];
     final failures = <String>[];
     for (final def in kSoundCatalog) {
+      if (def.asset != null) continue;
       final s = renderSeamlessStereoLoop(
-        make: def.make,
+        make: def.make!,
         seconds: 30,
         seed: def.id.hashCode & 0x7fffffff,
       );

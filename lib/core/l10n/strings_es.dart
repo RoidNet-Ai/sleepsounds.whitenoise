@@ -88,6 +88,22 @@ class EsStrings extends EnStrings {
   String get soundCrickets => 'Grillos nocturnos';
   @override
   String get soundFireplace => 'Chimenea';
+  String get soundBees => 'Abejas';
+  String get soundCatPurr => 'Ronroneo de gato';
+  String get soundDawnBirds => 'Aves del amanecer';
+  String get soundForestMorning => 'Mañana en el bosque';
+  String get soundFrogsPond => 'Ranas de estanque';
+  String get soundHelicopter => 'Helicóptero';
+  String get soundLibrary => 'Biblioteca';
+  String get soundLoons => 'Colimbos';
+  String get soundOwlNight => 'Búho nocturno';
+  String get soundRainTent => 'Lluvia sobre tienda';
+  String get soundRiverFlow => 'Flujo del río';
+  String get soundSeaWavesRocks => 'Olas en rocas';
+  String get soundSeagulls => 'Gaviotas';
+  String get soundTibetanBowl => 'Cuenco tibetano';
+  String get soundWhale => 'Canto de ballena';
+  String get soundWindTrees => 'Viento en árboles';
   @override
   String get soundFan => 'Ventilador';
   @override
@@ -246,7 +262,8 @@ class EsStrings extends EnStrings {
   String get version => 'Versión';
   @override
   String get aboutBody =>
-      'Todos los sonidos se generan en tu dispositivo en tiempo real: sin streaming y sin conexión. Tus mezclas y ajustes se quedan en tu dispositivo. Los anuncios que se muestran los sirve Google AdMob.';
+      'Mezcla sonidos ambientales: los colores de ruido se generan en tu dispositivo en tiempo real y las escenas ambientales son grabaciones reales incluidas. Sin streaming, totalmente sin conexión. Tus mezclas y ajustes permanecen en tu dispositivo. Los anuncios mostrados los sirve Google AdMob.';
+  String get soundCredits => 'Créditos de sonido';
   @override
   String get resetApp => 'Borrar datos de la app';
   @override
@@ -484,4 +501,51 @@ class EsStrings extends EnStrings {
     'curated_distant_storm' => 'Tormenta lejana',
     _ => id,
   };
+  String get soundDrizzle => 'Llovizna';
+  String get soundMonsoonRain => 'Lluvia monzónica';
+  String get soundPorchRain => 'Lluvia en el porche';
+  String get soundRainGutter => 'Lluvia en el canalón';
+  String get soundRollingThunder => 'Trueno rodante';
+  String get soundApproachingStorm => 'Tormenta cercana';
+  String get soundHeavyStorm => 'Tormenta fuerte';
+  String get soundGentleSurf => 'Oleaje suave';
+  String get soundDeepSwell => 'Marejada profunda';
+  String get soundStormySea => 'Mar tormentoso';
+  String get soundBabblingCreek => 'Arroyo murmurante';
+  String get soundSlowRiver => 'Río lento';
+  String get soundFountain => 'Fuente';
+  String get soundBreeze => 'Brisa';
+  String get soundStormWind => 'Viento de tormenta';
+  String get soundCanyonWind => 'Viento del cañón';
+  String get soundWinterWind => 'Viento invernal';
+  String get soundCracklingFire => 'Fuego crepitante';
+  String get soundEmbers => 'Brasas';
+  String get soundDeskFan => 'Ventilador de mesa';
+  String get soundCeilingFan => 'Ventilador de techo';
+  String get soundExhaustFan => 'Extractor';
+  String get soundRainAndThunder => 'Lluvia y truenos';
+  String get soundWindAndRain => 'Viento y lluvia';
+  String get soundOceanWind => 'Viento del océano';
+  String get soundFireCrickets => 'Fuego y grillos';
+  String get soundRainCrickets => 'Lluvia y grillos';
+  String get soundStreamWind => 'Arroyo y viento';
+  String get soundThunderOcean => 'Truenos sobre el mar';
+  String get soundChimesBreeze => 'Campanas en la brisa';
+  String get soundWaterfallRain => 'Cascada y lluvia';
+  String get soundNightForest => 'Bosque nocturno';
+  String get soundRainFan => 'Lluvia con ventilador';
+  String get soundTrainRain => 'Tren bajo la lluvia';
+  String get soundShushRain => 'Shhh y lluvia';
+  String get soundHeartbeatShush => 'Latido y shhh';
+  String get soundBrownRain => 'Ruido marrón y lluvia';
+  String get soundPinkOcean => 'Ruido rosa y mar';
+  String get soundAirplaneRain => 'Avión bajo la lluvia';
+  String get soundCarRain => 'Coche bajo la lluvia';
+  String get soundWhiteFan => 'Ruido blanco y ventilador';
+  String get soundBrownWind => 'Ruido marrón y viento';
+  String get soundPinkRain => 'Ruido rosa y lluvia';
+  String get soundFireWind => 'Fuego y viento';
+  String get soundStreamCrickets => 'Arroyo y grillos';
+  String get soundChimesRain => 'Campanas bajo la lluvia';
+  String get soundCaveWind => 'Gotas de cueva y viento';
 }
