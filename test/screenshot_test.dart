@@ -31,6 +31,10 @@ Future<void> _loadFonts() async {
   final almarai = await File('test/fonts/Almarai-Regular.ttf').readAsBytes();
   final almaraiLoader = FontLoader('Almarai')
     ..addFont(Future.value(ByteData.sublistView(almarai)));
+  for (final w in ['Bold', 'ExtraBold']) {
+    final f = await File('assets/fonts/Almarai-$w.ttf').readAsBytes();
+    almaraiLoader.addFont(Future.value(ByteData.sublistView(f)));
+  }
   await almaraiLoader.load();
 }
 
