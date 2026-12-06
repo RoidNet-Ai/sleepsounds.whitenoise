@@ -156,9 +156,23 @@ void main() {
       expect(c2.read(mixerProvider).playing, isFalse);
     });
 
-    test('failed prepare rolls back, records the error, and a retry works',
+    test('transient prepare failure self-heals silently on the retry',
         () async {
-      final backend = _FlakyBackend();
+      final backend = _FlakyBackend(); // fails once, then works
+      final c = await _container({}, backend);
+      final mixer = c.read(mixerProvider.notifier);
+
+      await mixer.addSound('rain', volume: 0.7);
+      final st = c.read(mixerProvider);
+      expect(st.volumes['rain'], 0.7);
+      expect(st.playing, isTrue);
+      expect(st.errorSeq, 0); // no user-facing error
+      expect(backend.played['rain'], 0.7);
+    });
+
+    test('persistent prepare failure rolls back, records the error, and a retry works',
+        () async {
+      final backend = _FlakyBackend(failures: 2); // attempt + self-heal retry
       final c = await _container({}, backend);
       final mixer = c.read(mixerProvider.notifier);
 
@@ -180,7 +194,8 @@ void main() {
 }
 
 class _FlakyBackend extends FakeBackend {
-  int failures = 1;
+  _FlakyBackend({this.failures = 1});
+  int failures;
 
   @override
   Future<void> play(

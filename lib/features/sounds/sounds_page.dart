@@ -60,9 +60,18 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
     // Surface a sound that failed to prepare (e.g. storage full).
     ref.listen<MixerState>(mixerProvider, (prev, next) {
       if (next.errorSeq != (prev?.errorSeq ?? 0) && next.failedId != null) {
+        // Diagnostic detail stays visible while the field failure from the
+        // release build is being pinned down (pre-launch; single tester).
+        final detail = next.lastError;
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(s.soundLoadError)));
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                detail == null ? s.soundLoadError : '${s.soundLoadError}\n$detail',
+              ),
+            ),
+          );
       }
     });
 

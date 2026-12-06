@@ -5,9 +5,11 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:audio_session/audio_session.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../firebase/firebase_service.dart';
 import '../l10n/strings.dart';
 import '../config/iap_config.dart';
 import '../pro/pro_store.dart';
@@ -170,14 +172,33 @@ class SoundFileCache {
   static const loopSeconds = 30;
 
   Future<String> fileFor(SoundDef def) {
-    return _inFlight.putIfAbsent(def.id, () => _generate(def));
+    final fut = _inFlight.putIfAbsent(def.id, () => _generate(def));
+    // A failed generate must not poison the cache: evict it so the next tap
+    // retries with a fresh render instead of replaying the same error.
+    return fut.catchError((Object e) {
+      if (identical(_inFlight[def.id], fut)) _inFlight.remove(def.id);
+      throw e;
+    });
+  }
+
+  /// Drops any cached/generated file for [def] and renders it from scratch.
+  Future<String> regenerate(SoundDef def) async {
+    _inFlight.remove(def.id);
+    try {
+      final dir = await directoryProvider();
+      final f = File('${dir.path}/loop_${def.id}_$loopSeconds.wav');
+      if (await f.exists()) await f.delete();
+    } catch (_) {}
+    return fileFor(def);
   }
 
   Future<String> _generate(SoundDef def) async {
     final dir = await directoryProvider();
     final path = '${dir.path}/loop_${def.id}_$loopSeconds.wav';
     final f = File(path);
-    if (await f.exists()) return path;
+    // Reuse only a sane file: a truncated or corrupt cache (app killed
+    // mid-write, failed update) must be regenerated, not replayed forever.
+    if (await f.exists() && await _isSaneWav(f)) return path;
     // Heavy DSP off the UI isolate is unnecessary at this size (30 s stereo
     // renders in well under a second), but keep it async-friendly.
     final samples = renderSeamlessStereoLoop(
@@ -188,6 +209,22 @@ class SoundFileCache {
     normalize(samples);
     await writeWavFile(path, samples);
     return path;
+  }
+
+  static Future<bool> _isSaneWav(File f) async {
+    try {
+      // Header plus at least one second of stereo 16-bit audio.
+      if (await f.length() < 44 + 44100 * 2 * 2) return false;
+      final raf = await f.open();
+      try {
+        final head = await raf.read(4);
+        return String.fromCharCodes(head) == 'RIFF';
+      } finally {
+        await raf.close();
+      }
+    } catch (_) {
+      return false;
+    }
   }
 
   void invalidateForTests() => _inFlight.clear();
@@ -287,31 +324,68 @@ class MixerController extends Notifier<MixerState> {
     );
     await _persistLastMix();
     try {
-      final path = await _cache.fileFor(def);
-      if (!state.volumes.containsKey(soundId)) return; // removed meanwhile
-      final title = def.nameOf(ref.read(stringsProvider));
-      await _backend.play(soundId, path, volume, title);
-      _sessionStart ??= DateTime.now();
-      _startListen();
-      state = state.copyWith(
-        preparing: {...state.preparing}..remove(soundId),
-        playing: true,
-      );
+      await _prepareAndPlay(soundId, def, volume);
     } catch (e, st) {
-      // Roll back a sound that failed to prepare and flag it to the UI.
-      // Keep the real error visible in logs: the old empty catch made field
-      // failures (e.g. environments with no audio output) undiagnosable.
-      debugPrint('Sound prepare failed for $soundId: $e\n$st');
-      final v = {...state.volumes}..remove(soundId);
-      state = state.copyWith(
-        volumes: v,
-        preparing: {...state.preparing}..remove(soundId),
-        failedId: () => soundId,
-        errorSeq: state.errorSeq + 1,
-        lastError: () => '$e',
-      );
-      await _persistLastMix();
+      // One self-healing retry: drop the cached loop file and the player and
+      // start from scratch. Covers a corrupt cached WAV and a player left
+      // unusable by an earlier failed prepare.
+      _logPrepareError(e, st, soundId, 'first attempt');
+      try {
+        await _cache.regenerate(def);
+        await _backend.stop(soundId);
+        await _prepareAndPlay(soundId, def, volume);
+      } catch (e2, st2) {
+        // Roll back a sound that failed to prepare and flag it to the UI.
+        // Keep the real error visible in logs and Crashlytics: the old empty
+        // catch made field failures undiagnosable.
+        debugPrint('Sound prepare failed for $soundId: $e2\n$st2');
+        _logPrepareError(e2, st2, soundId, 'retry');
+        final v = {...state.volumes}..remove(soundId);
+        state = state.copyWith(
+          volumes: v,
+          preparing: {...state.preparing}..remove(soundId),
+          failedId: () => soundId,
+          errorSeq: state.errorSeq + 1,
+          lastError: () => '$e2',
+        );
+        await _persistLastMix();
+      }
     }
+  }
+
+  Future<void> _prepareAndPlay(String soundId, SoundDef def, double volume) async {
+    final path = await _cache.fileFor(def);
+    if (!state.volumes.containsKey(soundId)) return; // removed meanwhile
+    final title = def.nameOf(ref.read(stringsProvider));
+    await _backend.play(soundId, path, volume, title);
+    _sessionStart ??= DateTime.now();
+    _startListen();
+    state = state.copyWith(
+      preparing: {...state.preparing}..remove(soundId),
+      playing: true,
+    );
+  }
+
+  static void _logPrepareError(
+    Object e,
+    StackTrace st,
+    String soundId,
+    String phase,
+  ) {
+    final msg = '$e';
+    FirebaseService.log('sound_prepare_failed', {
+      'sound': soundId,
+      'phase': phase,
+      'error': msg.length > 100 ? msg.substring(0, 100) : msg,
+    });
+    if (!FirebaseService.ready) return;
+    try {
+      FirebaseCrashlytics.instance.recordError(
+        e,
+        st,
+        reason: 'sound prepare $soundId ($phase)',
+      );
+    } catch (_) {}
   }
 
   Future<void> removeSound(String soundId) async {

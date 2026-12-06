@@ -132,8 +132,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 150));
     }
     expect(
-        find.text('This sound could not be prepared. Please try again.'),
+        find.textContaining('This sound could not be prepared'),
         findsOneWidget);
+    // The snackbar carries the underlying error while the release-build field
+    // failure is being diagnosed (pre-launch).
+    expect(find.textContaining('prepare failed'), findsOneWidget);
   });
 }
 
