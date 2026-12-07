@@ -78,6 +78,10 @@ class MixerState {
 /// Low-level audio backend so widget/unit tests can run without platform
 /// audio channels.
 abstract class AudioBackend {
+  /// True when at least one live player exists. After an app restart the
+  /// restored mix has volumes but no players, and resume would be silent.
+  bool get hasActivePlayers;
+
   Future<void> play(
     String soundId,
     String filePath,
@@ -96,6 +100,9 @@ abstract class AudioBackend {
 /// keeps playback alive with the screen off.
 class JustAudioBackend extends AudioBackend {
   final Map<String, AudioPlayer> _players = {};
+
+  @override
+  bool get hasActivePlayers => _players.isNotEmpty;
 
   @override
   Future<void> play(
@@ -434,9 +441,20 @@ class MixerController extends Notifier<MixerState> {
       _flushListen();
       state = state.copyWith(playing: false);
     } else if (state.volumes.isNotEmpty) {
-      await _backend.resumeAll();
-      _startListen();
-      state = state.copyWith(playing: true);
+      if (_backend.hasActivePlayers) {
+        await _backend.resumeAll();
+        _startListen();
+        state = state.copyWith(playing: true);
+      } else {
+        // The mix was restored from the last session but its players died
+        // with the app: resuming would start nothing (silent play button).
+        // Rebuild the mix; cached loop files make this fast.
+        final mix = Map<String, double>.from(state.volumes);
+        await stopAll();
+        for (final e in mix.entries) {
+          await addSound(e.key, volume: e.value);
+        }
+      }
     } else {
       // Nothing selected: the big play button starts a sensible default
       // (White Noise) instead of doing nothing.

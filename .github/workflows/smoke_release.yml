@@ -66,9 +66,11 @@ jobs:
             adb shell pidof com.roidnet.sleepsounds.whitenoise || { echo "APP NOT RUNNING after launch"; adb shell logcat -d | grep -iE 'FATAL|AndroidRuntime' | tail -30; exit 1; }
             adb shell dumpsys window | grep -iE 'mCurrentFocus|mFocusedApp' || true
             adb shell screencap -p /sdcard/smoke1.png
-            adb shell input tap 720 553
+            adb shell input tap 1325 161
+            sleep 4
+            adb shell input tap 720 357
             sleep 15
-            adb shell dumpsys media_session | grep -q 'state=3' || adb shell input tap 720 553
+            adb shell dumpsys media_session | grep -q 'state=3' || adb shell input tap 720 357
             sleep 3
             adb shell screencap -p /sdcard/smoke2.png
             adb pull /sdcard/smoke1.png smoke1.png

@@ -9,6 +9,8 @@ import 'test_overrides.dart';
 
 /// Backend stub: records calls, touches no platform channels.
 class FakeBackend extends AudioBackend {
+  @override
+  bool get hasActivePlayers => played.isNotEmpty;
   final Map<String, double> played = {};
   final List<String> stopped = [];
   bool paused = false;
@@ -85,6 +87,20 @@ void main() {
       expect(c.read(mixerProvider).volumes.containsKey('rain'), isTrue);
       expect(backend.played['rain'], isNotNull);
       expect(c.read(mixerProvider).errorSeq, 0);
+    });
+
+    test('restored mix: playPause rebuilds players instead of silent resume',
+        () async {
+      // Regression (7 Dec field failure): after an app restart the mix is
+      // restored as volumes but the players are gone; resuming played
+      // nothing and the big play button felt dead.
+      final backend = FakeBackend();
+      final c = await _container({'lastMixVolumes': '{"ocean":0.5}'}, backend);
+      expect(c.read(mixerProvider).volumes, {'ocean': 0.5});
+      expect(backend.played, isEmpty);
+      await c.read(mixerProvider.notifier).playPause();
+      expect(backend.played.keys, contains('ocean'));
+      expect(c.read(mixerProvider).playing, isTrue);
     });
 
     test('playPause with nothing selected starts the default sound', () async {
