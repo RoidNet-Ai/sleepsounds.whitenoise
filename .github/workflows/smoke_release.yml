@@ -41,7 +41,7 @@ jobs:
             echo "Package: $PKG"
             adb install -r apk/*.apk
             adb shell logcat -c
-            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+            adb shell monkey -p "$PKG" 1
             sleep 20
             adb shell pidof "$PKG" || { echo "APP NOT RUNNING after launch"; adb shell logcat -d | grep -iE 'FATAL|AndroidRuntime' | tail -30; exit 1; }
             adb shell monkey -p "$PKG" --pct-touch 80 --pct-motion 20 200
