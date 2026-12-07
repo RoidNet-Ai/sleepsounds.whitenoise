@@ -37,7 +37,7 @@ jobs:
           arch: x86_64
           profile: Nexus 6
           script: |
-            PKG=$(aapt dump badging apk/*.apk | head -1 | sed "s/.*name='\([^']*\)'.*/\1/")
+            PKG=com.roidnet.sleepsounds.whitenoise
             echo "Package: $PKG"
             adb install -r apk/*.apk
             adb shell logcat -c
