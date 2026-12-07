@@ -626,7 +626,7 @@ final List<SoundDef> kSoundCatalog = [
     id: 'storm_wind',
     category: SoundCategory.nature,
     icon: Icons.air,
-    make: () => WindGenerator(baseHz: 180, rangeHz: 900, gustHz: 0.05, level: 2.0),
+    make: () => WindGenerator(baseHz: 180, rangeHz: 900, gustHz: 0.05, level: 1.5),
     nameOf: (s) => s.soundStormWind,
     color: const Color(0xFF90A4AE),
   ),

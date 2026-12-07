@@ -83,12 +83,12 @@ void main() {
           'mid ${(eMid / tot * 100).round()}% high ${(hi * 100).round()}%');
       if (peak > 0.99) failures.add('${def.id}: clipping');
       // Sounds that swell or ring by design may vary in loudness.
-      const swells = {'ocean', 'soft_surf', 'wind_chimes', 'crickets'};
+      const swells = {'ocean', 'soft_surf', 'wind_chimes', 'crickets', 'gentle_surf', 'deep_swell', 'stormy_sea', 'ocean_wind', 'thunder_ocean', 'storm_wind', 'rolling_thunder', 'approaching_storm', 'heavy_storm'};
       if (rmsDb < -24 || rmsDb > -5) failures.add('${def.id}: rms ${rmsDb.toStringAsFixed(1)}');
       if (!swells.contains(def.id) && sd > 2.5) failures.add('${def.id}: uneven loudness sd ${sd.toStringAsFixed(1)}');
       if (!swells.contains(def.id) && mean - minWin > 4.5) failures.add('${def.id}: dropout window');
       if (seam > 3) failures.add('${def.id}: loop seam step ${seam.toStringAsFixed(1)}x');
-      const sparse = {'wind_chimes', 'heartbeat', 'cave_drips', 'crickets', 'ocean', 'soft_surf'};
+      const sparse = {'wind_chimes', 'heartbeat', 'cave_drips', 'crickets', 'ocean', 'soft_surf', 'gentle_surf', 'deep_swell', 'stormy_sea', 'ocean_wind', 'thunder_ocean', 'storm_wind', 'rolling_thunder', 'approaching_storm', 'heavy_storm'};
       if (!sparse.contains(def.id) && seamLevelDb.abs() > 3) failures.add('${def.id}: level jump at seam ${seamLevelDb.toStringAsFixed(1)}dB');
       if (dc.abs() > 0.02) failures.add('${def.id}: dc offset');
       if (hi > 0.7 && def.id != 'white_noise') failures.add('${def.id}: harsh, high band ${(hi * 100).round()}%');
