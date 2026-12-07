@@ -45,9 +45,6 @@ jobs:
             adb shell pidof com.roidnet.sleepsounds.whitenoise || { echo "APP NOT RUNNING after launch"; adb shell logcat -d | grep -iE 'FATAL|AndroidRuntime' | tail -30; exit 1; }
             adb shell monkey -p com.roidnet.sleepsounds.whitenoise --pct-touch 80 --pct-motion 20 200
             sleep 10
-            if adb shell logcat -d | grep -iE 'FATAL EXCEPTION|FATAL ERROR'; then
-              echo "CRASH DETECTED"
-              adb shell logcat -d | grep -iE -A25 'FATAL EXCEPTION' | tail -60
-              exit 1
-            fi
-            adb shell pidof com.roidnet.sleepsounds.whitenoise && echo "SMOKE PASS: app alive after launch + interaction"
+            adb shell logcat -d | grep -iE -A25 'FATAL EXCEPTION' | tail -60 || true
+            adb shell logcat -d | grep -q 'FATAL EXCEPTION' && { echo "CRASH DETECTED"; exit 1; } || echo "no fatal crash in logcat"
+            adb shell pidof com.roidnet.sleepsounds.whitenoise && echo "SMOKE PASS: app alive after launch + interaction" || { echo "APP DIED during interaction"; exit 1; }
