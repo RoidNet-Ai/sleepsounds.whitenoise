@@ -1,0 +1,54 @@
+name: Release smoke test (emulator)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Build number to smoke test (release tag suffix)'
+        required: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download release APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=$(gh release list --repo ${{ github.repository }} --limit 50 --json tagName --jq '.[].tagName' | grep -E "\-${{ github.event.inputs.version_code }}$" | head -1)
+          test -n "$TAG" || { echo "no release tag for build ${{ github.event.inputs.version_code }}"; exit 1; }
+          echo "Using release tag $TAG"
+          gh release download "$TAG" --repo ${{ github.repository }} --pattern "*.apk" --dir apk
+          ls -la apk/
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Boot emulator, install, launch, watch for crash
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          arch: x86_64
+          profile: Nexus 6
+          script: |
+            PKG=$(aapt dump badging apk/*.apk | head -1 | sed "s/.*name='\([^']*\)'.*/\1/")
+            echo "Package: $PKG"
+            adb install -r apk/*.apk
+            adb shell logcat -c
+            adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1
+            sleep 20
+            adb shell pidof "$PKG" || { echo "APP NOT RUNNING after launch"; adb shell logcat -d | grep -iE 'FATAL|AndroidRuntime' | tail -30; exit 1; }
+            adb shell monkey -p "$PKG" --pct-touch 80 --pct-motion 20 200
+            sleep 10
+            if adb shell logcat -d | grep -iE 'FATAL EXCEPTION|FATAL ERROR'; then
+              echo "CRASH DETECTED"
+              adb shell logcat -d | grep -iE -A25 'FATAL EXCEPTION' | tail -60
+              exit 1
+            fi
+            adb shell pidof "$PKG" && echo "SMOKE PASS: app alive after launch + interaction"

@@ -46,3 +46,8 @@
 -dontwarn com.ryanheise.just_audio.**
 -keep class com.ryanheise.audio_session.** { *; }
 -dontwarn com.ryanheise.audio_session.**
+
+# audio_service background playback (AudioService + MediaButtonReceiver are
+# manifest-declared and bound by reflection; stripped by R8 without this)
+-keep class com.ryanheise.** { *; }
+-dontwarn com.ryanheise.**
