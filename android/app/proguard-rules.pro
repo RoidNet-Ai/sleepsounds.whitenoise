@@ -51,3 +51,12 @@
 # manifest-declared and bound by reflection; stripped by R8 without this)
 -keep class com.ryanheise.** { *; }
 -dontwarn com.ryanheise.**
+
+# WorkManager + Room: WorkDatabase_Impl is instantiated via reflection
+# (Class.forName); stripped/renamed by R8 without these. AdMob SDK pulls in
+# androidx.work, so this affects every app with google_mobile_ads.
+-keep class androidx.work.** { *; }
+-keep class * extends androidx.room.RoomDatabase { <init>(); }
+-keepclasseswithmembernames class * { @androidx.room.* <methods>; }
+-dontwarn androidx.work.**
+-dontwarn androidx.room.**
