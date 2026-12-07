@@ -126,7 +126,7 @@ void main() {
     var st = c.read(proProvider);
     expect(st.gated, isTrue);
     expect(st.soundUnlocked('rain'), isTrue);
-    expect(st.soundUnlocked('thunderstorm'), isFalse);
+    expect(st.soundUnlocked('heavy_storm'), isFalse);
     await c.read(proProvider.notifier).loadOffers();
     expect(c.read(proProvider).offers.length, 4);
     expect(c.read(proProvider.notifier).welcomeAvailable, isTrue);
@@ -150,7 +150,7 @@ void main() {
     expect(st.gated, isFalse);
     expect(st.soundUnlocked('thunderstorm'), isTrue);
     expect(IAPConfig.freeSoundIds.contains('rain'), isTrue);
-    expect(IAPConfig.freeSoundIds.length, 8);
+    expect(IAPConfig.freeSoundIds.length, 51);
   });
 
   for (final lang in ['en', 'ar']) {

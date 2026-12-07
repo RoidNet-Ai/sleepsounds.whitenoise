@@ -76,7 +76,8 @@ class _NightPainter extends CustomPainter {
     }
 
     // Crescent moon, upper right.
-    final moonCenter = Offset(w * 0.82, h * 0.14);
+    // Below the app-bar zone so the page title never overlaps the moon.
+    final moonCenter = Offset(w * 0.82, h * 0.24);
     final moonR = w * 0.09;
     final moon = Paint()..color = AppColors.moonGold;
     canvas.drawCircle(moonCenter, moonR, moon);

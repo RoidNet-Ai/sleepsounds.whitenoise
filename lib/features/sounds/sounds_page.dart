@@ -99,7 +99,12 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: Text(s.soundsTitle),
+        title: Text(
+          s.soundsTitle,
+          style: const TextStyle(
+            shadows: [Shadow(blurRadius: 8, color: Colors.black54)],
+          ),
+        ),
         actions: [
           IconButton(
             tooltip: s.nightClock,

@@ -43,14 +43,64 @@ class IAPConfig {
   static const String defaultSoundId = 'white_noise';
 
   static const Set<String> freeSoundIds = {
+    // Noise colors
     'white_noise',
     'pink_noise',
     'brown_noise',
+    'green_noise',
+    'space_hum',
+    // Water
     'rain',
+    'heavy_rain',
+    'thunderstorm',
     'ocean',
     'stream',
+    'waterfall',
+    'rain_leaves',
+    'distant_thunder',
+    'brook',
+    'drizzle',
+    'fountain',
+    'rolling_thunder',
+    // Nature
     'wind',
+    'crickets',
+    'fireplace',
+    'wind_chimes',
+    'snow_wind',
+    'campfire',
+    'dawn_birds',
+    'forest_morning',
+    'breeze',
+    'night_forest',
+    'frogs_pond',
+    'owl_night',
+    'wind_trees',
+    // Home
     'fan',
+    'air_conditioner',
+    'hair_dryer',
+    'washing_machine',
+    'heartbeat',
+    'cat_purr',
+    'shower',
+    'tibetan_bowl',
+    'desk_fan',
+    'library',
+    // Travel
+    'airplane',
+    'car_ride',
+    'train',
+    // Baby
+    'baby_shush',
+    'baby_womb',
+    'baby_pink',
+    'baby_fan',
+    // Extras
+    'underwater',
+    'cave_drips',
+    'rain_tent',
+    'whale',
   };
 
   /// Minimum play time (seconds) that counts as a first sleep session.
