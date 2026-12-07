@@ -1,7 +1,7 @@
 name: sleep_sounds
 description: "Sleep Sounds: White Noise & Rain - procedurally generated, fully offline sleep sounds, mixes and a sleep timer with fade-out."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.14.0
