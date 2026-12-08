@@ -20,6 +20,7 @@ import '../../core/stats/sleep_stats.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
+import '../../core/widgets/roidnet_settings_section.dart';
 class SettingsPage extends ConsumerWidget {
   static int _versionTaps = 0;
 
@@ -547,7 +548,9 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
             ),
-          ],
+          const SizedBox(height: 12),
+          RoidnetSettingsSection(skip: {'apps', 'feedback', 'privacy', 'share', 'terms'}),
+        ],
         ),
       ),
     );
