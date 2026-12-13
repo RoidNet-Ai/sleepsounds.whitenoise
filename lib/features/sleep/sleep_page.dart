@@ -37,7 +37,7 @@ class _SleepPageState extends State<SleepPage> {
           Text(
             t(
               'Plan enough sleep first. A 90-minute cycle is only an approximation.',
-              'خطط لنوم كاف أولا. دورة ٩٠ دقيقة مجرد تقريب.',
+              'خطط لنوم كاف أولا. دورة 90 دقيقة مجرد تقريب.',
             ),
             style: Theme.of(context).textTheme.titleMedium,
           ),
@@ -133,7 +133,7 @@ class _SleepPageState extends State<SleepPage> {
           Text(
             t(
               'Times wrap to the previous or next day. This does not set an alarm. The default 15 minutes to fall asleep is an editable planning assumption, not a medical rule. Adult suggestions show up to 9 hours; CDC says 7 or more for ages 18-60.',
-              'قد تقع الأوقات في اليوم السابق أو التالي. لا يضبط هذا منبها. الدقائق الـ١٥ الافتراضية حتى النوم افتراض تخطيطي قابل للتعديل وليس قاعدة طبية. اقتراحات البالغين حتى ٩ ساعات؛ توصي CDC بسبع ساعات أو أكثر لعمر ١٨-٦٠.',
+              'قد تقع الأوقات في اليوم السابق أو التالي. لا يضبط هذا منبها. الدقائق الـ15 الافتراضية حتى النوم افتراض تخطيطي قابل للتعديل وليس قاعدة طبية. اقتراحات البالغين حتى 9 ساعات؛ توصي CDC بسبع ساعات أو أكثر لعمر 18-60.',
             ),
           ),
           const Divider(height: 32),
@@ -142,15 +142,15 @@ class _SleepPageState extends State<SleepPage> {
             style: Theme.of(context).textTheme.titleLarge,
           ),
           for (final row in [
-            ('٠-٣ months', '٠-٣ أشهر', '١٤-١٧'),
-            ('٤-١٢ months', '٤-١٢ شهرا', '١٢-١٦'),
-            ('١-٢ years', '١-٢ سنة', '١١-١٤'),
-            ('٣-٥ years', '٣-٥ سنوات', '١٠-١٣'),
-            ('٦-١٢ years', '٦-١٢ سنة', '٩-١٢'),
-            ('١٣-١٧ years', '١٣-١٧ سنة', '٨-١٠'),
-            ('١٨-٦٠ years', '١٨-٦٠ سنة', '٧+'),
-            ('٦١-٦٤ years', '٦١-٦٤ سنة', '٧-٩'),
-            ('٦٥+ years', '٦٥+ سنة', '٧-٨'),
+            ('0-3 months', '0-3 أشهر', '14-17'),
+            ('4-12 months', '4-12 شهرا', '12-16'),
+            ('1-2 years', '1-2 سنة', '11-14'),
+            ('3-5 years', '3-5 سنوات', '10-13'),
+            ('6-12 years', '6-12 سنة', '9-12'),
+            ('13-17 years', '13-17 سنة', '8-10'),
+            ('18-60 years', '18-60 سنة', '7+'),
+            ('61-64 years', '61-64 سنة', '7-9'),
+            ('65+ years', '65+ سنة', '7-8'),
           ])
             ListTile(
               dense: true,
@@ -160,7 +160,7 @@ class _SleepPageState extends State<SleepPage> {
           Text(
             t(
               'Infant, toddler and preschool totals include naps (4 months to 5 years). This cycle planner is not for infants. Sleep cycles vary, and a calculated time does not guarantee waking refreshed. Talk to a healthcare provider about ongoing sleep problems.',
-              'تشمل مجاميع الرضع والصغار وما قبل المدرسة القيلولة (٤ أشهر إلى ٥ سنوات). مخطط الدورات ليس للرضع. تختلف الدورات ولا يضمن الوقت المحسوب الاستيقاظ بنشاط. استشر مقدم رعاية صحية لمشاكل النوم المستمرة.',
+              'تشمل مجاميع الرضع والصغار وما قبل المدرسة القيلولة (4 أشهر إلى 5 سنوات). مخطط الدورات ليس للرضع. تختلف الدورات ولا يضمن الوقت المحسوب الاستيقاظ بنشاط. استشر مقدم رعاية صحية لمشاكل النوم المستمرة.',
             ),
           ),
           const SizedBox(height: 12),
