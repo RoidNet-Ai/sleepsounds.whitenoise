@@ -1151,7 +1151,7 @@ class ArStrings extends Strings {
   String get proTagline => 'كل الأصوات والأدوات جاهزة لليلتك';
   @override
   String get proBenefitSounds =>
-      'كل الأصوات الـ39 ومنها المطر والعاصفة والقطار';
+      'كل الأصوات الـ٣٩ ومنها المطر والعاصفة والقطار';
   @override
   String get proBenefitMixer => 'امزج الأصوات';
   String get notifChannelBedtime => 'تذكير وقت النوم';
@@ -1311,7 +1311,7 @@ class ArStrings extends Strings {
   String get reasonTimer => 'مؤقت النوم ضمن برو.';
   @override
   String get reasonSession =>
-      'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ39 والخلطات ومؤقت النوم.';
+      'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ٣٩ والخلطات ومؤقت النوم.';
   @override
   String get offerTitle => 'عرض ترحيب، مرة واحدة';
   @override
