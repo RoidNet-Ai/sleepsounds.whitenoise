@@ -4,7 +4,7 @@ on: workflow_dispatch
 
 # One run per ref; a newer push cancels the older in-flight run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.actor }}
   cancel-in-progress: true
 
 jobs:
