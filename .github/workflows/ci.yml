@@ -1,10 +1,16 @@
 name: CI (analyze, test, debug-signed build)
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: Which lane is running this build (keeps two pushers from cancelling each other)
+        required: false
+        default: default
 
 # One run per ref; a newer push cancels the older in-flight run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.actor }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.lane || github.actor }}
   cancel-in-progress: true
 
 jobs:
