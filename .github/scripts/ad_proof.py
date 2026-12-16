@@ -190,6 +190,9 @@ def main():
             failures.append("rewarded-unlock-not-visible")
     # Play a free sound; media session must report playing.
     tap_text("White Noise", timeout=30, contains=True)
+    # First play asks notification permission (media notification).
+    tap_text("Allow", timeout=10, required=False)
+    time.sleep(3)
     time.sleep(6)
     shot("proof10_playing_banner")
     media = adb("shell", "dumpsys", "media_session").stdout
