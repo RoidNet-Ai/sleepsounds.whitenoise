@@ -30,6 +30,9 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test --exclude-tags screenshots
+      # flutter test generates a registrant incl. the dev-only
+      # integration_test plugin, which breaks the release compile.
+      - run: rm -f android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
       - run: flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:

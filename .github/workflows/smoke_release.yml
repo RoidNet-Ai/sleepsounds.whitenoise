@@ -48,7 +48,10 @@ jobs:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
         run: |
-          flutter build apk --release --target-platform android-x64 --no-pub \
+          # flutter test generates a registrant incl. the dev-only
+          # integration_test plugin, which breaks the release compile.
+          rm -f android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+          flutter build apk --release --target-platform android-x64 \
             --dart-define=RC_ANDROID_KEY=$RC_ANDROID_KEY \
             --dart-define=RC_IOS_KEY=$RC_IOS_KEY \
             --dart-define=AD_TEST_MODE=true \
