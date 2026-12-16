@@ -282,6 +282,7 @@ class MixerController extends Notifier<MixerState> {
   /// one reason rival apps stop in the night. Ask once, on first play.
   Future<void> _askNotificationPermissionOnce() async {
     if (_askedNotificationPermission) return;
+    if (!Platform.isAndroid && !Platform.isIOS) return;
     _askedNotificationPermission = true;
     await BedtimeReminder.requestPermission();
   }

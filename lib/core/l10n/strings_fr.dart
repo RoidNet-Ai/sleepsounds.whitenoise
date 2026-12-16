@@ -341,7 +341,7 @@ class FrStrings extends EnStrings {
   String get proTagline => 'Tous les sons et outils prêts pour votre nuit';
   @override
   String get proBenefitSounds =>
-      'Les 39 sons, dont la pluie, l’orage et le train';
+      'Les 102 sons, dont la pluie, l’orage et le train';
   @override
   String get proBenefitMixer =>
       'Superposez les sons et enregistrez vos propres mix';
@@ -358,7 +358,7 @@ class FrStrings extends EnStrings {
   @override
   String get notifChannelWakeDesc => 'Sons de réveil doux qui montent progressivement';
   @override
-  String get proBenefitTimer => 'Minuterie de sommeil avec fondu en douceur';
+  String get proBenefitTimer => 'Réveil en douceur';
   @override
   String get proBenefitAds => 'Supprimer toutes les publicités';
   @override
@@ -511,7 +511,7 @@ class FrStrings extends EnStrings {
   String get reasonTimer => 'La minuterie de sommeil fait partie de Pro.';
   @override
   String get reasonSession =>
-      'Votre première nuit est terminée. Débloquez les 39 sons, les mix et la minuterie de sommeil.';
+      'Votre première nuit est terminée. Débloquez les 102 sons, les mix et la minuterie de sommeil.';
   @override
   String get offerTitle => 'Une offre de bienvenue, une seule fois';
   @override

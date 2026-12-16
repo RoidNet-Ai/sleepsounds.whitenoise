@@ -655,7 +655,7 @@ class EnStrings extends Strings {
   String get proTagline => 'Every sound and tool, ready for your night';
   @override
   String get proBenefitSounds =>
-      'All 39 sounds, including rain, storm and train';
+      'All 102 sounds, including rain, storm and train';
   @override
   String get proBenefitMixer => 'Layer sounds and save your own mixes';
   @override
@@ -671,7 +671,7 @@ class EnStrings extends Strings {
   @override
   String get notifChannelWakeDesc => 'Gentle wake-up sounds that fade in';
   @override
-  String get proBenefitTimer => 'Sleep timer with gentle fade-out';
+  String get proBenefitTimer => 'Wake-up alarm with gentle fade-in';
   @override
   String get proBenefitAds => 'Remove all ads';
   @override
@@ -820,10 +820,10 @@ class EnStrings extends Strings {
   @override
   String get reasonMixer => 'Layering sounds is part of Pro.';
   @override
-  String get reasonTimer => 'The sleep timer is part of Pro.';
+  String get reasonTimer => 'This is part of Pro.';
   @override
   String get reasonSession =>
-      'That was your first night. Unlock all 39 sounds, mixes and the sleep timer.';
+      'That was your first night. Unlock all 102 sounds and mixes.';
   @override
   String get offerTitle => 'A welcome offer, once';
   @override
@@ -1228,11 +1228,11 @@ class ArStrings extends Strings {
   @override
   String get fadeDuration => 'مدة الخفوت';
   @override
-  String get fadeShort => '٣٠ ثانية';
+  String get fadeShort => '30 ثانية';
   @override
   String get fadeMedium => 'دقيقتان';
   @override
-  String get fadeLong => '٥ دقائق';
+  String get fadeLong => '5 دقائق';
   @override
   String get keepPlayingNote =>
       'يستمر التشغيل والشاشة مطفأة. استخدم مؤقت النوم للإيقاف التلقائي.';
@@ -1250,7 +1250,7 @@ class ArStrings extends Strings {
   @override
   String get feedback => 'أرسل ملاحظات';
   @override
-  String get feedbackSubject => 'ملاحظات تطبيق أصوات النوم';
+  String get feedbackSubject => 'أصوات النوم: ملاحظات';
   @override
   String get privacyPolicy => 'سياسة الخصوصية';
   @override
@@ -1300,7 +1300,7 @@ class ArStrings extends Strings {
   String get proTagline => 'كل الأصوات والأدوات جاهزة لليلتك';
   @override
   String get proBenefitSounds =>
-      'كل الأصوات الـ39 ومنها المطر والعاصفة والقطار';
+      'كل الأصوات الـ102 ومنها المطر والعاصفة والقطار';
   @override
   String get proBenefitMixer => 'امزج الأصوات';
   @override
@@ -1316,7 +1316,7 @@ class ArStrings extends Strings {
   @override
   String get notifChannelWakeDesc => 'أصوات استيقاظ لطيفة تعلو تدريجياً';
   @override
-  String get proBenefitTimer => 'مؤقت النوم مع خفوت تدريجي';
+  String get proBenefitTimer => 'منبه استيقاظ يعلو بهدوء';
   @override
   String get proBenefitAds => 'إزالة كل الإعلانات';
   @override
@@ -1463,10 +1463,10 @@ class ArStrings extends Strings {
   @override
   String get reasonMixer => 'دمج الأصوات ضمن برو.';
   @override
-  String get reasonTimer => 'مؤقت النوم ضمن برو.';
+  String get reasonTimer => 'هذا ضمن برو.';
   @override
   String get reasonSession =>
-      'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ39 والخلطات ومؤقت النوم.';
+      'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ102 والخلطات.';
   @override
   String get offerTitle => 'عرض ترحيب، مرة واحدة';
   @override

@@ -356,7 +356,7 @@ class DeStrings extends EnStrings {
   @override
   String get notifChannelWakeDesc => 'Sanfte Wecktöne, die langsam lauter werden';
   @override
-  String get proBenefitTimer => 'Schlaftimer mit sanftem Ausblenden';
+  String get proBenefitTimer => 'Weckalarm mit sanftem Einblenden';
   @override
   String get proBenefitAds => 'Gesamte Werbung entfernen';
   @override

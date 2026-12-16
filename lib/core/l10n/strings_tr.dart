@@ -337,7 +337,7 @@ class TrStrings extends EnStrings {
   @override
   String get proTagline => 'Tüm sesler ve araçlar geceniz için hazır';
   @override
-  String get proBenefitSounds => 'Yağmur, fırtına ve tren dahil 39 sesin hepsi';
+  String get proBenefitSounds => 'Yağmur, fırtına ve tren dahil 102 sesin hepsi';
   @override
   String get proBenefitMixer =>
       'Sesleri üst üste ekle, kendi karışımlarını kaydet';
@@ -354,7 +354,7 @@ class TrStrings extends EnStrings {
   @override
   String get notifChannelWakeDesc => 'Yavaşça yükselen nazik uyanma sesleri';
   @override
-  String get proBenefitTimer => 'Yumuşakça kısılan uyku zamanlayıcısı';
+  String get proBenefitTimer => 'Yumuşak uyanma alarmı';
   @override
   String get proBenefitAds => 'Tüm reklamları kaldır';
   @override
@@ -505,7 +505,7 @@ class TrStrings extends EnStrings {
   String get reasonTimer => 'Uyku zamanlayıcısı Pro\'ya dahildir.';
   @override
   String get reasonSession =>
-      'İlk gecen bitti. 39 sesin hepsini, karışımları ve uyku zamanlayıcısını aç.';
+      'İlk gecen bitti. 102 sesin hepsini, karışımları ve uyku zamanlayıcısını aç.';
   @override
   String get offerTitle => 'Tek seferlik karşılama teklifi';
   @override

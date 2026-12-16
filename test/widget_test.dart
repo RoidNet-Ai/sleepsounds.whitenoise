@@ -127,6 +127,8 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 150));
     }
+    await tester.ensureVisible(find.text('White Noise'));
+    await tester.pump();
     await tester.tap(find.text('White Noise'));
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 150));
@@ -162,6 +164,8 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 150));
     }
+    await tester.ensureVisible(find.text('White Noise'));
+    await tester.pump();
     await tester.tap(find.text('White Noise'));
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 150));
