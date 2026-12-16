@@ -114,7 +114,7 @@ def swipe_up():
 
 
 def swipe_down():
-    adb("shell", "input", "swipe", "540", "700", "540", "1800", "400")
+    adb("shell", "input", "swipe", "24", "1500", "24", "2100", "300")
     time.sleep(2)
 
 
@@ -173,9 +173,8 @@ def main():
     swipe_up()
     time.sleep(4)
     shot("proof05_native_scroll")
-    swipe_down()
-    swipe_down()
-    swipe_down()
+    for _ in range(6):
+        swipe_down()
     time.sleep(3)
     shot("proof06_sounds_top")
     # Rewarded: entry card -> confirm -> video -> unlock.
