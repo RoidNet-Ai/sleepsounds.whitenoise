@@ -229,7 +229,7 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
                           ),
                           // One labelled native ad between sound groups;
                           // collapses to nothing until it loads.
-                          if (start + 12 < items.length)
+                          if (start == 0 || start == 36)
                             const SliverToBoxAdapter(child: NativeAdTile()),
                         ],
                         const SliverToBoxAdapter(

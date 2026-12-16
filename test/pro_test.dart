@@ -239,4 +239,29 @@ void main() {
     expect(st.soundUnlocked('heavy_storm'), isTrue);
     expect(prefs.getInt(IAPConfig.rewardedUntilKey), isNotNull);
   });
+
+  testWidgets('closing first paywall shows discount, closing that goes home',
+      (tester) async {
+    final c = await _pump(tester, FakePro());
+    await c.read(proProvider.notifier).loadOffers();
+    final ctx = tester.element(find.byType(RepaintBoundary).first);
+    GoRouter.of(ctx).push('/paywall');
+    await tester.pump();
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+    expect(find.textContaining('29.99'), findsWidgets);
+    await tester.tap(find.byIcon(Icons.close));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+    // Discount (welcome) offer with its real lower price.
+    expect(find.text('A welcome offer, once'), findsOneWidget);
+    expect(find.textContaining('17.99'), findsWidgets);
+    await tester.tap(find.byIcon(Icons.close));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+    expect(find.text('A welcome offer, once'), findsNothing);
+  });
 }

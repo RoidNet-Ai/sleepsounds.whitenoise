@@ -129,7 +129,12 @@ def close_ad(name, wait=45):
         if tap_text("Close", timeout=3, required=False):
             time.sleep(3)
             return True
-        adb("shell", "input", "keyevent", "4")  # back
+        # Full-screen test ads put their X at the top-right corner.
+        tap_xy(1019, 190)
+        time.sleep(3)
+        if find(text="Sounds"):
+            return True
+        adb("shell", "input", "keyevent", "4")  # back, once per loop
         time.sleep(3)
         if find(text="Sounds") or find(text="Unlock all sounds tonight") or find(
             text="All sounds are open now. Enjoy your night."
@@ -182,7 +187,7 @@ def main():
         if not wait_text("All sounds are open", timeout=15, contains=True):
             failures.append("rewarded-unlock-not-visible")
     # Play a free sound; media session must report playing.
-    tap_text("White Noise", timeout=30)
+    tap_text("White Noise", timeout=30, contains=True)
     time.sleep(6)
     shot("proof10_playing_banner")
     media = adb("shell", "dumpsys", "media_session").stdout
@@ -193,7 +198,7 @@ def main():
     # the interstitial shows at this natural break (not while playing).
     tap_text("Pause", timeout=20, required=False)
     time.sleep(2)
-    tap_text("Mixer", timeout=20, required=False)  # now-playing bar
+    tap_text("Mixer", timeout=20, required=False, contains=True)  # now-playing bar
     time.sleep(3)
     shot("proof11_mixer")
     if tap_text("Save mix", timeout=20, required=False):

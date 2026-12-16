@@ -79,6 +79,9 @@ jobs:
           api-level: 34
           arch: x86_64
           profile: pixel_6
+          # Native test ads need the Play Store image (app-install
+          # creatives); google_apis fails them with click-action errors.
+          target: google_apis_playstore
           script: |
             adb install -r build/app/outputs/flutter-apk/app-release.apk
             python3 .github/scripts/ad_proof.py
