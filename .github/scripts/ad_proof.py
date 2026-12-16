@@ -126,6 +126,9 @@ def close_ad(name, wait=45):
     while time.time() < end:
         # Test ads expose a Close button (text or content-desc) after the
         # countdown; also try the top corners where the X usually sits.
+        if tap_text("Continue to app", timeout=3, required=False):
+            time.sleep(3)
+            return True
         if tap_text("Close", timeout=3, required=False):
             time.sleep(3)
             return True
