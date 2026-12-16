@@ -10,7 +10,9 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../ads/ad_service.dart';
 import '../firebase/firebase_service.dart';
+import '../reminder/bedtime_reminder.dart';
 import '../l10n/strings.dart';
 import '../config/iap_config.dart';
 import '../pro/pro_store.dart';
@@ -270,6 +272,19 @@ class MixerController extends Notifier<MixerState> {
   Timer? _timer;
   Timer? _fadeTicker;
   DateTime? _sessionStart;
+  bool _wasPlayingBeforeInterruption = false;
+  bool _askedNotificationPermission = false;
+
+  void _syncAdGuard() => AdService.playbackActive = state.playing;
+
+  /// The media notification keeps playback alive with the screen off;
+  /// Android 13+ hides it without the notification permission, which is
+  /// one reason rival apps stop in the night. Ask once, on first play.
+  Future<void> _askNotificationPermissionOnce() async {
+    if (_askedNotificationPermission) return;
+    _askedNotificationPermission = true;
+    await BedtimeReminder.requestPermission();
+  }
 
   DateTime? _listenStart;
 
@@ -298,6 +313,7 @@ class MixerController extends Notifier<MixerState> {
 
   @override
   MixerState build() {
+    _listenInterruptions();
     ref.onDispose(() {
       _timer?.cancel();
       _fadeTicker?.cancel();
@@ -313,6 +329,46 @@ class MixerController extends Notifier<MixerState> {
       timerEndsAt: null,
       fadeSeconds: fade,
     );
+  }
+
+  /// Resume after a call/alarm/other app takes the audio: the top
+  /// competitor complaint is the sound stopping in the night and never
+  /// coming back. Headphones unplugged (becoming noisy) pauses instead.
+  void _listenInterruptions() {
+    AudioSession.instance.then((session) {
+      final sub1 = session.interruptionEventStream.listen((event) async {
+        if (event.begin) {
+          _wasPlayingBeforeInterruption = state.playing;
+          if (state.playing &&
+              event.type != AudioInterruptionType.duck) {
+            await _backend.pauseAll();
+            state = state.copyWith(playing: false);
+            _syncAdGuard();
+          }
+        } else if (_wasPlayingBeforeInterruption &&
+            event.type != AudioInterruptionType.duck) {
+          _wasPlayingBeforeInterruption = false;
+          if (state.volumes.isNotEmpty && _backend.hasActivePlayers) {
+            await _backend.resumeAll();
+            _startListen();
+            state = state.copyWith(playing: true);
+            _syncAdGuard();
+          }
+        }
+      });
+      final sub2 = session.becomingNoisyEventStream.listen((_) async {
+        if (state.playing) {
+          await _backend.pauseAll();
+          _flushListen();
+          state = state.copyWith(playing: false);
+          _syncAdGuard();
+        }
+      });
+      ref.onDispose(() {
+        sub1.cancel();
+        sub2.cancel();
+      });
+    }).catchError((_) {});
   }
 
   Map<String, double> _restoreLastMix() {
@@ -346,6 +402,10 @@ class MixerController extends Notifier<MixerState> {
   }
 
   Future<void> addSound(String soundId, {double volume = 0.7}) async {
+    // Defense in depth: every entry point (grid, mixes, routines, wake
+    // alarm, restored mix) passes here, so a locked sound can never play
+    // for a non-Pro user even if a screen forgets to gate.
+    if (!ref.read(proProvider).soundUnlocked(soundId)) return;
     final def = soundById(soundId);
     state = state.copyWith(
       volumes: {...state.volumes, soundId: volume},
@@ -393,6 +453,8 @@ class MixerController extends Notifier<MixerState> {
       preparing: {...state.preparing}..remove(soundId),
       playing: true,
     );
+    _syncAdGuard();
+    unawaited(_askNotificationPermissionOnce());
   }
 
   static void _logPrepareError(
@@ -420,6 +482,7 @@ class MixerController extends Notifier<MixerState> {
   Future<void> removeSound(String soundId) async {
     final v = {...state.volumes}..remove(soundId);
     state = state.copyWith(volumes: v, playing: v.isNotEmpty && state.playing);
+    _syncAdGuard();
     await _backend.stop(soundId);
     await _persistLastMix();
     if (v.isEmpty) {
@@ -428,11 +491,15 @@ class MixerController extends Notifier<MixerState> {
     }
   }
 
-  Future<void> setVolume(String soundId, double volume) async {
+  Future<void> setVolume(
+    String soundId,
+    double volume, {
+    bool persist = true,
+  }) async {
     if (!state.volumes.containsKey(soundId)) return;
     state = state.copyWith(volumes: {...state.volumes, soundId: volume});
     await _backend.setVolume(soundId, volume);
-    await _persistLastMix();
+    if (persist) await _persistLastMix();
   }
 
   Future<void> playPause() async {
@@ -440,11 +507,13 @@ class MixerController extends Notifier<MixerState> {
       await _backend.pauseAll();
       _flushListen();
       state = state.copyWith(playing: false);
+      _syncAdGuard();
     } else if (state.volumes.isNotEmpty) {
       if (_backend.hasActivePlayers) {
         await _backend.resumeAll();
         _startListen();
         state = state.copyWith(playing: true);
+        _syncAdGuard();
       } else {
         // The mix was restored from the last session but its players died
         // with the app: resuming would start nothing (silent play button).
@@ -464,7 +533,8 @@ class MixerController extends Notifier<MixerState> {
 
   Future<void> playMix(Map<String, double> volumes) async {
     await stopAll();
-    for (final e in volumes.entries) {
+    final pro = ref.read(proProvider);
+    for (final e in volumes.entries.where((e) => pro.soundUnlocked(e.key))) {
       // Sequential add keeps generation load predictable.
       await addSound(e.key, volume: e.value);
     }
@@ -484,10 +554,13 @@ class MixerController extends Notifier<MixerState> {
       final f = (n / seconds).clamp(0.0, 1.0);
       for (final e in target.entries) {
         if (state.volumes.containsKey(e.key)) {
-          await setVolume(e.key, (e.value * f).clamp(0.02, 1.0));
+          await setVolume(e.key, (e.value * f).clamp(0.02, 1.0), persist: false);
         }
       }
-      if (n >= seconds) t.cancel();
+      if (n >= seconds) {
+        t.cancel();
+        await _persistLastMix();
+      }
     });
   }
 
@@ -502,6 +575,7 @@ class MixerController extends Notifier<MixerState> {
       playing: false,
       timerEndsAt: () => null,
     );
+    _syncAdGuard();
     await _persistLastMix();
     _endSession();
   }

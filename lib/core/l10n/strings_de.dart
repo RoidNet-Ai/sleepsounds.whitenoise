@@ -57,12 +57,18 @@ class DeStrings extends EnStrings {
   String get catHome => 'Zuhause';
   @override
   String get catTravel => 'Unterwegs';
+  @override
   String get catBaby => 'Baby';
+  @override
   String get babyVolumeNote =>
       'Für Babys: Lautstärke niedrig halten und das Telefon weit vom Kinderbett entfernt aufstellen. Die Website der American Academy of Pediatrics (healthychildren.org) warnt, dass lauter Lärm das Gehör von Kindern schädigen kann.';
+  @override
   String get soundBabyShush => 'Schhh-Geräusch';
+  @override
   String get soundBabyWomb => 'Herzschlag im Mutterleib';
+  @override
   String get soundBabyPink => 'Sanftes Rosa-Rauschen';
+  @override
   String get soundBabyFan => 'Leiser Ventilator';
   @override
   String get soundWhiteNoise => 'Weißes Rauschen';
@@ -88,21 +94,37 @@ class DeStrings extends EnStrings {
   String get soundCrickets => 'Nachtgrillen';
   @override
   String get soundFireplace => 'Kaminfeuer';
+  @override
   String get soundBees => 'Bienen';
+  @override
   String get soundCatPurr => 'Katzenschnurren';
+  @override
   String get soundDawnBirds => 'Vögel im Morgengrauen';
+  @override
   String get soundForestMorning => 'Waldmorgen';
+  @override
   String get soundFrogsPond => 'Teichfrösche';
+  @override
   String get soundHelicopter => 'Hubschrauber';
+  @override
   String get soundLibrary => 'Bibliothek';
+  @override
   String get soundLoons => 'Seetaucher';
+  @override
   String get soundOwlNight => 'Nachteule';
+  @override
   String get soundRainTent => 'Regen aufs Zelt';
+  @override
   String get soundRiverFlow => 'Fließender Fluss';
+  @override
   String get soundSeaWavesRocks => 'Wellen auf Felsen';
+  @override
   String get soundSeagulls => 'Möwen';
+  @override
   String get soundTibetanBowl => 'Klangschale';
+  @override
   String get soundWhale => 'Walgesang';
+  @override
   String get soundWindTrees => 'Wind in Bäumen';
   @override
   String get soundFan => 'Ventilator';
@@ -205,6 +227,27 @@ class DeStrings extends EnStrings {
   @override
   String get deleteMix => 'Mix löschen';
   @override
+  String get rewardedTitle => 'Alle Klänge heute Nacht öffnen';
+  @override
+  String get rewardedBody =>
+      'Sieh ein kurzes Video. Alle 102 Klänge und das Mischen öffnen für 8 Stunden. Keine Karte nötig.';
+  @override
+  String get rewardedButton => 'Video ansehen';
+  @override
+  String get rewardedDone => 'Fertig. Alle Klänge sind 8 Stunden offen.';
+  @override
+  String get rewardedFailed =>
+      'Das Video ist noch nicht bereit. Versuch es gleich noch einmal.';
+  @override
+  String get rewardedActive => 'Alle Klänge sind jetzt offen. Gute Nacht.';
+  @override
+  String get editLabel => 'Bearbeiten';
+  @override
+  String get removeLabel => 'Entfernen';
+  @override
+  String deleteMixConfirm(String name) =>
+      '"$name" löschen? Deine anderen Mixe bleiben.';
+  @override
   String mixSoundsCount(int n) => '$n Sounds';
   @override
   String get settingsTitle => 'Einstellungen';
@@ -263,6 +306,7 @@ class DeStrings extends EnStrings {
   @override
   String get aboutBody =>
       'Mische Umgebungsgeräusche: Rauschfarben werden in Echtzeit auf deinem Gerät erzeugt, und Klanglandschaften sind mitgelieferte echte Aufnahmen. Kein Streaming, komplett offline. Deine Mixe und Einstellungen bleiben auf deinem Gerät. Gezeigte Werbung wird von Google AdMob bereitgestellt.';
+  @override
   String get soundCredits => 'Audioquellen';
   @override
   String get resetApp => 'App-Daten zurücksetzen';
@@ -299,11 +343,17 @@ class DeStrings extends EnStrings {
       'Alle 39 Sounds, darunter Regen, Gewitter und Zug';
   @override
   String get proBenefitMixer => 'Sounds schichten und eigene Mixe speichern';
+  @override
   String get notifChannelBedtime => 'Schlafenszeit-Erinnerung';
+  @override
   String get notifChannelBedtimeDesc => 'Tägliche Erinnerung zum Entspannen mit Schlafgeräuschen';
+  @override
   String get notifChannelTrial => 'Testzeitraum-Erinnerung';
+  @override
   String get notifChannelTrialDesc => 'Erinnerung vor dem Ende der kostenlosen Testphase';
+  @override
   String get notifChannelWake => 'Weckalarm';
+  @override
   String get notifChannelWakeDesc => 'Sanfte Wecktöne, die langsam lauter werden';
   @override
   String get proBenefitTimer => 'Schlaftimer mit sanftem Ausblenden';
@@ -499,51 +549,98 @@ class DeStrings extends EnStrings {
     'curated_distant_storm' => 'Fernes Gewitter',
     _ => id,
   };
+  @override
   String get soundDrizzle => 'Nieselregen';
+  @override
   String get soundMonsoonRain => 'Monsunregen';
+  @override
   String get soundPorchRain => 'Regen auf der Veranda';
+  @override
   String get soundRainGutter => 'Regen in der Dachrinne';
+  @override
   String get soundRollingThunder => 'Rollender Donner';
+  @override
   String get soundApproachingStorm => 'Aufziehender Sturm';
+  @override
   String get soundHeavyStorm => 'Schwerer Sturm';
+  @override
   String get soundGentleSurf => 'Sanfte Brandung';
+  @override
   String get soundDeepSwell => 'Tiefe Dünung';
+  @override
   String get soundStormySea => 'Stürmische See';
+  @override
   String get soundBabblingCreek => 'Plätschernder Bach';
+  @override
   String get soundSlowRiver => 'Langsamer Fluss';
+  @override
   String get soundFountain => 'Springbrunnen';
+  @override
   String get soundBreeze => 'Brise';
+  @override
   String get soundStormWind => 'Sturmwind';
+  @override
   String get soundCanyonWind => 'Schluchtwind';
+  @override
   String get soundWinterWind => 'Winterwind';
+  @override
   String get soundCracklingFire => 'Knisterndes Feuer';
+  @override
   String get soundEmbers => 'Glut';
+  @override
   String get soundDeskFan => 'Tischventilator';
+  @override
   String get soundCeilingFan => 'Deckenventilator';
+  @override
   String get soundExhaustFan => 'Abluftventilator';
+  @override
   String get soundRainAndThunder => 'Regen und Donner';
+  @override
   String get soundWindAndRain => 'Wind und Regen';
+  @override
   String get soundOceanWind => 'Meereswind';
+  @override
   String get soundFireCrickets => 'Feuer und Grillen';
+  @override
   String get soundRainCrickets => 'Regen und Grillen';
+  @override
   String get soundStreamWind => 'Bach und Wind';
+  @override
   String get soundThunderOcean => 'Donner über dem Meer';
+  @override
   String get soundChimesBreeze => 'Glockenspiel in der Brise';
+  @override
   String get soundWaterfallRain => 'Wasserfall und Regen';
+  @override
   String get soundNightForest => 'Nachtwald';
+  @override
   String get soundRainFan => 'Regen mit Ventilator';
+  @override
   String get soundTrainRain => 'Zug im Regen';
+  @override
   String get soundShushRain => 'Schhh und Regen';
+  @override
   String get soundHeartbeatShush => 'Herzschlag und Schhh';
+  @override
   String get soundBrownRain => 'Braunes Rauschen und Regen';
+  @override
   String get soundPinkOcean => 'Rosa Rauschen und Meer';
+  @override
   String get soundAirplaneRain => 'Flugzeug im Regen';
+  @override
   String get soundCarRain => 'Autofahrt im Regen';
+  @override
   String get soundWhiteFan => 'Weißes Rauschen und Ventilator';
+  @override
   String get soundBrownWind => 'Braunes Rauschen und Wind';
+  @override
   String get soundPinkRain => 'Rosa Rauschen und Regen';
+  @override
   String get soundFireWind => 'Feuer und Wind';
+  @override
   String get soundStreamCrickets => 'Bach und Grillen';
+  @override
   String get soundChimesRain => 'Glockenspiel im Regen';
+  @override
   String get soundCaveWind => 'Höhlentropfen und Wind';
 }

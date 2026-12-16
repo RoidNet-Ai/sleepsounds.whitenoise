@@ -5,6 +5,8 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/ads/native_ad_tile.dart';
+import '../../core/ads/rewarded_unlock_card.dart';
 import '../../core/audio/audio_engine.dart';
 import '../../core/audio/sound_catalog.dart';
 import '../../core/l10n/strings.dart';
@@ -198,18 +200,42 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
                       searching: _query.isNotEmpty,
                       favorites: _favorites,
                     )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            mainAxisSpacing: 12,
-                            crossAxisSpacing: 12,
-                            childAspectRatio: 0.86,
+                  : CustomScrollView(
+                      slivers: [
+                        // Rewarded entry first: visible before any free
+                        // limit, never forced, hidden for Pro.
+                        const SliverToBoxAdapter(
+                          child: RewardedUnlockCard(),
+                        ),
+                        for (var start = 0;
+                            start < items.length;
+                            start += 12) ...[
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                            sliver: SliverGrid.builder(
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 3,
+                                    mainAxisSpacing: 12,
+                                    crossAxisSpacing: 12,
+                                    childAspectRatio: 0.86,
+                                  ),
+                              itemCount: (items.length - start).clamp(0, 12),
+                              itemBuilder: (_, i) => _SoundTile(
+                                def: items[start + i],
+                                mixer: mixer,
+                              ),
+                            ),
                           ),
-                      itemCount: items.length,
-                      itemBuilder: (_, i) =>
-                          _SoundTile(def: items[i], mixer: mixer),
+                          // One labelled native ad between sound groups;
+                          // collapses to nothing until it loads.
+                          if (start + 12 < items.length)
+                            const SliverToBoxAdapter(child: NativeAdTile()),
+                        ],
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: 16),
+                        ),
+                      ],
                     ),
             ),
           ],

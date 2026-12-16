@@ -20,4 +20,14 @@ Bedtime/wake calculator with approximate 90-minute cycles, editable sleep latenc
 
 iOS metadata: `fastlane/metadata/ios/<locale>/` is the canonical iOS source; top-level `fastlane/metadata/<locale>/` dirs are synced copies of it.
 
-Versioning: `pubspec.yaml` 1.0.0+1 is a placeholder; `android_release.yml` sets version name/code from its manual workflow inputs at build time (internal builds have used vc3-vc6).
+Versioning: `pubspec.yaml` carries the real version (1.1.0+15);
+`android_release.yml` also takes version name/code inputs at build time.
+
+## 1.1.0 (2026-12-17)
+All five ad formats, sleep-safe (no full-screen ad while playing, never on
+a sound tap); rewarded video opens all 102 sounds + mixing for 8 hours;
+sleep timer free for everyone; fail-closed Pro gating (51 free sounds stay
+open without RevenueCat); resume after audio interruptions; native ads
+with a real MediaView (Android + iOS); Latin digits in prices/times;
+WhatsApp contact is a button only, no number as text. Competitor study:
+`docs/competitor-study.md`.

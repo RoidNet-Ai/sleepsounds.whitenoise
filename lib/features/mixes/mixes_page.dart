@@ -150,15 +150,78 @@ class MixesPage extends ConsumerWidget {
             color: theme.colorScheme.primary,
             onPressed: () => _play(context, ref, mix),
           ),
-          if (deletable)
-            IconButton(
-              icon: const Icon(Icons.delete_outline),
-              onPressed: () => ref.read(appProvider.notifier).deleteMix(mix.id),
+          if (deletable) ...[
+            TextButton(
+              onPressed: () => _rename(context, ref, mix),
+              child: Text(s.editLabel),
             ),
+            TextButton(
+              onPressed: () => _confirmDelete(context, ref, mix),
+              child: Text(s.deleteMix),
+            ),
+          ],
         ],
       ),
       onTap: () => _play(context, ref, mix),
     );
+  }
+
+  Future<void> _rename(BuildContext context, WidgetRef ref, SavedMix mix) async {
+    final s = ref.read(stringsProvider);
+    final controller = TextEditingController(text: mix.name);
+    final name = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.editLabel),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(hintText: s.nameYourMix),
+          onSubmitted: (v) => Navigator.pop(ctx, v),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(s.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, controller.text),
+            child: Text(s.save),
+          ),
+        ],
+      ),
+    );
+    if (name != null && name.trim().isNotEmpty) {
+      await ref.read(appProvider.notifier).renameMix(mix.id, name.trim());
+    }
+  }
+
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    SavedMix mix,
+  ) async {
+    final s = ref.read(stringsProvider);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.deleteMix),
+        content: Text(s.deleteMixConfirm(mix.name)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(s.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(s.deleteMix),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await ref.read(appProvider.notifier).deleteMix(mix.id);
+    }
   }
 
   static String? _goalMix(String? goal) => switch (goal) {

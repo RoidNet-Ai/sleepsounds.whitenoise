@@ -14,6 +14,8 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    # Offline DSP quality scripts, not shipped app code.
+    - tool/**
 
 linter:
   # The lint rules applied to this project can be customized in the

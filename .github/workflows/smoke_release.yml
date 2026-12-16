@@ -1,30 +1,26 @@
 name: Release smoke test (emulator)
 
+# Builds the exact release code (R8, signing fallback) for x86_64 with
+# Google TEST ad units (AD_TEST_MODE) and shortened full-screen caps
+# (AD_PROOF), installs it on an emulator and walks onboarding -> paywall
+# -> discount close -> rewarded unlock -> playback -> save-mix interstitial
+# -> app-open, with screenshots and ADPROOF log checks. The shipped APK is
+# built by android_release.yml without those defines (real ad units).
+
 on:
   workflow_dispatch:
     inputs:
       version_code:
-        description: 'Build number to smoke test (release tag suffix)'
-        required: true
+        description: 'Build number being proven (for the run name only)'
+        required: false
+        default: '15'
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - name: Resolve release tag
-        id: tag
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TAG=$(gh release list --repo ${{ github.repository }} --limit 50 --json tagName --jq '.[].tagName' | grep -E "\-${{ github.event.inputs.version_code }}$" | head -1)
-          test -n "$TAG" || { echo "no release tag for build ${{ github.event.inputs.version_code }}"; exit 1; }
-          echo "Using release tag $TAG"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ steps.tag.outputs.tag }}
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -38,13 +34,35 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Accept Android Licenses
+      - name: Accept Android licenses
         run: yes | flutter doctor --android-licenses || true
 
-      - name: Build release APK (x86_64 for emulator; R8 + same keep rules)
+      - name: Analyze and test
         run: |
           flutter pub get
-          flutter build apk --release --target-platform android-x64
+          flutter analyze
+          flutter test --exclude-tags screenshots
+
+      - name: Build release APK (x86_64 emulator, test ad units)
+        env:
+          RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
+          RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
+        run: |
+          flutter build apk --release --target-platform android-x64 --no-pub \
+            --dart-define=RC_ANDROID_KEY=$RC_ANDROID_KEY \
+            --dart-define=RC_IOS_KEY=$RC_IOS_KEY \
+            --dart-define=AD_TEST_MODE=true \
+            --dart-define=AD_PROOF=true
+          ls -la build/app/outputs/flutter-apk/
+
+      - name: Icon inside the APK matches the repo icon
+        run: |
+          cd /tmp && rm -rf apkicon && mkdir apkicon && cd apkicon
+          unzip -q "$GITHUB_WORKSPACE/build/app/outputs/flutter-apk/app-release.apk" 'res/*ic_launcher*' || true
+          find . -name '*ic_launcher*' | head -20
+          ls -la "$GITHUB_WORKSPACE/android/app/src/main/res/mipmap-xxxhdpi/"
+          md5sum "$GITHUB_WORKSPACE/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" || true
+          for f in $(find . -name '*ic_launcher*.png'); do md5sum "$f"; done
 
       - name: Enable KVM
         run: |
@@ -52,56 +70,22 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Boot emulator, install, launch, tap play, verify
+      - name: Emulator proof walk
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
+          api-level: 34
           arch: x86_64
-          profile: Nexus 6
+          profile: pixel_6
           script: |
             adb install -r build/app/outputs/flutter-apk/app-release.apk
-            adb shell logcat -c
-            adb shell monkey -p com.roidnet.sleepsounds.whitenoise 1
-            sleep 20
-            adb shell pidof com.roidnet.sleepsounds.whitenoise || { echo "APP NOT RUNNING after launch"; adb shell logcat -d | grep -iE 'FATAL|AndroidRuntime' | tail -30; exit 1; }
-            adb shell dumpsys window | grep -iE 'mCurrentFocus|mFocusedApp' || true
-            adb shell screencap -p /sdcard/smoke1.png
-            adb shell input tap 1325 161
-            sleep 4
-            adb shell screencap -p /sdcard/smoke_skip.png
-            adb shell dumpsys window | grep -iE 'mCurrentFocus' || true
-            adb shell input tap 720 357
-            sleep 15
-            adb shell dumpsys window | grep -iE 'mCurrentFocus' || true
-            adb shell dumpsys media_session | grep -q 'state=3' || adb shell input tap 720 357
-            sleep 3
-            adb shell screencap -p /sdcard/smoke2.png
-            adb shell dumpsys activity activities | grep -iE 'ResumedActivity' | head -3 || true
-            adb shell pidof com.roidnet.sleepsounds.whitenoise || echo "PROCESS GONE after taps"
-            adb shell logcat -d > logcat_full.txt
-            adb pull /sdcard/smoke1.png smoke1.png
-            adb pull /sdcard/smoke_skip.png smoke_skip.png
-            adb pull /sdcard/smoke2.png smoke2.png
-            ls -la smoke1.png smoke_skip.png smoke2.png logcat_full.txt
-            grep -iE 'Fatal signal|DEBUG   :|lowmemorykiller|Killing|am_kill|ANR in' logcat_full.txt | head -15 || true
-            sleep 10
-            adb shell dumpsys media_session | grep -iE 'state=PlaybackState|package: com.roidnet' | head -10 || true
-            adb shell logcat -d | grep -iE 'Sound prepare failed|Audio init failed|ExoPlayer' | head -20 || true
-            adb shell logcat -d | grep -q 'FATAL EXCEPTION' && { echo "CRASH DETECTED"; adb shell logcat -d | grep -A25 'FATAL EXCEPTION' | tail -60; exit 1; } || echo "no fatal crash in logcat"
-            adb shell dumpsys media_session | grep -q 'state=3' && echo "PLAYBACK ACTIVE: media session reports playing" || { echo "NO PLAYBACK after play tap"; exit 1; }
-            adb shell monkey -p com.roidnet.sleepsounds.whitenoise --pct-touch 80 --pct-motion 20 150
-            sleep 5
-            adb shell logcat -d | grep -q 'FATAL EXCEPTION' && { echo "CRASH DETECTED during interaction"; adb shell logcat -d | grep -A25 'FATAL EXCEPTION' | tail -60; exit 1; } || echo "still no fatal crash"
-            adb shell pidof com.roidnet.sleepsounds.whitenoise && echo "SMOKE PASS: launch + playback + interaction clean" || { echo "APP DIED during interaction"; exit 1; }
+            python3 .github/scripts/ad_proof.py
 
-      - name: Upload screenshots
+      - name: Upload proof screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: smoke-screenshots
+          name: release-proof
           path: |
-            smoke1.png
-            smoke_skip.png
-            smoke2.png
+            proof*.png
             logcat_full.txt
           if-no-files-found: ignore

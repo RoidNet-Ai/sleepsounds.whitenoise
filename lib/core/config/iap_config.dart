@@ -1,10 +1,10 @@
 /// In-app purchase configuration (RevenueCat). Nothing is created in the
 /// stores or RevenueCat from this file; it only names what the app expects.
 ///
-/// Gating is OFF until a RevenueCat public SDK key is supplied at build time
-/// (--dart-define=RC_ANDROID_KEY=... / RC_IOS_KEY=...). Without a key the app
-/// behaves as fully unlocked, so a build can never ship locked with no way to
-/// buy.
+/// Gating fails closed: the free sounds stay open and the paid sounds stay
+/// locked when RevenueCat is missing, slow or failing (cached entitlement
+/// and a rewarded unlock still open everything). The RevenueCat public SDK
+/// key arrives at build time (--dart-define=RC_ANDROID_KEY=...).
 class IAPConfig {
   static const String rcKeyAndroid = String.fromEnvironment(
     'RC_ANDROID_KEY',
@@ -36,6 +36,10 @@ class IAPConfig {
   static const String goalKey = 'sleep_goal';
 
   static const String premiumStatusKey = 'is_pro';
+
+  /// Rewarded unlock: watching one video opens everything for this long.
+  static const String rewardedUntilKey = 'rewarded_until_ms';
+  static const int rewardedHours = 8;
   static const String sessionPaywallShownKey = 'session_paywall_shown';
 
   /// Sounds available without Pro.

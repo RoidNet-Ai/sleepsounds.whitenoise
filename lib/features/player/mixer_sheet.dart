@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/ads/ad_service.dart';
 import '../../core/audio/audio_engine.dart';
 import '../../core/audio/sound_catalog.dart';
 import '../../core/l10n/strings.dart';
@@ -99,11 +100,11 @@ class MixerSheet extends ConsumerWidget {
                                           d.inSeconds)
                                       .abs() <
                                   90,
+                    // The sleep timer is free for everyone: it is a core
+                    // sleep feature, not a paid extra.
                     onSelected: (_) {
                       if (d == null) {
                         notifier.cancelTimer();
-                      } else if (gated) {
-                        lockedTap(PaywallReason.timer);
                       } else {
                         notifier.startTimer(d);
                       }
@@ -113,10 +114,6 @@ class MixerSheet extends ConsumerWidget {
                   avatar: const Icon(Icons.tune, size: 18),
                   label: Text(s.customTimer),
                   onPressed: () async {
-                    if (gated) {
-                      lockedTap(PaywallReason.timer);
-                      return;
-                    }
                     final m = await _pickMinutes(context, s);
                     if (m != null) notifier.startTimer(Duration(minutes: m));
                   },
@@ -183,10 +180,10 @@ class MixerSheet extends ConsumerWidget {
                 ref.read(mixerProvider.notifier).setVolume(soundId, v),
           ),
         ),
-        IconButton(
-          icon: const Icon(Icons.remove_circle_outline, size: 20),
+        TextButton(
           onPressed: () =>
               ref.read(mixerProvider.notifier).removeSound(soundId),
+          child: Text(s.removeLabel),
         ),
       ],
     );
@@ -223,6 +220,10 @@ class MixerSheet extends ConsumerWidget {
     if (context.mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(s.mixSaved)));
+      // Natural break: the mix is saved and the user chose this moment.
+      // The ad service still refuses while sounds are playing, for Pro,
+      // and inside its frequency cap.
+      AdService.showInterstitialAtBreak();
     }
   }
 }
