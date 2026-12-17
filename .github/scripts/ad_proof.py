@@ -124,6 +124,8 @@ def close_ad(name, wait=45):
     shot(name)
     end = time.time() + wait
     while time.time() < end:
+        if find(text="All sounds are open now. Enjoy your night."):
+            return True
         # Test ads expose a Close button (text or content-desc) after the
         # countdown; also try the top corners where the X usually sits.
         if tap_text("Continue to app", timeout=3, required=False):
@@ -183,7 +185,7 @@ def main():
         shot("proof07_rewarded_confirm")
         # Confirm dialog button has the same label; it is the last match.
         tap_text_last("Watch video", timeout=15)
-        close_ad("proof08_rewarded_ad", wait=60)
+        close_ad("proof08_rewarded_ad", wait=120)
         time.sleep(3)
         shot("proof09_rewarded_done")
         if not wait_text("All sounds are open", timeout=15, contains=True):
@@ -196,8 +198,12 @@ def main():
     time.sleep(6)
     shot("proof10_playing_banner")
     media = adb("shell", "dumpsys", "media_session").stdout
-    print("MEDIA playing:", "state=3" in media, flush=True)
-    if "state=3" not in media:
+    for line in media.splitlines():
+        if "state=" in line or PKG in line:
+            print("MEDIA>", line.strip()[:200], flush=True)
+    playing = "state=3" in media or "STATE_PLAYING" in media
+    print("MEDIA playing:", playing, flush=True)
+    if not playing:
         failures.append("playback-not-active")
     # Pause from the now-playing bar, open the mixer, save a mix:
     # the interstitial shows at this natural break (not while playing).
