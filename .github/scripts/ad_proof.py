@@ -201,7 +201,7 @@ def main():
     for line in media.splitlines():
         if "state=" in line or PKG in line:
             print("MEDIA>", line.strip()[:200], flush=True)
-    playing = "state=3" in media or "STATE_PLAYING" in media
+    playing = "PLAYING(3)" in media or "state=3" in media
     print("MEDIA playing:", playing, flush=True)
     if not playing:
         failures.append("playback-not-active")
@@ -224,9 +224,9 @@ def main():
         failures.append("save-mix-not-found")
     # App-open: wait out the 30s full-screen cooldown, go home, return.
     print("waiting 35s cooldown before app-open check", flush=True)
-    time.sleep(35)
+    time.sleep(45)
     adb("shell", "input", "keyevent", "3")  # home
-    time.sleep(8)
+    time.sleep(12)
     adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
     close_ad("proof14_appopen", wait=45)
     time.sleep(3)
