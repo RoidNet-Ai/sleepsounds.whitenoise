@@ -57,12 +57,18 @@ class TrStrings extends EnStrings {
   String get catHome => 'Ev';
   @override
   String get catTravel => 'Yolculuk';
+  @override
   String get catBaby => 'Bebek';
+  @override
   String get babyVolumeNote =>
       'Bebekler için: sesi kısın ve telefonu beşikten uzakta tutun. Amerikan Pediatri Akademisi\'nin sitesi (healthychildren.org) yüksek gürültünün çocukların işitmesine zarar verebileceği konusunda uyarıyor.';
+  @override
   String get soundBabyShush => 'Şşş sesi';
+  @override
   String get soundBabyWomb => 'Rahim kalp atışı';
+  @override
   String get soundBabyPink => 'Yumuşak pembe gürültü';
+  @override
   String get soundBabyFan => 'Yumuşak vantilatör';
   @override
   String get soundWhiteNoise => 'Beyaz Gürültü';
@@ -88,21 +94,37 @@ class TrStrings extends EnStrings {
   String get soundCrickets => 'Gece Cırcır Böcekleri';
   @override
   String get soundFireplace => 'Şömine';
+  @override
   String get soundBees => 'Arılar';
+  @override
   String get soundCatPurr => 'Kedi mırlaması';
+  @override
   String get soundDawnBirds => 'Şafak kuşları';
+  @override
   String get soundForestMorning => 'Orman sabahı';
+  @override
   String get soundFrogsPond => 'Göl kurbağaları';
+  @override
   String get soundHelicopter => 'Helikopter';
+  @override
   String get soundLibrary => 'Kütüphane';
+  @override
   String get soundLoons => 'Dalgıç kuşları';
+  @override
   String get soundOwlNight => 'Gece baykuşu';
+  @override
   String get soundRainTent => 'Çadıra yağmur';
+  @override
   String get soundRiverFlow => 'Nehir akışı';
+  @override
   String get soundSeaWavesRocks => 'Kayalarda dalgalar';
+  @override
   String get soundSeagulls => 'Martılar';
+  @override
   String get soundTibetanBowl => 'Tibet kasesi';
+  @override
   String get soundWhale => 'Balina şarkısı';
+  @override
   String get soundWindTrees => 'Ağaçlarda rüzgar';
   @override
   String get soundFan => 'Vantilatör';
@@ -203,6 +225,27 @@ class TrStrings extends EnStrings {
   @override
   String get deleteMix => 'Karışımı sil';
   @override
+  String get rewardedTitle => 'Bu gece tüm sesleri aç';
+  @override
+  String get rewardedBody =>
+      'Kısa bir video izle. 102 sesin tamamı ve karıştırma 8 saat açılır. Kart gerekmez.';
+  @override
+  String get rewardedButton => 'Video izle';
+  @override
+  String get rewardedFailed =>
+      'Video henüz hazır değil. Birazdan tekrar dene.';
+  @override
+  String get rewardedDone => 'Tamam. Tüm sesler 8 saat açık.';
+  @override
+  String get rewardedActive => 'Tüm sesler şimdi açık. İyi geceler.';
+  @override
+  String get editLabel => 'Düzenle';
+  @override
+  String get removeLabel => 'Kaldır';
+  @override
+  String deleteMixConfirm(String name) =>
+      '"$name" silinsin mi? Diğer karışımların kalır.';
+  @override
   String mixSoundsCount(int n) => '$n ses';
   @override
   String get settingsTitle => 'Ayarlar';
@@ -261,6 +304,7 @@ class TrStrings extends EnStrings {
   @override
   String get aboutBody =>
       'Ortam seslerini karıştır: gürültü renkleri cihazında gerçek zamanlı üretilir, ortam sahneleri ise uygulamayla gelen gerçek kayıtlardır. Yayın yok, tamamen çevrimdışı çalışır. Karışımların ve ayarların cihazında kalır. Gösterilen reklamlar Google AdMob tarafından sunulur.';
+  @override
   String get soundCredits => 'Ses kaynakları';
   @override
   String get resetApp => 'Uygulama verilerini sıfırla';
@@ -293,18 +337,24 @@ class TrStrings extends EnStrings {
   @override
   String get proTagline => 'Tüm sesler ve araçlar geceniz için hazır';
   @override
-  String get proBenefitSounds => 'Yağmur, fırtına ve tren dahil 39 sesin hepsi';
+  String get proBenefitSounds => 'Yağmur, fırtına ve tren dahil 102 sesin hepsi';
   @override
   String get proBenefitMixer =>
       'Sesleri üst üste ekle, kendi karışımlarını kaydet';
+  @override
   String get notifChannelBedtime => 'Uyku zamanı hatırlatıcısı';
+  @override
   String get notifChannelBedtimeDesc => 'Uyku sesleriyle sakinleşmek için günlük hatırlatma';
+  @override
   String get notifChannelTrial => 'Deneme hatırlatıcısı';
+  @override
   String get notifChannelTrialDesc => 'Ücretsiz deneme bitmeden hatırlatma';
+  @override
   String get notifChannelWake => 'Uyanma alarmı';
+  @override
   String get notifChannelWakeDesc => 'Yavaşça yükselen nazik uyanma sesleri';
   @override
-  String get proBenefitTimer => 'Yumuşakça kısılan uyku zamanlayıcısı';
+  String get proBenefitTimer => 'Yumuşak uyanma alarmı';
   @override
   String get proBenefitAds => 'Tüm reklamları kaldır';
   @override
@@ -455,7 +505,7 @@ class TrStrings extends EnStrings {
   String get reasonTimer => 'Uyku zamanlayıcısı Pro\'ya dahildir.';
   @override
   String get reasonSession =>
-      'İlk gecen bitti. 39 sesin hepsini, karışımları ve uyku zamanlayıcısını aç.';
+      'İlk gecen bitti. 102 sesin hepsini, karışımları ve uyku zamanlayıcısını aç.';
   @override
   String get offerTitle => 'Tek seferlik karşılama teklifi';
   @override
@@ -494,51 +544,98 @@ class TrStrings extends EnStrings {
     'curated_distant_storm' => 'Uzak Fırtına',
     _ => id,
   };
+  @override
   String get soundDrizzle => 'Çisenti';
+  @override
   String get soundMonsoonRain => 'Muson yağmuru';
+  @override
   String get soundPorchRain => 'Verandada yağmur';
+  @override
   String get soundRainGutter => 'Oluk yağmuru';
+  @override
   String get soundRollingThunder => 'Gürleyen gök gürültüsü';
+  @override
   String get soundApproachingStorm => 'Yaklaşan fırtına';
+  @override
   String get soundHeavyStorm => 'Şiddetli fırtına';
+  @override
   String get soundGentleSurf => 'Sakin dalgalar';
+  @override
   String get soundDeepSwell => 'Derin dalga';
+  @override
   String get soundStormySea => 'Fırtınalı deniz';
+  @override
   String get soundBabblingCreek => 'Şırıl şırıl dere';
+  @override
   String get soundSlowRiver => 'Yavaş nehir';
+  @override
   String get soundFountain => 'Fıskiye';
+  @override
   String get soundBreeze => 'Esinti';
+  @override
   String get soundStormWind => 'Fırtına rüzgarı';
+  @override
   String get soundCanyonWind => 'Kanyon rüzgarı';
+  @override
   String get soundWinterWind => 'Kış rüzgarı';
+  @override
   String get soundCracklingFire => 'Çıtırdayan ateş';
+  @override
   String get soundEmbers => 'Kor';
+  @override
   String get soundDeskFan => 'Masa vantilatörü';
+  @override
   String get soundCeilingFan => 'Tavan vantilatörü';
+  @override
   String get soundExhaustFan => 'Aspiratör';
+  @override
   String get soundRainAndThunder => 'Yağmur ve gök gürültüsü';
+  @override
   String get soundWindAndRain => 'Rüzgar ve yağmur';
+  @override
   String get soundOceanWind => 'Okyanus rüzgarı';
+  @override
   String get soundFireCrickets => 'Ateş ve cırcır böcekleri';
+  @override
   String get soundRainCrickets => 'Yağmur ve cırcır böcekleri';
+  @override
   String get soundStreamWind => 'Dere ve rüzgar';
+  @override
   String get soundThunderOcean => 'Okyanusta gök gürültüsü';
+  @override
   String get soundChimesBreeze => 'Esintide rüzgar çanları';
+  @override
   String get soundWaterfallRain => 'Şelale ve yağmur';
+  @override
   String get soundNightForest => 'Gece ormanı';
+  @override
   String get soundRainFan => 'Vantilatör ve yağmur';
+  @override
   String get soundTrainRain => 'Yağmurda tren';
+  @override
   String get soundShushRain => 'Şşş ve yağmur';
+  @override
   String get soundHeartbeatShush => 'Kalp atışı ve şşş';
+  @override
   String get soundBrownRain => 'Kahverengi gürültü ve yağmur';
+  @override
   String get soundPinkOcean => 'Pembe gürültü ve okyanus';
+  @override
   String get soundAirplaneRain => 'Yağmurda uçak';
+  @override
   String get soundCarRain => 'Yağmurda araba';
+  @override
   String get soundWhiteFan => 'Beyaz gürültü ve vantilatör';
+  @override
   String get soundBrownWind => 'Kahverengi gürültü ve rüzgar';
+  @override
   String get soundPinkRain => 'Pembe gürültü ve yağmur';
+  @override
   String get soundFireWind => 'Ateş ve rüzgar';
+  @override
   String get soundStreamCrickets => 'Dere ve cırcır böcekleri';
+  @override
   String get soundChimesRain => 'Yağmurda rüzgar çanları';
+  @override
   String get soundCaveWind => 'Mağara damlaları ve rüzgar';
 }

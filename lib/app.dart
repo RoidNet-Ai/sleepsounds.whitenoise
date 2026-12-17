@@ -178,6 +178,7 @@ class _ShellState extends ConsumerState<_Shell> {
             ],
           ),
           bottomNavigationBar: NavigationBar(
+            height: 64,
             selectedIndex: shell.currentIndex,
             onDestinationSelected: (i) =>
                 shell.goBranch(i, initialLocation: i == shell.currentIndex),

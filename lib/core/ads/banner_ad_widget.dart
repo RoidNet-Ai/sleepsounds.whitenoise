@@ -41,6 +41,7 @@ class _BannerAdWidgetState extends ConsumerState<BannerAdWidget> {
         request: AdService.request(),
         listener: BannerAdListener(
           onAdLoaded: (_) {
+            AdService.log('banner loaded');
             _retry = 2;
             if (mounted) setState(() => _loaded = true);
           },

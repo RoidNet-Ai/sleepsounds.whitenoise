@@ -25,7 +25,10 @@ class NowPlayingBar extends ConsumerWidget {
 
     return Material(
       color: theme.colorScheme.surfaceContainerHigh,
-      child: InkWell(
+      child: Semantics(
+        button: true,
+        label: s.mixer,
+        child: InkWell(
         onTap: () => showMixerSheet(context),
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8),
@@ -49,9 +52,8 @@ class NowPlayingBar extends ConsumerWidget {
                     if (mixer.timerEndsAt != null)
                       Text(
                         s.timerEndsAt(
-                          DateFormat.jm(
-                            Localizations.localeOf(context).languageCode,
-                          ).format(mixer.timerEndsAt!),
+                          // Latin digits in every language.
+                          DateFormat.jm('en').format(mixer.timerEndsAt!),
                         ),
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
@@ -73,6 +75,7 @@ class NowPlayingBar extends ConsumerWidget {
               ),
             ],
           ),
+        ),
         ),
       ),
     );

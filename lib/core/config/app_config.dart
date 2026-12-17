@@ -13,8 +13,8 @@ class AppConfig {
   static const bool isReligiousApp = false;
   static const bool firebaseEnabled =
       true; // runtime-guarded: needs google-services.json
-  static const bool adsEnabled = true; // AdConfig: banner + app open
-  static const bool iapEnabled = false; // IAPConfig holds the hook points
+  static const bool adsEnabled = true; // AdConfig: all 5 formats, sleep-safe
+  static const bool iapEnabled = true; // RevenueCat, fail-closed gating
 
   static String get privacyPolicyUrl =>
       'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
@@ -43,7 +43,6 @@ class AppConfig {
   static String get whatsappChannelUrl =>
       'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
   static const String whatsappNumber = '+963933025098';
-  static const String contactPhone = '+963 933 025 098';
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final appName = isArabic ? appNameAr : appNameEn;

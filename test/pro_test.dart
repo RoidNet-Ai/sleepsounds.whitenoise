@@ -106,7 +106,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(_fonts);
 
-  test('without a key nothing is gated', () async {
+  test('without a key gating fails closed, free sounds stay open', () async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final c = ProviderContainer(overrides: [
@@ -116,8 +116,9 @@ void main() {
     addTearDown(c.dispose);
     final st = c.read(proProvider);
     expect(st.enabled, isFalse);
-    expect(st.gated, isFalse);
-    expect(st.soundUnlocked('thunderstorm'), isTrue);
+    expect(st.gated, isTrue);
+    expect(st.soundUnlocked('rain'), isTrue);
+    expect(st.soundUnlocked('heavy_storm'), isFalse);
   });
 
   testWidgets('gating, restore, session and welcome flags', (tester) async {
@@ -220,5 +221,47 @@ void main() {
       expect(s.curatedMixName('curated_focus'),
           isNot(en.curatedMixName('curated_focus')), reason: l);
     }
+  });
+
+  test('rewarded unlock opens everything and persists', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final c = ProviderContainer(overrides: [
+      prefsProvider.overrideWithValue(prefs),
+      proBackendProvider.overrideWithValue(FakePro()),
+    ]);
+    addTearDown(c.dispose);
+    expect(c.read(proProvider).gated, isTrue);
+    c.read(proProvider.notifier).grantRewardedUnlock();
+    final st = c.read(proProvider);
+    expect(st.rewardedActive, isTrue);
+    expect(st.gated, isFalse);
+    expect(st.soundUnlocked('heavy_storm'), isTrue);
+    expect(prefs.getInt(IAPConfig.rewardedUntilKey), isNotNull);
+  });
+
+  testWidgets('closing first paywall shows discount, closing that goes home',
+      (tester) async {
+    final c = await _pump(tester, FakePro());
+    await c.read(proProvider.notifier).loadOffers();
+    final ctx = tester.element(find.byType(RepaintBoundary).first);
+    GoRouter.of(ctx).push('/paywall');
+    await tester.pump();
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+    expect(find.textContaining('29.99'), findsWidgets);
+    await tester.tap(find.byIcon(Icons.close));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+    // Discount (welcome) offer with its real lower price.
+    expect(find.text('A welcome offer, once'), findsOneWidget);
+    expect(find.textContaining('17.99'), findsWidgets);
+    await tester.tap(find.byIcon(Icons.close));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+    expect(find.text('A welcome offer, once'), findsNothing);
   });
 }

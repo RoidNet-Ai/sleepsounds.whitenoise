@@ -128,6 +128,15 @@ abstract class Strings {
   String get noMixesYet;
   String get noMixesHint;
   String get deleteMix;
+  String get rewardedTitle;
+  String get rewardedBody;
+  String get rewardedButton;
+  String get rewardedDone;
+  String get rewardedFailed;
+  String get rewardedActive;
+  String get editLabel;
+  String get removeLabel;
+  String deleteMixConfirm(String name);
   String mixSoundsCount(int n);
 
   // Settings
@@ -360,7 +369,9 @@ class EnStrings extends Strings {
   String get catHome => 'Home';
   @override
   String get catTravel => 'Travel';
+  @override
   String get catBaby => 'Baby';
+  @override
   String get babyVolumeNote =>
       'For babies: keep the volume low and the phone well away from the crib. The American Academy of Pediatrics\' parenting site (healthychildren.org) warns that loud noise can harm children\'s hearing.';
 
@@ -388,21 +399,37 @@ class EnStrings extends Strings {
   String get soundCrickets => 'Night Crickets';
   @override
   String get soundFireplace => 'Fireplace';
+  @override
   String get soundBees => 'Bees';
+  @override
   String get soundCatPurr => 'Cat purring';
+  @override
   String get soundDawnBirds => 'Dawn birds';
+  @override
   String get soundForestMorning => 'Forest morning';
+  @override
   String get soundFrogsPond => 'Pond frogs';
+  @override
   String get soundHelicopter => 'Helicopter';
+  @override
   String get soundLibrary => 'Library';
+  @override
   String get soundLoons => 'Loons';
+  @override
   String get soundOwlNight => 'Night owl';
+  @override
   String get soundRainTent => 'Rain on tent';
+  @override
   String get soundRiverFlow => 'River flow';
+  @override
   String get soundSeaWavesRocks => 'Waves on rocks';
+  @override
   String get soundSeagulls => 'Seagulls';
+  @override
   String get soundTibetanBowl => 'Tibetan bowl';
+  @override
   String get soundWhale => 'Whale song';
+  @override
   String get soundWindTrees => 'Wind in trees';
   @override
   String get soundFan => 'Fan';
@@ -441,9 +468,13 @@ class EnStrings extends Strings {
   String get soundWashingMachine => 'Washing Machine';
   @override
   String get soundHeartbeat => 'Heartbeat';
+  @override
   String get soundBabyShush => 'Shushing';
+  @override
   String get soundBabyWomb => 'Womb heartbeat';
+  @override
   String get soundBabyPink => 'Soft pink noise';
+  @override
   String get soundBabyFan => 'Gentle fan';
   @override
   String get catFavorites => 'Favorites';
@@ -510,6 +541,27 @@ class EnStrings extends Strings {
   @override
   String get deleteMix => 'Delete mix';
   @override
+  String get rewardedTitle => 'Unlock all sounds tonight';
+  @override
+  String get rewardedBody =>
+      'Watch one short video. All 102 sounds and mixing open for 8 hours. No card needed.';
+  @override
+  String get rewardedButton => 'Watch video';
+  @override
+  String get rewardedDone => 'Done. All sounds are open for 8 hours.';
+  @override
+  String get rewardedFailed =>
+      'The video is not ready yet. Try again in a little while.';
+  @override
+  String get rewardedActive => 'All sounds are open now. Enjoy your night.';
+  @override
+  String get editLabel => 'Edit';
+  @override
+  String get removeLabel => 'Remove';
+  @override
+  String deleteMixConfirm(String name) =>
+      'Delete "$name"? Your other mixes stay as they are.';
+  @override
   String mixSoundsCount(int n) => '$n sounds';
 
   @override
@@ -569,6 +621,7 @@ class EnStrings extends Strings {
   @override
   String get aboutBody =>
       'Mix ambient sounds: noise colors are generated on your device in real time, and ambient scenes are bundled real recordings. No streaming, fully offline. Your mixes and settings stay on your device. Ads that are shown are served by Google AdMob.';
+  @override
   String get soundCredits => 'Sound credits';
   @override
   String get resetApp => 'Reset app data';
@@ -602,17 +655,23 @@ class EnStrings extends Strings {
   String get proTagline => 'Every sound and tool, ready for your night';
   @override
   String get proBenefitSounds =>
-      'All 39 sounds, including rain, storm and train';
+      'All 102 sounds, including rain, storm and train';
   @override
   String get proBenefitMixer => 'Layer sounds and save your own mixes';
+  @override
   String get notifChannelBedtime => 'Bedtime reminder';
+  @override
   String get notifChannelBedtimeDesc => 'Daily reminder to wind down with sleep sounds';
+  @override
   String get notifChannelTrial => 'Trial reminder';
+  @override
   String get notifChannelTrialDesc => 'Reminder before a free trial ends';
+  @override
   String get notifChannelWake => 'Wake-up alarm';
+  @override
   String get notifChannelWakeDesc => 'Gentle wake-up sounds that fade in';
   @override
-  String get proBenefitTimer => 'Sleep timer with gentle fade-out';
+  String get proBenefitTimer => 'Wake-up alarm with gentle fade-in';
   @override
   String get proBenefitAds => 'Remove all ads';
   @override
@@ -761,10 +820,10 @@ class EnStrings extends Strings {
   @override
   String get reasonMixer => 'Layering sounds is part of Pro.';
   @override
-  String get reasonTimer => 'The sleep timer is part of Pro.';
+  String get reasonTimer => 'This is part of Pro.';
   @override
   String get reasonSession =>
-      'That was your first night. Unlock all 39 sounds, mixes and the sleep timer.';
+      'That was your first night. Unlock all 102 sounds and mixes.';
   @override
   String get offerTitle => 'A welcome offer, once';
   @override
@@ -803,52 +862,99 @@ class EnStrings extends Strings {
     'curated_distant_storm' => 'Distant Storm',
     _ => id,
   };
+  @override
   String get soundDrizzle => 'Drizzle';
+  @override
   String get soundMonsoonRain => 'Monsoon rain';
+  @override
   String get soundPorchRain => 'Rain on porch';
+  @override
   String get soundRainGutter => 'Rain in gutter';
+  @override
   String get soundRollingThunder => 'Rolling thunder';
+  @override
   String get soundApproachingStorm => 'Approaching storm';
+  @override
   String get soundHeavyStorm => 'Heavy storm';
+  @override
   String get soundGentleSurf => 'Gentle surf';
+  @override
   String get soundDeepSwell => 'Deep swell';
+  @override
   String get soundStormySea => 'Stormy sea';
+  @override
   String get soundBabblingCreek => 'Babbling creek';
+  @override
   String get soundSlowRiver => 'Slow river';
+  @override
   String get soundFountain => 'Fountain';
+  @override
   String get soundBreeze => 'Breeze';
+  @override
   String get soundStormWind => 'Storm wind';
+  @override
   String get soundCanyonWind => 'Canyon wind';
+  @override
   String get soundWinterWind => 'Winter wind';
+  @override
   String get soundCracklingFire => 'Crackling fire';
+  @override
   String get soundEmbers => 'Embers';
+  @override
   String get soundDeskFan => 'Desk fan';
+  @override
   String get soundCeilingFan => 'Ceiling fan';
+  @override
   String get soundExhaustFan => 'Exhaust fan';
+  @override
   String get soundRainAndThunder => 'Rain and thunder';
+  @override
   String get soundWindAndRain => 'Wind and rain';
+  @override
   String get soundOceanWind => 'Ocean wind';
+  @override
   String get soundFireCrickets => 'Fire and crickets';
+  @override
   String get soundRainCrickets => 'Rain and crickets';
+  @override
   String get soundStreamWind => 'Stream and wind';
+  @override
   String get soundThunderOcean => 'Thunder over ocean';
+  @override
   String get soundChimesBreeze => 'Chimes in breeze';
+  @override
   String get soundWaterfallRain => 'Waterfall and rain';
+  @override
   String get soundNightForest => 'Night forest';
+  @override
   String get soundRainFan => 'Rain with fan';
+  @override
   String get soundTrainRain => 'Train in rain';
+  @override
   String get soundShushRain => 'Shush and rain';
+  @override
   String get soundHeartbeatShush => 'Heartbeat and shush';
+  @override
   String get soundBrownRain => 'Brown noise and rain';
+  @override
   String get soundPinkOcean => 'Pink noise and ocean';
+  @override
   String get soundAirplaneRain => 'Airplane in rain';
+  @override
   String get soundCarRain => 'Car ride in rain';
+  @override
   String get soundWhiteFan => 'White noise and fan';
+  @override
   String get soundBrownWind => 'Brown noise and wind';
+  @override
   String get soundPinkRain => 'Pink noise and rain';
+  @override
   String get soundFireWind => 'Fire and wind';
+  @override
   String get soundStreamCrickets => 'Stream and crickets';
+  @override
   String get soundChimesRain => 'Chimes in rain';
+  @override
   String get soundCaveWind => 'Cave drips and wind';
 }
 
@@ -910,7 +1016,9 @@ class ArStrings extends Strings {
   String get catHome => 'المنزل';
   @override
   String get catTravel => 'سفر';
+  @override
   String get catBaby => 'رضّع';
+  @override
   String get babyVolumeNote =>
       'للرضّع: اخفض الصوت وأبعد الهاتف عن المهد. يحذر موقع الأكاديمية الأمريكية لطب الأطفال (healthychildren.org) من أن الضوضاء العالية قد تضر بسمع الأطفال.';
 
@@ -938,21 +1046,37 @@ class ArStrings extends Strings {
   String get soundCrickets => 'صرصرة الليل';
   @override
   String get soundFireplace => 'موقد نار';
+  @override
   String get soundBees => 'نحل';
+  @override
   String get soundCatPurr => 'خرخرة قطة';
+  @override
   String get soundDawnBirds => 'طيور الفجر';
+  @override
   String get soundForestMorning => 'صباح الغابة';
+  @override
   String get soundFrogsPond => 'ضفادع البركة';
+  @override
   String get soundHelicopter => 'مروحية';
+  @override
   String get soundLibrary => 'مكتبة';
+  @override
   String get soundLoons => 'طيور الغواص';
+  @override
   String get soundOwlNight => 'بومة الليل';
+  @override
   String get soundRainTent => 'مطر على الخيمة';
+  @override
   String get soundRiverFlow => 'تدفق النهر';
+  @override
   String get soundSeaWavesRocks => 'أمواج على الصخور';
+  @override
   String get soundSeagulls => 'نوارس';
+  @override
   String get soundTibetanBowl => 'وعاء التبت';
+  @override
   String get soundWhale => 'غناء الحوت';
+  @override
   String get soundWindTrees => 'رياح في الأشجار';
   @override
   String get soundFan => 'مروحة';
@@ -991,9 +1115,13 @@ class ArStrings extends Strings {
   String get soundWashingMachine => 'غسالة';
   @override
   String get soundHeartbeat => 'نبض القلب';
+  @override
   String get soundBabyShush => 'صوت الششش';
+  @override
   String get soundBabyWomb => 'نبض الرحم';
+  @override
   String get soundBabyPink => 'ضوضاء وردية ناعمة';
+  @override
   String get soundBabyFan => 'مروحة هادئة';
   @override
   String get catFavorites => 'المفضلة';
@@ -1059,6 +1187,26 @@ class ArStrings extends Strings {
   @override
   String get deleteMix => 'حذف الخلطة';
   @override
+  String get rewardedTitle => 'افتح كل الأصوات الليلة';
+  @override
+  String get rewardedBody =>
+      'شاهد فيديو قصيرًا واحدًا. تُفتح الأصوات الـ102 كلها والمزج لمدة 8 ساعات. لا حاجة لبطاقة.';
+  @override
+  String get rewardedButton => 'شاهد الفيديو';
+  @override
+  String get rewardedDone => 'تم. كل الأصوات مفتوحة لمدة 8 ساعات.';
+  @override
+  String get rewardedFailed => 'الفيديو غير جاهز بعد. حاول بعد قليل.';
+  @override
+  String get rewardedActive => 'كل الأصوات مفتوحة الآن. ليلة هادئة.';
+  @override
+  String get editLabel => 'تعديل';
+  @override
+  String get removeLabel => 'إزالة';
+  @override
+  String deleteMixConfirm(String name) =>
+      'حذف "$name"؟ تبقى خلطاتك الأخرى كما هي.';
+  @override
   String mixSoundsCount(int n) => '$n أصوات';
 
   @override
@@ -1080,11 +1228,11 @@ class ArStrings extends Strings {
   @override
   String get fadeDuration => 'مدة الخفوت';
   @override
-  String get fadeShort => '٣٠ ثانية';
+  String get fadeShort => '30 ثانية';
   @override
   String get fadeMedium => 'دقيقتان';
   @override
-  String get fadeLong => '٥ دقائق';
+  String get fadeLong => '5 دقائق';
   @override
   String get keepPlayingNote =>
       'يستمر التشغيل والشاشة مطفأة. استخدم مؤقت النوم للإيقاف التلقائي.';
@@ -1102,7 +1250,7 @@ class ArStrings extends Strings {
   @override
   String get feedback => 'أرسل ملاحظات';
   @override
-  String get feedbackSubject => 'ملاحظات تطبيق أصوات النوم';
+  String get feedbackSubject => 'أصوات النوم: ملاحظات';
   @override
   String get privacyPolicy => 'سياسة الخصوصية';
   @override
@@ -1118,6 +1266,7 @@ class ArStrings extends Strings {
   @override
   String get aboutBody =>
       'امزج أصواتًا محيطة: أصوات الضوضاء تُولَّد على جهازك لحظيًا، والمشاهد المحيطة تسجيلات حقيقية مضمّنة. لا بث، وتعمل دون إنترنت بالكامل. خلطاتك وإعداداتك تبقى على جهازك. الإعلانات التي تظهر تقدمها Google AdMob.';
+  @override
   String get soundCredits => 'مصادر الأصوات';
   @override
   String get resetApp => 'إعادة تعيين بيانات التطبيق';
@@ -1151,17 +1300,23 @@ class ArStrings extends Strings {
   String get proTagline => 'كل الأصوات والأدوات جاهزة لليلتك';
   @override
   String get proBenefitSounds =>
-      'كل الأصوات الـ39 ومنها المطر والعاصفة والقطار';
+      'كل الأصوات الـ102 ومنها المطر والعاصفة والقطار';
   @override
   String get proBenefitMixer => 'امزج الأصوات';
+  @override
   String get notifChannelBedtime => 'تذكير وقت النوم';
+  @override
   String get notifChannelBedtimeDesc => 'تذكير يومي بالاسترخاء مع أصوات النوم';
+  @override
   String get notifChannelTrial => 'تذكير التجربة';
+  @override
   String get notifChannelTrialDesc => 'تذكير قبل انتهاء التجربة المجانية';
+  @override
   String get notifChannelWake => 'منبه الاستيقاظ';
+  @override
   String get notifChannelWakeDesc => 'أصوات استيقاظ لطيفة تعلو تدريجياً';
   @override
-  String get proBenefitTimer => 'مؤقت النوم مع خفوت تدريجي';
+  String get proBenefitTimer => 'منبه استيقاظ يعلو بهدوء';
   @override
   String get proBenefitAds => 'إزالة كل الإعلانات';
   @override
@@ -1308,10 +1463,10 @@ class ArStrings extends Strings {
   @override
   String get reasonMixer => 'دمج الأصوات ضمن برو.';
   @override
-  String get reasonTimer => 'مؤقت النوم ضمن برو.';
+  String get reasonTimer => 'هذا ضمن برو.';
   @override
   String get reasonSession =>
-      'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ39 والخلطات ومؤقت النوم.';
+      'كانت هذه ليلتك الأولى. افتح كل الأصوات الـ102 والخلطات.';
   @override
   String get offerTitle => 'عرض ترحيب، مرة واحدة';
   @override
@@ -1350,52 +1505,99 @@ class ArStrings extends Strings {
     'curated_distant_storm' => 'عاصفة بعيدة',
     _ => id,
   };
+  @override
   String get soundDrizzle => 'رذاذ خفيف';
+  @override
   String get soundMonsoonRain => 'مطر موسمي';
+  @override
   String get soundPorchRain => 'مطر على الشرفة';
+  @override
   String get soundRainGutter => 'مطر في المزراب';
+  @override
   String get soundRollingThunder => 'رعد متداول';
+  @override
   String get soundApproachingStorm => 'عاصفة تقترب';
+  @override
   String get soundHeavyStorm => 'عاصفة شديدة';
+  @override
   String get soundGentleSurf => 'أمواج هادئة';
+  @override
   String get soundDeepSwell => 'مد عميق';
+  @override
   String get soundStormySea => 'بحر عاصف';
+  @override
   String get soundBabblingCreek => 'جدول مرقرق';
+  @override
   String get soundSlowRiver => 'نهر بطيء';
+  @override
   String get soundFountain => 'نافورة';
+  @override
   String get soundBreeze => 'نسيم عليل';
+  @override
   String get soundStormWind => 'ريح عاصفة';
+  @override
   String get soundCanyonWind => 'ريح الوادي';
+  @override
   String get soundWinterWind => 'ريح الشتاء';
+  @override
   String get soundCracklingFire => 'نار تطرق';
+  @override
   String get soundEmbers => 'جمر متقد';
+  @override
   String get soundDeskFan => 'مروحة مكتب';
+  @override
   String get soundCeilingFan => 'مروحة سقف';
+  @override
   String get soundExhaustFan => 'مروحة شفط';
+  @override
   String get soundRainAndThunder => 'مطر ورعد';
+  @override
   String get soundWindAndRain => 'ريح ومطر';
+  @override
   String get soundOceanWind => 'ريح المحيط';
+  @override
   String get soundFireCrickets => 'نار وصراصير';
+  @override
   String get soundRainCrickets => 'مطر وصراصير';
+  @override
   String get soundStreamWind => 'جدول وريح';
+  @override
   String get soundThunderOcean => 'رعد فوق المحيط';
+  @override
   String get soundChimesBreeze => 'أجراس في النسيم';
+  @override
   String get soundWaterfallRain => 'شلال ومطر';
+  @override
   String get soundNightForest => 'غابة الليل';
+  @override
   String get soundRainFan => 'مطر مع مروحة';
+  @override
   String get soundTrainRain => 'قطار في المطر';
+  @override
   String get soundShushRain => 'هسهسة ومطر';
+  @override
   String get soundHeartbeatShush => 'نبض وهسهسة';
+  @override
   String get soundBrownRain => 'ضجيج بني ومطر';
+  @override
   String get soundPinkOcean => 'ضجيج وردي ومحيط';
+  @override
   String get soundAirplaneRain => 'طائرة في المطر';
+  @override
   String get soundCarRain => 'قيادة في المطر';
+  @override
   String get soundWhiteFan => 'ضجيج أبيض ومروحة';
+  @override
   String get soundBrownWind => 'ضجيج بني وريح';
+  @override
   String get soundPinkRain => 'ضجيج وردي ومطر';
+  @override
   String get soundFireWind => 'نار وريح';
+  @override
   String get soundStreamCrickets => 'جدول وصراصير';
+  @override
   String get soundChimesRain => 'أجراس في المطر';
+  @override
   String get soundCaveWind => 'قطرات كهف وريح';
 }
 

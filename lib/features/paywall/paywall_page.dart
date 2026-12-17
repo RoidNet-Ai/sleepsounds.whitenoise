@@ -65,8 +65,10 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     }
   }
 
+  // Latin digits (0-9) in every language: format with the 'en' locale so
+  // Arabic never renders Arabic-Indic digits in prices.
   String _money(double v, String code, String lang) =>
-      NumberFormat.simpleCurrency(locale: lang, name: code).format(v);
+      NumberFormat.simpleCurrency(locale: 'en', name: code).format(v);
 
   String _reason(Strings s) => switch (widget.args.reason) {
     PaywallReason.sound => s.reasonSound,

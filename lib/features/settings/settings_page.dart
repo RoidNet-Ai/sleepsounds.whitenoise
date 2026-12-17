@@ -89,7 +89,7 @@ class SettingsPage extends ConsumerWidget {
       return;
     }
     final pro = ref.read(proProvider);
-    if (pro.enabled && !pro.isPro) {
+    if (!pro.fullyUnlocked) {
       showPaywall(context);
       return;
     }
@@ -220,7 +220,7 @@ class SettingsPage extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 24),
           children: [
-            if (pro.enabled) ...[
+            ...[
               Card(
                 child: Column(
                   children: [

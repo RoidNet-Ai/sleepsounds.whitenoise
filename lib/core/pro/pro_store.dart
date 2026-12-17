@@ -150,9 +150,11 @@ class ProState {
     this.busy = false,
     this.offersFailed = false,
     this.sessionPaywallPending = false,
+    this.rewardedUntil,
   });
 
-  /// IAP is configured (a RevenueCat key exists). When false nothing is locked.
+  /// IAP is configured (a RevenueCat key exists). Gating does not depend on
+  /// it: without a key the paid sounds stay locked and the free ones open.
   final bool enabled;
   final bool isPro;
   final List<ProOffer> offers;
@@ -164,11 +166,21 @@ class ProState {
   /// First sleep session ended: the shell shows the paywall once.
   final bool sessionPaywallPending;
 
-  /// Locked state: IAP configured and no active entitlement.
-  bool get gated => enabled && !isPro;
+  /// Rewarded unlock expiry (one video opens everything for 8 hours).
+  final DateTime? rewardedUntil;
+
+  bool get rewardedActive =>
+      rewardedUntil != null && rewardedUntil!.isAfter(DateTime.now());
+
+  /// Everything is open: Pro, or a rewarded unlock that has not expired.
+  bool get fullyUnlocked => isPro || rewardedActive;
+
+  /// Locked state: no Pro and no rewarded unlock. Fail-closed even when
+  /// RevenueCat has no key or failed to load.
+  bool get gated => !fullyUnlocked;
 
   bool soundUnlocked(String id) =>
-      !gated || IAPConfig.freeSoundIds.contains(id);
+      fullyUnlocked || IAPConfig.freeSoundIds.contains(id);
 
   ProState copyWith({
     bool? enabled,
@@ -179,6 +191,7 @@ class ProState {
     bool? busy,
     bool? offersFailed,
     bool? sessionPaywallPending,
+    DateTime? Function()? rewardedUntil,
   }) => ProState(
     enabled: enabled ?? this.enabled,
     isPro: isPro ?? this.isPro,
@@ -188,6 +201,7 @@ class ProState {
     busy: busy ?? this.busy,
     offersFailed: offersFailed ?? this.offersFailed,
     sessionPaywallPending: sessionPaywallPending ?? this.sessionPaywallPending,
+    rewardedUntil: rewardedUntil != null ? rewardedUntil() : this.rewardedUntil,
   );
 }
 
@@ -196,9 +210,17 @@ class ProController extends Notifier<ProState> {
 
   @override
   ProState build() {
-    final cached = ref.read(prefsProvider).getBool(IAPConfig.premiumStatusKey);
+    final prefs = ref.read(prefsProvider);
+    final cached = prefs.getBool(IAPConfig.premiumStatusKey);
     AdService.proActive = cached ?? false;
-    return ProState(enabled: _backend.configured, isPro: cached ?? false);
+    final untilMs = prefs.getInt(IAPConfig.rewardedUntilKey);
+    return ProState(
+      enabled: _backend.configured,
+      isPro: cached ?? false,
+      rewardedUntil: untilMs == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(untilMs),
+    );
   }
 
   /// Called once at launch. Safe without a key or plugin.
@@ -276,6 +298,17 @@ class ProController extends Notifier<ProState> {
 
   void sessionPaywallConsumed() =>
       state = state.copyWith(sessionPaywallPending: false);
+
+  /// Grants the rewarded unlock. Called only from onUserEarnedReward.
+  void grantRewardedUnlock() {
+    final until = DateTime.now().add(
+      const Duration(hours: IAPConfig.rewardedHours),
+    );
+    ref
+        .read(prefsProvider)
+        .setInt(IAPConfig.rewardedUntilKey, until.millisecondsSinceEpoch);
+    state = state.copyWith(rewardedUntil: () => until);
+  }
 }
 
 final proBackendProvider = Provider<ProBackend>((ref) => RevenueCatBackend());

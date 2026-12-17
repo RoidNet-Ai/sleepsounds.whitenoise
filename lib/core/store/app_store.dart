@@ -262,6 +262,26 @@ class AppStore extends Notifier<AppState> {
     await _persistMixes();
   }
 
+  /// Renames a saved mix, keeping its sounds and volumes.
+  Future<void> renameMix(String id, String name) async {
+    state = state.copyWith(
+      savedMixes: [
+        for (final m in state.savedMixes)
+          if (m.id == id)
+            SavedMix(
+              id: m.id,
+              name: name,
+              volumes: m.volumes,
+              createdAt: m.createdAt,
+              curated: m.curated,
+            )
+          else
+            m,
+      ],
+    );
+    await _persistMixes();
+  }
+
   Future<void> deleteMix(String id) async {
     state = state.copyWith(
       savedMixes: state.savedMixes.where((m) => m.id != id).toList(),
