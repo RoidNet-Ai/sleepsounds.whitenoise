@@ -124,7 +124,9 @@ jobs:
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
-        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY=$RC_ANDROID_KEY --dart-define=RC_IOS_KEY=$RC_IOS_KEY
+        run: |
+          rm -f android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+          flutter build appbundle --release --dart-define=RC_ANDROID_KEY=$RC_ANDROID_KEY --dart-define=RC_IOS_KEY=$RC_IOS_KEY
 
 
       # --- Build APKs ---
@@ -133,7 +135,9 @@ jobs:
         env:
           RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
           RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
-        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY=$RC_ANDROID_KEY --dart-define=RC_IOS_KEY=$RC_IOS_KEY
+        run: |
+          rm -f android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+          flutter build apk --release --target-platform android-arm64 --dart-define=RC_ANDROID_KEY=$RC_ANDROID_KEY --dart-define=RC_IOS_KEY=$RC_IOS_KEY
 
 
       # --- Create GitHub Release ---
