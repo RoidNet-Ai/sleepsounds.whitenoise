@@ -20,9 +20,7 @@
 	<string>6.0</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>Sleep Sounds uses this identifier to show ads that match your interests. Choosing Ask App Not to Track still shows ads, just less relevant ones.</string>
-	<key>SKAdNetworkItems</key>
+<key>SKAdNetworkItems</key>
 	<array>
 		<dict><key>SKAdNetworkIdentifier</key><string>cstr6suwn9.skadnetwork</string></dict>
 		<dict><key>SKAdNetworkIdentifier</key><string>4fzdc2evr5.skadnetwork</string></dict>
