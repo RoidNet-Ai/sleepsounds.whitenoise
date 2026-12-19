@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ad_config.dart';
@@ -23,9 +22,9 @@ class AdService {
   static bool _canRequest = false;
 
   /// True when iOS tracking was denied/restricted: request non-personalized ads.
-  static bool nonPersonalized = false;
+  static bool nonPersonalized = true;
 
-  static AdRequest request() => AdRequest(nonPersonalizedAds: nonPersonalized);
+  static AdRequest request() => AdRequest(nonPersonalizedAds: true);
 
   /// True while the user has Pro: no ad is requested, shown or kept.
   static bool proActive = false;
@@ -67,13 +66,7 @@ class AdService {
       if (Platform.isIOS) {
         // ATT prompt once the app is active, before any ad request.
         await Future.delayed(const Duration(milliseconds: 1200));
-        try {
-          final st =
-              await AppTrackingTransparency.requestTrackingAuthorization();
-          nonPersonalized = st != TrackingStatus.authorized;
-        } catch (_) {
-          nonPersonalized = true;
-        }
+
       }
       final done = Completer<void>();
       ConsentInformation.instance.requestConsentInfoUpdate(

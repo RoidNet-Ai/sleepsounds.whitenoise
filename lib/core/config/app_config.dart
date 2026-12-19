@@ -1,3 +1,5 @@
+import 'ad_config.dart';
+
 /// Unified app configuration. All app-specific metadata and external links
 /// live here; nothing is hardcoded elsewhere (RoidNet standards).
 class AppConfig {
@@ -13,7 +15,7 @@ class AppConfig {
   static const bool isReligiousApp = false;
   static const bool firebaseEnabled =
       true; // runtime-guarded: needs google-services.json
-  static const bool adsEnabled = true; // AdConfig: all 5 formats, sleep-safe
+  static bool get adsEnabled => AdConfig.isConfigured;
   static const bool iapEnabled = true; // RevenueCat, fail-closed gating
 
   static String get privacyPolicyUrl =>
