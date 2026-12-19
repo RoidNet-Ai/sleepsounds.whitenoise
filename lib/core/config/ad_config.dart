@@ -37,35 +37,56 @@ class AdConfig {
 
   // Google test ad unit IDs (debug / profile / proof)
   static const String _t = 'ca-app-pub-3940256099942544';
-  static const String '' = '$_t/6300978111';
   static const String _testAppOpenAndroid = '$_t/9257395921';
   static const String _testInterstitialAndroid = '$_t/1033173712';
   static const String _testRewardedAndroid = '$_t/5224354917';
   static const String _testNativeAndroid = '$_t/2247696110';
-  static const String '' = '$_t/2934735716';
   static const String _testAppOpenIos = '$_t/5575463023';
   static const String _testInterstitialIos = '$_t/4411468910';
   static const String _testRewardedIos = '$_t/1712485313';
   static const String _testNativeIos = '$_t/3986624511';
 
-  static String _pick(String android, String ios, String tAndroid, String tIos) {
+  static String _pick(
+    String android,
+    String ios,
+    String tAndroid,
+    String tIos,
+  ) {
     if (_useTest) return Platform.isAndroid ? tAndroid : tIos;
     return Platform.isAndroid ? android : ios;
   }
 
-  static String get bannerAdUnitId =>
-      _pick(bannerAndroid, bannerIos, '', '');
+  /// App-open ads are OFF in this app.
+  ///
+  /// A sleep-sounds app is used in a bedroom, often by a child, and an app-open
+  /// ad is a full-screen ad the moment the app comes back to the foreground: it
+  /// interrupts the thing the app exists to do. Play's Families ad format rules
+  /// prohibit disruptive advertising that interferes with normal use, and this is
+  /// the placement that does. The unit id stays so the placement can be turned
+  /// back on deliberately, but nothing shows it.
+  static const bool appOpenEnabled = false;
+
+  static String get bannerAdUnitId => _pick(bannerAndroid, bannerIos, '', '');
   static String get appOpenAdUnitId =>
       _pick(appOpenAndroid, appOpenIos, _testAppOpenAndroid, _testAppOpenIos);
-  static String get interstitialAdUnitId => _pick(interstitialAndroid,
-      interstitialIos, _testInterstitialAndroid, _testInterstitialIos);
-  static String get rewardedAdUnitId =>
-      _pick(rewardedAndroid, rewardedIos, _testRewardedAndroid, _testRewardedIos);
+  static String get interstitialAdUnitId => _pick(
+    interstitialAndroid,
+    interstitialIos,
+    _testInterstitialAndroid,
+    _testInterstitialIos,
+  );
+  static String get rewardedAdUnitId => _pick(
+    rewardedAndroid,
+    rewardedIos,
+    _testRewardedAndroid,
+    _testRewardedIos,
+  );
   static String get nativeAdUnitId =>
       _pick(nativeAndroid, nativeIos, _testNativeAndroid, _testNativeIos);
 
   /// True only when a real unit id is configured for this build.
   /// No test id is ever used as a fallback: without a real unit the app
   /// shows no ads at all.
-  static bool get isConfigured => bannerAndroid.isNotEmpty || bannerIos.isNotEmpty;
+  static bool get isConfigured =>
+      bannerAndroid.isNotEmpty || bannerIos.isNotEmpty;
 }

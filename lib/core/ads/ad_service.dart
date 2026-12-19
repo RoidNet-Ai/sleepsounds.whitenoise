@@ -66,7 +66,6 @@ class AdService {
       if (Platform.isIOS) {
         // ATT prompt once the app is active, before any ad request.
         await Future.delayed(const Duration(milliseconds: 1200));
-
       }
       final done = Completer<void>();
       ConsentInformation.instance.requestConsentInfoUpdate(
@@ -148,6 +147,7 @@ class AdService {
               const Duration(seconds: 30));
 
   static void showAppOpen() {
+    if (!AdConfig.appOpenEnabled) return;
     final ad = _appOpen;
     if (ad == null || _fullScreenBlocked) return;
     if (!AdConfig.proofMode &&
@@ -188,7 +188,10 @@ class AdService {
   static bool _loadingInterstitial = false;
 
   static void _loadInterstitial() {
-    if (!_canRequest || proActive || _loadingInterstitial || _interstitial != null) {
+    if (!_canRequest ||
+        proActive ||
+        _loadingInterstitial ||
+        _interstitial != null) {
       return;
     }
     _loadingInterstitial = true;
