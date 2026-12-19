@@ -37,12 +37,12 @@ class AdConfig {
 
   // Google test ad unit IDs (debug / profile / proof)
   static const String _t = 'ca-app-pub-3940256099942544';
-  static const String _testBannerAndroid = '$_t/6300978111';
+  static const String '' = '$_t/6300978111';
   static const String _testAppOpenAndroid = '$_t/9257395921';
   static const String _testInterstitialAndroid = '$_t/1033173712';
   static const String _testRewardedAndroid = '$_t/5224354917';
   static const String _testNativeAndroid = '$_t/2247696110';
-  static const String _testBannerIos = '$_t/2934735716';
+  static const String '' = '$_t/2934735716';
   static const String _testAppOpenIos = '$_t/5575463023';
   static const String _testInterstitialIos = '$_t/4411468910';
   static const String _testRewardedIos = '$_t/1712485313';
@@ -54,7 +54,7 @@ class AdConfig {
   }
 
   static String get bannerAdUnitId =>
-      _pick(bannerAndroid, bannerIos, _testBannerAndroid, _testBannerIos);
+      _pick(bannerAndroid, bannerIos, '', '');
   static String get appOpenAdUnitId =>
       _pick(appOpenAndroid, appOpenIos, _testAppOpenAndroid, _testAppOpenIos);
   static String get interstitialAdUnitId => _pick(interstitialAndroid,
