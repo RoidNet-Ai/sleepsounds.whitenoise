@@ -55,6 +55,10 @@ Map<String, Object> _seed(
     if (extras) 'favoriteMixes': ['curated_night_train'],
     if (extras) 'reminderMinutes': 1350,
     'onboarded': onboarded,
+    // The store set shows the app as a paying user has it. Without this the
+    // sounds grid leads with the rewarded unlock card, which asks for a video
+    // before you see the thing the frame is selling.
+    'is_pro': true,
     'languageCode': language,
     'themeCode': 'dark',
     // Pre-seed an active (paused) mix so the mini-player shows.
@@ -98,12 +102,27 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 Future<void> _shot(WidgetTester tester, String name, {Finder? from}) async {
+  _produced.add(name);
   final ro = tester.renderObject<RenderRepaintBoundary>(
       from ?? find.byType(RepaintBoundary).first);
   await tester.runAsync(() async {
     final img = await ro.toImage(pixelRatio: 3.0);
     final bytes = await img.toByteData(format: ImageByteFormat.png);
-    await File('test/goldens/$name').writeAsBytes(bytes!.buffer.asUint8List());
+    final file = File('test/goldens/$name');
+    final rendered = bytes!.buffer.asUint8List();
+    // A plain test run must never re-baseline a tracked frame: it silently
+    // refreshed the committed set, so a frame that no longer described the app
+    // read as current. Written only when SHOT_WRITE=1 is set.
+    if (Platform.environment['SHOT_WRITE'] == '1') {
+      file.parent.createSync(recursive: true);
+      await file.writeAsBytes(rendered);
+    } else if (!file.existsSync()) {
+      fail('${file.path} is missing. Create the set deliberately with: '
+          'SHOT_WRITE=1 flutter test test/screenshot_test.dart');
+    } else if (!_sameBytes(await file.readAsBytes(), rendered)) {
+      fail('${file.path} no longer matches the app. If the frame should change, '
+          're-shoot it deliberately with: SHOT_WRITE=1 flutter test test/screenshot_test.dart');
+    }
   });
 }
 
@@ -125,11 +144,93 @@ Future<void> _tapCategoryChip(WidgetTester tester, String label) async {
       break;
     } catch (_) {}
   }
-  await tester.tap(find.text(label).first);
+  // dragUntilVisible leaves a chip straddling the edge of the row, so its
+  // centre is outside the viewport and `tap` lands nowhere: the run warned
+  // "center is off the left edge" and stayed green, and every frame after it
+  // showed the previous category. Reveal it fully, tap it, then check the tap
+  // actually selected something.
+  final chip = find.ancestor(
+      of: find.text(label).first, matching: find.byType(FilterChip));
+  await tester.ensureVisible(chip);
+  await tester.pump();
+  await tester.tap(chip);
+  await tester.pump();
+  if (tester.widget<FilterChip>(chip).selected != true) {
+    fail('tapping "$label" left it unselected, so the frames after it show the '
+        'wrong category. The chip row is lazy: reveal the chip before tapping.');
+  }
+}
+
+/// The scrollable the sounds grid actually lives in. It used to be a GridView;
+/// the page renders a CustomScrollView with a SliverGrid now, so a drag aimed at
+/// `find.byType(GridView)` found nothing and threw `Bad state: No element` in
+/// every store-screenshot test. Every frame after that drag was then shot by
+/// nothing, and the set still looked maintained because nothing counted it.
+Finder _soundList() => find.byType(CustomScrollView).first;
+
+/// The frames the set is meant to contain, so a run that walks fewer of them
+/// cannot pass. Keyed off the same per-language list the tests shoot.
+Set<String> _plan() {
+  const langs = ['en', 'ar', 'de', 'tr', 'es', 'fr'];
+  const perLang = [
+    'shot_sounds',
+    'shot_nature',
+    'shot_mixer',
+    'shot_mixes',
+    'shot_settings',
+    'feat_favorites',
+    'feat_water',
+    'feat_night',
+    'feat_mixes',
+    'feat_settings',
+  ];
+  return {
+    for (final l in langs)
+      for (final n in perLang) l == 'en' ? '$n.png' : '${n}_$l.png',
+    for (final l in langs) 'stats_$l.png',
+    'shot_onboarding.png',
+    'shot_onboarding_ar.png',
+    'empty_favorites.png',
+    'empty_favorites_ar.png',
+    'empty_search.png',
+  };
+}
+
+/// Every frame this run actually produced.
+final Set<String> _produced = <String>{};
+
+/// Byte-for-byte comparison, so a run that changes nothing writes nothing.
+bool _sameBytes(List<int> a, List<int> b) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] != b[i]) return false;
+  }
+  return true;
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  tearDownAll(() {
+    final plan = _plan();
+    final byLang = <String, int>{};
+    for (final n in _produced) {
+      final m = RegExp(r'_([a-z]{2})\.png$').firstMatch(n);
+      final l = m?.group(1) ?? 'en';
+      byLang[l] = (byLang[l] ?? 0) + 1;
+    }
+    final langs = (byLang.keys.toList()..sort())
+        .map((l) => '$l=${byLang[l]}')
+        .join(' ');
+    // Printed whether or not the run is green: a frame count is the only thing
+    // that says the capture walked the whole plan.
+    print('store frames: ${_produced.length}/${plan.length} ($langs)');
+    final missing = plan.difference(_produced).toList()..sort();
+    if (missing.isNotEmpty) {
+      fail('the capture produced ${_produced.length} of ${plan.length} '
+          'frames; never shot: $missing');
+    }
+  });
 
   setUpAll(() async {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -151,10 +252,10 @@ void main() {
     _go(tester, '/sounds');
     await _settle(tester);
     await _shot(tester, 'shot_sounds.png');
-    await tester.drag(find.byType(GridView).first, const Offset(0, -420));
+    await tester.drag(_soundList(), const Offset(0, -420));
     await _settle(tester);
     await _shot(tester, 'shot_nature.png');
-    await tester.drag(find.byType(GridView).first, const Offset(0, 900));
+    await tester.drag(_soundList(), const Offset(0, 900));
     await _settle(tester);
     {
       final ctx = tester.element(find.byType(Scaffold).first);
@@ -216,10 +317,10 @@ void main() {
     _go(tester, '/sounds');
     await _settle(tester);
     await _shot(tester, 'shot_sounds_ar.png');
-    await tester.drag(find.byType(GridView).first, const Offset(0, -420));
+    await tester.drag(_soundList(), const Offset(0, -420));
     await _settle(tester);
     await _shot(tester, 'shot_nature_ar.png');
-    await tester.drag(find.byType(GridView).first, const Offset(0, 900));
+    await tester.drag(_soundList(), const Offset(0, 900));
     await _settle(tester);
     {
       final ctx = tester.element(find.byType(Scaffold).first);
@@ -293,10 +394,10 @@ void main() {
       _go(tester, '/sounds');
       await _settle(tester);
       await _shot(tester, 'shot_sounds_$lang.png');
-      await tester.drag(find.byType(GridView).first, const Offset(0, -420));
+      await tester.drag(_soundList(), const Offset(0, -420));
       await _settle(tester);
       await _shot(tester, 'shot_nature_$lang.png');
-      await tester.drag(find.byType(GridView).first, const Offset(0, 900));
+      await tester.drag(_soundList(), const Offset(0, 900));
       await _settle(tester);
       {
         final ctx = tester.element(find.byType(Scaffold).first);
