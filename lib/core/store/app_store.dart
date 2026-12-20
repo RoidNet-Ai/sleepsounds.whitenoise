@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:clock/clock.dart';
 
 final prefsProvider = Provider<SharedPreferences>((ref) {
   throw UnimplementedError('override in main');
@@ -253,10 +254,10 @@ class AppStore extends Notifier<AppState> {
 
   Future<void> saveMix(String name, Map<String, double> volumes) async {
     final mix = SavedMix(
-      id: 'mix_${DateTime.now().millisecondsSinceEpoch}',
+      id: 'mix_${clock.now().millisecondsSinceEpoch}',
       name: name,
       volumes: Map.of(volumes),
-      createdAt: DateTime.now(),
+      createdAt: clock.now(),
     );
     state = state.copyWith(savedMixes: [...state.savedMixes, mix]);
     await _persistMixes();

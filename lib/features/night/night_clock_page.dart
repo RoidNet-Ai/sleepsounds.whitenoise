@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audio/audio_engine.dart';
 import '../../core/l10n/strings.dart';
+import 'package:clock/clock.dart';
 
 /// Opens the full-screen night clock above the app shell.
 Future<void> openNightClock(BuildContext context) {
@@ -32,7 +33,7 @@ class NightClockPage extends ConsumerStatefulWidget {
 
 class _NightClockPageState extends ConsumerState<NightClockPage> {
   Timer? _tick;
-  DateTime _now = DateTime.now();
+  DateTime _now = clock.now();
   double _brightness = 0.4;
 
   @override
@@ -41,7 +42,7 @@ class _NightClockPageState extends ConsumerState<NightClockPage> {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     WakelockPlus.enable().catchError((_) {});
     _tick = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (mounted) setState(() => _now = DateTime.now());
+      if (mounted) setState(() => _now = clock.now());
     });
   }
 

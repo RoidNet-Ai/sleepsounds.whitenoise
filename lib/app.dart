@@ -18,6 +18,7 @@ import 'features/settings/settings_page.dart';
 import 'features/sounds/sounds_page.dart';
 import 'features/splash/splash_page.dart';
 import 'features/player/now_playing_bar.dart';
+import 'package:clock/clock.dart';
 
 /// Resolves the effective locale from the user's language preference.
 Locale effectiveLocale(AppState app) {
@@ -152,7 +153,7 @@ class _ShellState extends ConsumerState<_Shell> {
           shell.goBranch(0);
           return;
         }
-        final now = DateTime.now();
+        final now = clock.now();
         if (_lastBack == null ||
             now.difference(_lastBack!) > const Duration(seconds: 2)) {
           _lastBack = now;

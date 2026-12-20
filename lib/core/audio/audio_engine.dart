@@ -23,6 +23,7 @@ import 'dsp.dart';
 import 'mixer_audio_handler.dart';
 import 'sound_catalog.dart';
 import 'wav_writer.dart';
+import 'package:clock/clock.dart';
 
 /// Playback state exposed to the UI.
 class MixerState {
@@ -289,7 +290,7 @@ class MixerController extends Notifier<MixerState> {
 
   DateTime? _listenStart;
 
-  void _startListen() => _listenStart ??= DateTime.now();
+  void _startListen() => _listenStart ??= clock.now();
 
   void _flushListen() {
     final st = _listenStart;
@@ -297,7 +298,7 @@ class MixerController extends Notifier<MixerState> {
     if (st != null) {
       ref
           .read(sleepStatsProvider.notifier)
-          .add(DateTime.now().difference(st).inSeconds, st);
+          .add(clock.now().difference(st).inSeconds, st);
     }
   }
 
@@ -306,7 +307,7 @@ class MixerController extends Notifier<MixerState> {
     final st = _sessionStart;
     _sessionStart = null;
     if (st != null &&
-        DateTime.now().difference(st).inSeconds >= IAPConfig.sessionSeconds) {
+        clock.now().difference(st).inSeconds >= IAPConfig.sessionSeconds) {
       ref.read(proProvider.notifier).sessionEnded();
       ReviewPrompt.afterSuccess();
     }
@@ -448,7 +449,7 @@ class MixerController extends Notifier<MixerState> {
     if (!state.volumes.containsKey(soundId)) return; // removed meanwhile
     final title = def.nameOf(ref.read(stringsProvider));
     await _backend.play(soundId, path, volume, title);
-    _sessionStart ??= DateTime.now();
+    _sessionStart ??= clock.now();
     _startListen();
     state = state.copyWith(
       preparing: {...state.preparing}..remove(soundId),
@@ -585,7 +586,7 @@ class MixerController extends Notifier<MixerState> {
 
   Future<void> startTimer(Duration duration) async {
     await cancelTimer();
-    final endsAt = DateTime.now().add(duration);
+    final endsAt = clock.now().add(duration);
     state = state.copyWith(timerEndsAt: () => endsAt);
     _timer = Timer(duration, () => _runFadeOut());
   }
@@ -599,7 +600,7 @@ class MixerController extends Notifier<MixerState> {
 
   Future<void> _runFadeOut() async {
     final fade = Duration(seconds: state.fadeSeconds);
-    final endsAt = DateTime.now().add(fade);
+    final endsAt = clock.now().add(fade);
     state = state.copyWith(timerEndsAt: () => endsAt);
 
     final baseVolumes = Map<String, double>.from(state.volumes);

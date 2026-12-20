@@ -8,6 +8,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import '../ads/ad_service.dart';
 import '../config/iap_config.dart';
 import '../store/app_store.dart';
+import 'package:clock/clock.dart';
 
 enum ProKind { weekly, monthly, yearly, lifetime }
 
@@ -170,7 +171,7 @@ class ProState {
   final DateTime? rewardedUntil;
 
   bool get rewardedActive =>
-      rewardedUntil != null && rewardedUntil!.isAfter(DateTime.now());
+      rewardedUntil != null && rewardedUntil!.isAfter(clock.now());
 
   /// Everything is open: Pro, or a rewarded unlock that has not expired.
   bool get fullyUnlocked => isPro || rewardedActive;
@@ -301,7 +302,7 @@ class ProController extends Notifier<ProState> {
 
   /// Grants the rewarded unlock. Called only from onUserEarnedReward.
   void grantRewardedUnlock() {
-    final until = DateTime.now().add(
+    final until = clock.now().add(
       const Duration(hours: IAPConfig.rewardedHours),
     );
     ref

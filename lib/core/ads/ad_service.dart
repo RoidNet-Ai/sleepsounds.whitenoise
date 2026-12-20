@@ -7,6 +7,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../config/ad_config.dart';
 import '../config/app_config.dart';
+import 'package:clock/clock.dart';
 
 /// UMP consent, Mobile Ads init and the full-screen ads (app open,
 /// interstitial, rewarded). Every call is wrapped so a missing plugin
@@ -41,7 +42,7 @@ class AdService {
   static DateTime? _appOpenLoaded;
   static bool _loadingAppOpen = false;
   static int _retry = 0;
-  static final DateTime _launch = DateTime.now();
+  static final DateTime _launch = clock.now();
   static const _backoff = [
     Duration(seconds: 30),
     Duration(seconds: 60),
@@ -121,7 +122,7 @@ class AdService {
         onAdLoaded: (ad) {
           _log('appopen loaded');
           _appOpen = ad;
-          _appOpenLoaded = DateTime.now();
+          _appOpenLoaded = clock.now();
           _loadingAppOpen = false;
           _retry = 0;
           // No ad on cold start: the first screen is never blocked. App open
@@ -143,7 +144,7 @@ class AdService {
       _showing ||
       playbackActive ||
       (_lastFullScreenDismissed != null &&
-          DateTime.now().difference(_lastFullScreenDismissed!) <
+          clock.now().difference(_lastFullScreenDismissed!) <
               const Duration(seconds: 30));
 
   static void showAppOpen() {
@@ -151,11 +152,11 @@ class AdService {
     final ad = _appOpen;
     if (ad == null || _fullScreenBlocked) return;
     if (!AdConfig.proofMode &&
-        DateTime.now().difference(_launch) < const Duration(minutes: 1)) {
+        clock.now().difference(_launch) < const Duration(minutes: 1)) {
       return;
     }
     if (_appOpenLoaded != null &&
-        DateTime.now().difference(_appOpenLoaded!) > const Duration(hours: 4)) {
+        clock.now().difference(_appOpenLoaded!) > const Duration(hours: 4)) {
       ad.dispose();
       _appOpen = null;
       _loadAppOpen();
@@ -168,7 +169,7 @@ class AdService {
         a.dispose();
         _appOpen = null;
         _showing = false;
-        _lastFullScreenDismissed = DateTime.now();
+        _lastFullScreenDismissed = clock.now();
         _loadAppOpen();
       },
       onAdFailedToShowFullScreenContent: (a, e) {
@@ -218,7 +219,7 @@ class AdService {
   static bool showInterstitialAtBreak() {
     final ad = _interstitial;
     if (ad == null || _fullScreenBlocked) return false;
-    final now = DateTime.now();
+    final now = clock.now();
     if (!AdConfig.proofMode) {
       if (now.difference(_launch) < const Duration(minutes: 2)) return false;
       if (_lastInterstitialShown != null &&
@@ -235,7 +236,7 @@ class AdService {
       onAdDismissedFullScreenContent: (a) {
         a.dispose();
         _showing = false;
-        _lastFullScreenDismissed = DateTime.now();
+        _lastFullScreenDismissed = clock.now();
         _loadInterstitial();
       },
       onAdFailedToShowFullScreenContent: (a, e) {
@@ -296,7 +297,7 @@ class AdService {
       onAdDismissedFullScreenContent: (a) {
         a.dispose();
         _showing = false;
-        _lastFullScreenDismissed = DateTime.now();
+        _lastFullScreenDismissed = clock.now();
         _loadRewarded();
       },
       onAdFailedToShowFullScreenContent: (a, e) {
@@ -340,10 +341,10 @@ class AdService {
     } catch (_) {}
   }
 
-  static void _paused() => _pausedAt = DateTime.now();
+  static void _paused() => _pausedAt = clock.now();
   static void _resumed() {
     final p = _pausedAt;
-    final away = p == null ? Duration.zero : DateTime.now().difference(p);
+    final away = p == null ? Duration.zero : clock.now().difference(p);
     final needed = AdConfig.proofMode
         ? const Duration(seconds: 5)
         : const Duration(minutes: 5);

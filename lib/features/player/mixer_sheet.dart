@@ -8,6 +8,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/pro/pro_store.dart';
 import '../paywall/paywall_page.dart';
 import '../../core/store/app_store.dart';
+import 'package:clock/clock.dart';
 
 /// Bottom sheet with per-sound volume sliders, sleep timer and mix saving.
 Future<void> showMixerSheet(BuildContext context) {
@@ -95,7 +96,7 @@ class MixerSheet extends ConsumerWidget {
                         ? mixer.timerEndsAt == null
                         : mixer.timerEndsAt != null &&
                               (mixer.timerEndsAt!
-                                              .difference(DateTime.now())
+                                              .difference(clock.now())
                                               .inSeconds -
                                           d.inSeconds)
                                       .abs() <

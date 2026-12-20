@@ -21,6 +21,7 @@ import '../../core/store/app_store.dart';
 import '../../core/theme/app_theme.dart';
 
 import '../../core/widgets/roidnet_settings_section.dart';
+import 'package:clock/clock.dart';
 class SettingsPage extends ConsumerWidget {
   static int _versionTaps = 0;
 
@@ -124,7 +125,7 @@ class SettingsPage extends ConsumerWidget {
     ThemeData theme,
   ) {
     final log = ref.watch(sleepStatsProvider);
-    final week = SleepLog(log).week(DateTime.now());
+    final week = SleepLog(log).week(clock.now());
     final total = week.fold<int>(0, (a, e) => a + e.$2);
     final nights = week.where((e) => e.$2 >= 60).length;
     final maxSec = week.fold<int>(1, (a, e) => e.$2 > a ? e.$2 : a);

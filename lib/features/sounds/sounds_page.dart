@@ -15,6 +15,7 @@ import '../paywall/paywall_page.dart';
 import '../../core/store/app_store.dart';
 import '../../core/theme/night_scene.dart';
 import '../night/night_clock_page.dart';
+import 'package:clock/clock.dart';
 
 /// Home: the sound catalog grid with category filter and search.
 class SoundsPage extends ConsumerStatefulWidget {
@@ -92,7 +93,7 @@ class _SoundsPageState extends ConsumerState<SoundsPage> {
     double? progress;
     var dim = 0.0;
     if (timerEnds != null) {
-      final left = timerEnds.difference(DateTime.now()).inMilliseconds / 1000.0;
+      final left = timerEnds.difference(clock.now()).inMilliseconds / 1000.0;
       progress = (left / fade).clamp(0.0, 1.0);
       // Dim gradually as the timer runs out (never fully black).
       dim = (1 - progress) * 0.8;
