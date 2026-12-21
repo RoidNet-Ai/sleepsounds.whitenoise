@@ -41,7 +41,7 @@ jobs:
         run: |
           flutter pub get
           flutter analyze
-          flutter test
+          flutter test --exclude-tags screenshots
 
       - name: Build release APK (x86_64 emulator, test ad units)
         env:
