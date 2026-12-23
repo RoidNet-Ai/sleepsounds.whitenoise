@@ -5,6 +5,15 @@ Policy: no price/ranking words, no download CTAs, headline text kept small in ar
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 G='test/goldens/'
+def cap(name):
+    """A capture is build output, not source, so say what produces it when it is gone."""
+    p=G+name
+    if not os.path.exists(p):
+        raise SystemExit("missing capture: "+p+
+                         "\nthe captures are build output, not source: run\n"
+                         "  flutter test --tags screenshots test/screenshot_test.dart\n"
+                         "in the app root first, then run this again")
+    return p
 def SUF(lang): return '' if lang=='en' else '_'+lang
 def F(lang,size,w='x'):
     if lang=='ar':
@@ -18,14 +27,14 @@ def grad(c1,c2,w,h):
     return im.resize((w,h))
 def mixer_comp(lang):
     suf=SUF(lang)
-    base=Image.open(G+f'shot_sounds{suf}.png').convert('RGB')
-    sheet=Image.open(G+f'shot_mixer{suf}.png').convert('RGB')
+    base=Image.open(cap(f'shot_sounds{suf}.png')).convert('RGB')
+    sheet=Image.open(cap(f'shot_mixer{suf}.png')).convert('RGB')
     base=Image.blend(base,Image.new('RGB',base.size,(0,0,0)),0.5)
     px=sheet.load(); top=next(y for y in range(int(sheet.height*0.3),sheet.height) if px[sheet.width//2,y]!=(0,0,0) and px[20,y]!=(0,0,0)); top=max(0,top-10); base.paste(sheet.crop((0,top,sheet.width,sheet.height)),(0,top)); return base
 def shot(key,lang):
     suf=SUF(lang)
     if key in ('mixer','shot_mixer'): return mixer_comp(lang)
-    return Image.open(G+f'{key}{suf}.png').convert('RGB')
+    return Image.open(cap(f'{key}{suf}.png')).convert('RGB')
 def phone(img,width):
     sw=width-int(width*0.045); sh=int(img.height*sw/img.width)
     scr=img.resize((sw,sh),Image.LANCZOS); r=int(width*0.08); b=(width-sw)//2
@@ -82,8 +91,8 @@ for lang in ('en','ar'):
         if lang=='ar' and key=='shot_sounds_ar': k2='shot_sounds'  # AR frame shows the English UI on purpose
         im=shot_fn=None
         # shot() appends _ar for ar; pass explicit images for these two
-        img=Image.open(G+f'{k2}.png').convert('RGB') if not (lang=='ar' and not key.endswith('_ar')) else Image.open(G+f'{key}_ar.png').convert('RGB')
-        if key=='shot_sounds_ar' and lang=='ar': img=Image.open(G+'shot_sounds.png').convert('RGB')
+        img=Image.open(cap(f'{k2}.png')).convert('RGB') if not (lang=='ar' and not key.endswith('_ar')) else Image.open(cap(f'{key}_ar.png')).convert('RGB')
+        if key=='shot_sounds_ar' and lang=='ar': img=Image.open(cap('shot_sounds.png')).convert('RGB')
         _orig=shot; shot=lambda kk,ll,_i=img:_i
         out(f'store/apple/{lang}/{n:02d}.png',frame(1320,2868,lang,key,h,s,c1,c2,ac)); shot=_orig
 
@@ -142,7 +151,7 @@ def feature(lang):
     W,H=1024,500
     fg=grad((30,27,92),(88,52,170),W,H).convert('RGBA'); d=ImageDraw.Draw(fg)
     suf=SUF(lang)
-    sh=Image.open(G+f'shot_sounds{suf}.png').convert('RGB')
+    sh=Image.open(cap(f'shot_sounds{suf}.png')).convert('RGB')
     ph=phone(sh,320).rotate(-6 if lang!='ar' else 6,expand=True,resample=Image.BICUBIC)
     rtl='rtl' if lang=='ar' else None
     if lang!='ar':
@@ -165,7 +174,7 @@ def banner(lang,W,H,safe):
     im=grad((30,27,92),(88,52,170),W,H).convert('RGBA')
     g=Image.new('RGBA',(W,H),(0,0,0,0)); ImageDraw.Draw(g).ellipse((W*0.55,-H*0.2,W*1.05,H*0.9),fill=(120,220,255,60)); im=Image.alpha_composite(im,g.filter(ImageFilter.GaussianBlur(160)))
     d=ImageDraw.Draw(im); suf=SUF(lang)
-    shotimg=Image.open(G+f'shot_sounds{suf}.png').convert('RGB')
+    shotimg=Image.open(cap(f'shot_sounds{suf}.png')).convert('RGB')
     pw=int(sh_*0.62); ph=phone(shotimg,pw).rotate(-5 if lang!='ar' else 5,expand=True,resample=Image.BICUBIC)
     rtl='rtl' if lang=='ar' else None
     title='Sleep Sounds' if lang=='en' else 'أصوات النوم'; sub='White noise · Rain · Timer' if lang=='en' else 'ضوضاء بيضاء · مطر · مؤقت'
