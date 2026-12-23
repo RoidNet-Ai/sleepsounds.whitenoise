@@ -27,3 +27,5 @@ jobs:
       compose_command: python3 store/make_frames.py
       frame_dirs: store/play store/apple
       expected_captures: '71'
+      # The Turkish frames are drawn in Noto Sans from /usr/share/fonts.
+      apt_packages: fonts-noto-core
