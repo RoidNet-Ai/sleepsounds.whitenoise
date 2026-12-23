@@ -466,7 +466,7 @@ void main() {
   for (final lang in ['en', 'ar', 'de', 'tr', 'es', 'fr']) {
     shotTest('stats card with data - $lang', tags: ['screenshots'],
         (tester) async {
-      final now = DateTime.now();
+      final now = kShotAt;
       final d = now.hour < 12 ? now.subtract(const Duration(days: 1)) : now;
       String k(int back) {
         final x = d.subtract(Duration(days: back));
