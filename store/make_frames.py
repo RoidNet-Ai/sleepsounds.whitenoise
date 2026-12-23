@@ -14,6 +14,93 @@ def cap(name):
                          "  flutter test --tags screenshots test/screenshot_test.dart\n"
                          "in the app root first, then run this again")
     return p
+# The capture set this compositor reads: the capture test's own plan - 6
+# languages x 10 screens, 6 stats cards, 5 singles. Named rather than counted, so
+# a short set says which frames are absent instead of 66 != 71. The capture test
+# asserts the same plan against what it produced; this is the other end of it,
+# the reader that would otherwise draw a frame from a capture nobody took.
+EXPECTED_CAPTURES = (
+    "shot_sounds.png",
+    "shot_nature.png",
+    "shot_mixer.png",
+    "shot_mixes.png",
+    "shot_settings.png",
+    "feat_favorites.png",
+    "feat_water.png",
+    "feat_night.png",
+    "feat_mixes.png",
+    "feat_settings.png",
+    "shot_sounds_ar.png",
+    "shot_nature_ar.png",
+    "shot_mixer_ar.png",
+    "shot_mixes_ar.png",
+    "shot_settings_ar.png",
+    "feat_favorites_ar.png",
+    "feat_water_ar.png",
+    "feat_night_ar.png",
+    "feat_mixes_ar.png",
+    "feat_settings_ar.png",
+    "shot_sounds_de.png",
+    "shot_nature_de.png",
+    "shot_mixer_de.png",
+    "shot_mixes_de.png",
+    "shot_settings_de.png",
+    "feat_favorites_de.png",
+    "feat_water_de.png",
+    "feat_night_de.png",
+    "feat_mixes_de.png",
+    "feat_settings_de.png",
+    "shot_sounds_tr.png",
+    "shot_nature_tr.png",
+    "shot_mixer_tr.png",
+    "shot_mixes_tr.png",
+    "shot_settings_tr.png",
+    "feat_favorites_tr.png",
+    "feat_water_tr.png",
+    "feat_night_tr.png",
+    "feat_mixes_tr.png",
+    "feat_settings_tr.png",
+    "shot_sounds_es.png",
+    "shot_nature_es.png",
+    "shot_mixer_es.png",
+    "shot_mixes_es.png",
+    "shot_settings_es.png",
+    "feat_favorites_es.png",
+    "feat_water_es.png",
+    "feat_night_es.png",
+    "feat_mixes_es.png",
+    "feat_settings_es.png",
+    "shot_sounds_fr.png",
+    "shot_nature_fr.png",
+    "shot_mixer_fr.png",
+    "shot_mixes_fr.png",
+    "shot_settings_fr.png",
+    "feat_favorites_fr.png",
+    "feat_water_fr.png",
+    "feat_night_fr.png",
+    "feat_mixes_fr.png",
+    "feat_settings_fr.png",
+    "stats_en.png",
+    "stats_ar.png",
+    "stats_de.png",
+    "stats_tr.png",
+    "stats_es.png",
+    "stats_fr.png",
+    "shot_onboarding.png",
+    "shot_onboarding_ar.png",
+    "empty_favorites.png",
+    "empty_favorites_ar.png",
+    "empty_search.png",
+)
+
+def _check_captures():
+    missing = [n for n in EXPECTED_CAPTURES if not os.path.exists(G + n)]
+    assert not missing, (
+        "capture set shrank: %d of %d frames missing from %s: %s"
+        % (len(missing), len(EXPECTED_CAPTURES), G, ", ".join(missing[:8])))
+
+_check_captures()
+
 def SUF(lang): return '' if lang=='en' else '_'+lang
 def _face(candidates,size,**kw):
     """The first face that exists on this machine.
