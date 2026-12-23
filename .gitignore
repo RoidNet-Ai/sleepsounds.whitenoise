@@ -12,4 +12,4 @@ android/app/upload-key.jks
 ios/Pods/
 ios/.symlinks/
 
-test/goldens/
+test/captures/

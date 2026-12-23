@@ -125,7 +125,7 @@ Future<void> _shot(WidgetTester tester, String name, {Finder? from}) async {
   await tester.runAsync(() async {
     final img = await ro.toImage(pixelRatio: 3.0);
     final bytes = await img.toByteData(format: ImageByteFormat.png);
-    final file = File('test/goldens/$name');
+    final file = File('test/captures/$name');
     final rendered = bytes!.buffer.asUint8List();
     // A plain test run must never re-baseline a tracked frame: it silently
     // refreshed the committed set, so a frame that no longer described the app

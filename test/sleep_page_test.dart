@@ -22,7 +22,7 @@ void main(){
   if (Platform.environment['SCREENSHOTS'] == '1') {
    await tester.runAsync(() async {
    final img=await (key.currentContext!.findRenderObject() as RenderRepaintBoundary).toImage(pixelRatio:3);
-   final b=await img.toByteData(format:ui.ImageByteFormat.png);await File('test/goldens/sleep_$lang.png').writeAsBytes(b!.buffer.asUint8List());
+   final b=await img.toByteData(format:ui.ImageByteFormat.png);await File('test/captures/sleep_$lang.png').writeAsBytes(b!.buffer.asUint8List());
    });
   }
   expect(tester.takeException(),isNull);

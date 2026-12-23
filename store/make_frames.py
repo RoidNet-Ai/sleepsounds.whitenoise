@@ -1,10 +1,10 @@
 """Store art for Google Play (1080x1920 x8 per language), Apple (1320x2868 x10),
 Apple header (3840x1646) and search (3840x2560) images, and the Play feature graphic.
-Built from real app renders in test/goldens (1170x2532 @3x = 390x844 dp).
+Built from real app renders in test/captures (1170x2532 @3x = 390x844 dp).
 Policy: no price/ranking words, no download CTAs, headline text kept small in area."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
-G='test/goldens/'
+G='test/captures/'
 def cap(name):
     """A capture is build output, not source, so say what produces it when it is gone."""
     p=G+name

@@ -23,7 +23,7 @@ jobs:
       # without it is a capture that captured nothing, which is why the workflow
       # also counts the files the run wrote.
       capture_command: SHOT_WRITE=1 flutter test test/screenshot_test.dart
-      artifact_dirs: test/goldens
+      artifact_dirs: test/captures
       compose_command: python3 store/make_frames.py
       frame_dirs: store/play store/apple
       expected_captures: '71'

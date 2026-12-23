@@ -98,7 +98,7 @@ Future<void> _shot(WidgetTester tester, String name) async {
   await tester.runAsync(() async {
     final img = await ro.toImage(pixelRatio: 3.0);
     final bytes = await img.toByteData(format: ImageByteFormat.png);
-    await File('test/goldens/$name').writeAsBytes(bytes!.buffer.asUint8List());
+    await File('test/captures/$name').writeAsBytes(bytes!.buffer.asUint8List());
   });
 }
 
