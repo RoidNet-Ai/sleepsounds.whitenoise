@@ -18,7 +18,11 @@ jobs:
   capture:
     uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
     with:
-      capture_command: flutter test --update-goldens test/screenshot_test.dart
+      # SHOT_WRITE=1 is the gate, and without it this test does not write: it
+      # compares against the committed set and fails on a missing frame. A run
+      # without it is a capture that captured nothing, which is why the workflow
+      # also counts the files the run wrote.
+      capture_command: SHOT_WRITE=1 flutter test test/screenshot_test.dart
       artifact_dirs: test/goldens
       compose_command: python3 store/make_frames.py
       frame_dirs: store/play store/apple
