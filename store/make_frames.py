@@ -15,10 +15,26 @@ def cap(name):
                          "in the app root first, then run this again")
     return p
 def SUF(lang): return '' if lang=='en' else '_'+lang
+def _face(candidates,size,**kw):
+    """The first face that exists on this machine.
+
+    A compositor that names one absolute font path builds only where that path
+    is: on the CI runner this line died with 'cannot open resource' after a
+    capture that had written every frame, and the error named a resource rather
+    than a cause. The bundled Almarai is the floor - it is in the repo, so the
+    compose cannot fail for want of a font, only for want of the nicer one.
+    """
+    for p in candidates:
+        if os.path.exists(p):
+            return ImageFont.truetype(p,size,**kw)
+    return ImageFont.truetype('assets/fonts/Almarai-Bold.ttf',size,**kw)
+
 def F(lang,size,w='x'):
     if lang=='ar':
         return ImageFont.truetype('assets/fonts/Almarai-ExtraBold.ttf' if w=='x' else 'assets/fonts/Almarai-Bold.ttf',size,layout_engine=ImageFont.Layout.RAQM)
-    if lang=='tr': return ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf' if w=='x' else '/usr/share/fonts/truetype/noto/NotoSans-SemiBold.ttf',size)
+    if lang=='tr':
+        return _face(['/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf' if w=='x' else '/usr/share/fonts/truetype/noto/NotoSans-SemiBold.ttf',
+                      'assets/fonts/Almarai-ExtraBold.ttf' if w=='x' else 'assets/fonts/Almarai-Bold.ttf'],size)
     return ImageFont.truetype('store/fonts/Roboto-800.ttf' if w=='x' else 'store/fonts/Roboto-600.ttf',size)
 def grad(c1,c2,w,h):
     im=Image.new('RGB',(1,h)); px=im.load()
