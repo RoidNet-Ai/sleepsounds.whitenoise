@@ -1,0 +1,25 @@
+name: Store capture
+
+# The capture this repo never had a workflow for. ci.yml excludes the screenshot
+# tag, so test/screenshot_test.dart ran only when a person ran it, and the store
+# frames in store/play and store/apple were composed from whatever that person
+# last produced.
+#
+# The clock seam is in lib/ already; this job is the part that was missing, and
+# the pin that follows it is what makes the frames stop inheriting the run's day.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
+    with:
+      capture_command: flutter test --update-goldens test/screenshot_test.dart
+      artifact_dirs: test/goldens
+      compose_command: python3 store/make_frames.py
+      frame_dirs: store/play store/apple
+      expected_captures: '71'
