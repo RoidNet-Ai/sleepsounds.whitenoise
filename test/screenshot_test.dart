@@ -18,6 +18,23 @@ import 'package:sleep_sounds/features/night/night_clock_page.dart';
 
 import 'store_test.dart' show FakeBackend, FakeCache;
 
+import 'package:clock/clock.dart';
+
+/// The instant every frame is drawn at: the day the set was shot. These screens
+/// print dates and countdowns, so a capture taken on the wall clock asserts that
+/// day - a countdown moves a day per day and the frame goes red with no commit
+/// to blame. The harness pins the clock here; lib/ reads it through clock.now().
+final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
+
+/// A capture test with the clock frozen at [kShotAt] for the whole body, so
+/// every date on every frame comes from the pin and not from the runner.
+void shotTest(String description, Future<void> Function(WidgetTester tester) body,
+    {dynamic skip, Timeout? timeout}) {
+  testWidgets(description,
+      (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
+      skip: skip, timeout: timeout);
+}
+
 Future<void> _loadFonts() async {
   final data = await File('test/fonts/InterVariable.ttf').readAsBytes();
   final loader = FontLoader('Roboto')
@@ -245,7 +262,7 @@ void main() {
     await _loadFonts();
   });
 
-  testWidgets('store screenshots - english', tags: ['screenshots'],
+  shotTest('store screenshots - english', tags: ['screenshots'],
       (tester) async {
     await _pumpApp(tester, onboarded: true);
 
@@ -276,7 +293,7 @@ void main() {
     await _shot(tester, 'shot_settings.png');
   });
 
-  testWidgets('store screenshots - onboarding', tags: ['screenshots'],
+  shotTest('store screenshots - onboarding', tags: ['screenshots'],
       (tester) async {
     await _pumpApp(tester, onboarded: false);
     _go(tester, '/onboarding');
@@ -284,7 +301,7 @@ void main() {
     await _shot(tester, 'shot_onboarding.png');
   });
 
-  testWidgets('empty states', tags: ['screenshots'], (tester) async {
+  shotTest('empty states', tags: ['screenshots'], (tester) async {
     await _pumpApp(tester, onboarded: true);
     _go(tester, '/sounds');
     await _settle(tester);
@@ -300,7 +317,7 @@ void main() {
     await _shot(tester, 'empty_search.png');
   });
 
-  testWidgets('empty states - arabic', tags: ['screenshots'],
+  shotTest('empty states - arabic', tags: ['screenshots'],
       (tester) async {
     await _pumpApp(tester, onboarded: true, language: 'ar');
     _go(tester, '/sounds');
@@ -310,7 +327,7 @@ void main() {
     await _shot(tester, 'empty_favorites_ar.png');
   });
 
-  testWidgets('store screenshots - arabic', tags: ['screenshots'],
+  shotTest('store screenshots - arabic', tags: ['screenshots'],
       (tester) async {
     await _pumpApp(tester, onboarded: true, language: 'ar');
 
@@ -341,7 +358,7 @@ void main() {
     await _shot(tester, 'shot_settings_ar.png');
   });
 
-  testWidgets('store screenshots - arabic onboarding',
+  shotTest('store screenshots - arabic onboarding',
       tags: ['screenshots'], (tester) async {
     await _pumpApp(tester, onboarded: false, language: 'ar');
     _go(tester, '/onboarding');
@@ -351,7 +368,7 @@ void main() {
 
   for (final lang in ['en', 'ar']) {
     final suf = lang == 'ar' ? '_ar' : '';
-    testWidgets('feature screens - $lang', tags: ['screenshots'],
+    shotTest('feature screens - $lang', tags: ['screenshots'],
         (tester) async {
       await _pumpApp(tester, onboarded: true, language: lang, extras: true);
       _go(tester, '/sounds');
@@ -387,7 +404,7 @@ void main() {
   }
 
   for (final lang in ['tr', 'de', 'es', 'fr']) {
-    testWidgets('store screenshots - $lang', tags: ['screenshots'],
+    shotTest('store screenshots - $lang', tags: ['screenshots'],
         (tester) async {
       final st = stringsFor(lang);
       await _pumpApp(tester, onboarded: true, language: lang, extras: true);
@@ -447,7 +464,7 @@ void main() {
   }
 
   for (final lang in ['en', 'ar', 'de', 'tr', 'es', 'fr']) {
-    testWidgets('stats card with data - $lang', tags: ['screenshots'],
+    shotTest('stats card with data - $lang', tags: ['screenshots'],
         (tester) async {
       final now = DateTime.now();
       final d = now.hour < 12 ? now.subtract(const Duration(days: 1)) : now;
