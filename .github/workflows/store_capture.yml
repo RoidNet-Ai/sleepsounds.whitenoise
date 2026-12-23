@@ -28,4 +28,6 @@ jobs:
       frame_dirs: store/play store/apple
       expected_captures: '71'
       # The Turkish frames are drawn in Noto Sans from /usr/share/fonts.
-      apt_packages: fonts-noto-core
+      # fonts-noto-core carries the family; the ExtraBold and SemiBold faces the
+      # compositor asks for by filename live in fonts-noto-extra.
+      apt_packages: fonts-noto-core fonts-noto-extra
