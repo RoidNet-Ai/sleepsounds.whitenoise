@@ -120,7 +120,7 @@ def F(lang,size,w='x'):
     if lang=='ar':
         return ImageFont.truetype('assets/fonts/Almarai-ExtraBold.ttf' if w=='x' else 'assets/fonts/Almarai-Bold.ttf',size,layout_engine=ImageFont.Layout.RAQM)
     if lang=='tr':
-        return _face(['/usr/share/fonts/truetype/noto/NotoSans-ExtraBold.ttf' if w=='x' else '/usr/share/fonts/truetype/noto/NotoSans-SemiBold.ttf',
+        return _face(['assets/fonts/NotoSans-ExtraBold.ttf' if w=='x' else 'assets/fonts/NotoSans-SemiBold.ttf',
                       'assets/fonts/Almarai-ExtraBold.ttf' if w=='x' else 'assets/fonts/Almarai-Bold.ttf'],size)
     return ImageFont.truetype('store/fonts/Roboto-800.ttf' if w=='x' else 'store/fonts/Roboto-600.ttf',size)
 def grad(c1,c2,w,h):
