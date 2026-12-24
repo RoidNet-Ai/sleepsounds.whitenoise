@@ -93,7 +93,10 @@ void main() {
       if (dc.abs() > 0.02) failures.add('${def.id}: dc offset');
       if (hi > 0.7 && def.id != 'white_noise') failures.add('${def.id}: harsh, high band ${(hi * 100).round()}%');
     }
-    File('/tmp/sound_quality.txt').writeAsStringSync(rows.join('\n'));
+    // The report lands in the repo, not in /tmp: a measurement nobody can find
+    // afterwards is the same as no measurement.
+    Directory('build/sound_quality').createSync(recursive: true);
+    File('build/sound_quality/report.txt').writeAsStringSync(rows.join('\n'));
     // ignore: avoid_print
     print(rows.join('\n'));
     expect(failures, isEmpty, reason: failures.join('\n'));
