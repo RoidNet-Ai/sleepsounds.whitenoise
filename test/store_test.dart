@@ -6,6 +6,7 @@ import 'package:sleep_sounds/core/audio/audio_engine.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
 
 import 'test_overrides.dart';
+import 'dart:io';
 
 /// Backend stub: records calls, touches no platform channels.
 class FakeBackend extends AudioBackend {
@@ -51,7 +52,12 @@ class FakeCache extends SoundFileCache {
   FakeCache() : super(directoryProvider: () async => throw UnimplementedError());
 
   @override
-  Future<String> fileFor(def) async => '/tmp/fake_${def.id}.wav';
+  // Scratch wavs live under build/, not /tmp: a path outside the repo is one
+  // nobody can find afterwards, which is the rule the absolute-path gate holds.
+  Future<String> fileFor(def) async {
+    Directory('build/store_test').createSync(recursive: true);
+    return 'build/store_test/fake_${def.id}.wav';
+  }
 }
 
 Future<ProviderContainer> _container(
