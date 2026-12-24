@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -6,7 +8,6 @@ import 'package:sleep_sounds/core/audio/audio_engine.dart';
 import 'package:sleep_sounds/core/store/app_store.dart';
 
 import 'test_overrides.dart';
-import 'dart:io';
 
 /// Backend stub: records calls, touches no platform channels.
 class FakeBackend extends AudioBackend {
