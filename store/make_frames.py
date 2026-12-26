@@ -378,7 +378,13 @@ for l in ('en','ar','tr','de','es','fr'):
 # paths. Without it the composer only refreshes the staging directories, so a
 # casual run cannot quietly replace the art a live listing would publish.
 import json, hashlib
-LOCALES = {'en': 'en-US', 'ar': 'ar-SA', 'de': 'de-DE', 'tr': 'tr-TR', 'es': 'es-ES', 'fr': 'fr-FR'}
+# The two stores do not use the same directory names for the same language: Play
+# has ar and tr-TR where the App Store has ar-SA and tr. One map for both wrote the
+# Arabic Play frames into a new fastlane/metadata/android/ar-SA/ and left the live
+# ar/ untouched, which is a composer that produces art nothing reads.
+ANDROID = {'en': 'en-US', 'ar': 'ar', 'de': 'de-DE', 'tr': 'tr-TR', 'es': 'es-ES', 'fr': 'fr-FR'}
+IOS = {'en': 'en-US', 'ar': 'ar-SA', 'de': 'de-DE', 'tr': 'tr', 'es': 'es-ES', 'fr': 'fr-FR'}
+LOCALES = ANDROID
 # The shipped order IS the S order, and the S order is the one every live set is
 # in. It was a second, different order here for one commit, which put frame 5's
 # copy on frame 2's screen in five locales; see THE INTENDED SET below.
@@ -423,25 +429,53 @@ def plan(lang):
 
 if os.environ.get('SHIPPED') == '1':
     manifest = []
-    for lang, loc in LOCALES.items():
+    for lang in LOCALES:
         if ONLY and lang not in ONLY:
             continue
         for i, (key, head, sub, c1, c2, ac) in enumerate(plan(lang), 1):
             if i <= 8:
-                p = 'fastlane/metadata/android/%s/images/phoneScreenshots/%s.png' % (loc, PLAY_NAMES[i - 1])
+                p = 'fastlane/metadata/android/%s/images/phoneScreenshots/%s.png' % (ANDROID[lang], PLAY_NAMES[i - 1])
                 im = frame(1080, 1920, lang, key, head, sub, c1, c2, ac)
                 out(p, im); manifest.append((p, im.size))
-            p = 'metadata/ios/screenshots/%s/%02d_APP_IPHONE_69.png' % (loc, i)
+            p = 'metadata/ios/screenshots/%s/%02d_APP_IPHONE_69.png' % (IOS[lang], i)
             im = frame(1320, 2868, lang, key, head, sub, c1, c2, ac)
             out(p, im); manifest.append((p, im.size))
-    for loc in LOCALES.values():
+    for loc in ANDROID.values():
         d = 'fastlane/metadata/android/%s/images/phoneScreenshots' % loc
         if os.path.isdir(d):
             wrote = set(PLAY_NAMES[:8])
             stale = sorted(f for f in os.listdir(d) if f.endswith('.png') and f[:-4] not in wrote)
             if stale:
                 print('  %s: not written by this run, delete in the swap commit: %s' % (d, ', '.join(stale)))
-    json.dump([{"path": p, "width": w, "height": h,
-                "sha256": hashlib.sha256(open(p, 'rb').read()).hexdigest()} for p, (w, h) in manifest],
-              open('store/art_manifest.json', 'w'), indent=1)
+    # The manifest the repo's own check reads (test/art_manifest_test.dart): every
+    # graphic the store uploads, path and sha256, one per line. Written here, by the
+    # thing that produces the art, because a manifest written by hand records what
+    # somebody remembered. The set is the check's set - the same roots and the same
+    # exclusions - so the writer and the reader cannot disagree about what ships.
+    SHIP_ROOTS = ['store', 'fastlane/screenshots', 'fastlane/metadata', '.github/store-icons']
+    SHIP_SKIP = ('assets/', 'android/', 'ios/', 'test/', 'integration_test/')
+    SHIP_EXT = ('.png', '.jpg', '.jpeg', '.webp')
+    rows = []
+    for root in SHIP_ROOTS:
+        for dirpath, _, names in os.walk(root):
+            rel = os.path.relpath(dirpath, '.')
+            rel = '' if rel == '.' else rel.replace(os.sep, '/') + '/'
+            if rel and any(rel.startswith(s) for s in SHIP_SKIP):
+                continue
+            for n in names:
+                if not n.lower().endswith(SHIP_EXT):
+                    continue
+                p = rel + n
+                if any(p.startswith(s) for s in SHIP_SKIP):
+                    continue
+                rows.append(p)
+    rows.sort()
+    with open('store/art_manifest.txt', 'w') as f:
+        f.write('# Shipping graphics the store uploads, and the sha256 of each.\n'
+                '# Written by store/make_frames.py SHIPPED=1, checked by test/art_manifest_test.dart.\n'
+                '# A line that no longer matches is a graphic that changed without the composer,\n'
+                '# which is how a stale count or a stale screenshot reaches a store page.\n')
+        for p in rows:
+            f.write('%s\t%s\n' % (p, hashlib.sha256(open(p, 'rb').read()).hexdigest()))
+    print('manifest: %d graphics in store/art_manifest.txt' % len(rows))
     print('shipped frames: %d in %s' % (len(manifest), sorted(set(l for l in LOCALES if not ONLY or l in ONLY))))
