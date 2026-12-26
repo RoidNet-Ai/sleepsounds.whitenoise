@@ -1,52 +1,772 @@
 {
-  "_note": "Store copy recovered from the shipped App Store panels in metadata/ios/screenshots/<locale>/, because it is the only copy in the repo for de, tr, es and fr. Each entry was read back from the panel it is printed on: the caption band OCR'd with tesseract (eng), then read by eye at 1:1 where the OCR was unsure, then verified by composing the locale and diffing against the shipped panel - a correct string correlates at 0.98 or better in the caption band, a misread shows up as a structural difference in exactly that band. The Spanish frame 8 was recovered as 'Recordatorio del Descanso' and the diff showed the panel says 'Recordatorio para Dormir'; that is the check working.",
-  "_verified_by": "store/make_frames.py, shipped section; see the diff numbers in the commit that added this file",
-  "de": [
-    {"head": "Schlafsounds\nfür Tiefschlaf", "sub": "Schneller einschlafen"},
-    {"head": "Regengeräusche\nzum Einschlafen", "sub": "Regen, Donner, Meeresrauschen"},
-    {"head": "Weißes Rauschen\n& 35 Sounds", "sub": "Alles funktioniert offline"},
-    {"head": "Mixe deine\nSchlafgeräusche", "sub": "Speichere deinen Lieblingsmix"},
-    {"head": "Einschlaf-Timer\nmit Ausblenden", "sub": "Wähle jede Dauer"},
-    {"head": "Nachtuhr\nam Bett", "sub": "Gedimmt, ruhig, Display bleibt an"},
-    {"head": "Lieblingssounds\nspeichern", "sub": "Deine besten Sounds zuerst"},
-    {"head": "Schlafenszeit-\nErinnerung", "sub": "Jeden Abend ein sanfter Hinweis"},
-    {"head": "6 Sprachen\nan Bord", "sub": "Deutsch, Englisch, Arabisch und mehr"},
-    {"head": "Dunkles Design\nfür die Nacht", "sub": "Schonend für die Augen"}
-  ],
-  "tr": [
-    {"head": "Uyku Sesleri\nDerin Uyku İçin", "sub": "Daha hızlı uykuya dal"},
-    {"head": "Yağmur Sesi\nUyumak İçin", "sub": "Yağmur, gök gürültüsü, dalga"},
-    {"head": "Beyaz Gürültü\nve 35 Ses", "sub": "Her şey internetsiz çalışır"},
-    {"head": "Kendi Uyku\nKarışımını Yap", "sub": "Favori karışımını kaydet"},
-    {"head": "Uyku Zamanlayıcı\nSönümlemeli", "sub": "İstediğin süreyi seç"},
-    {"head": "Yatağın Yanında\nGece Saati", "sub": "Loş, sakin, ekran açık kalır"},
-    {"head": "Favori\nSeslerin", "sub": "En sevdiğin sesler başta"},
-    {"head": "Uyku Vakti\nHatırlatıcısı", "sub": "Her gece nazik bir hatırlatma"},
-    {"head": "6 Dil\nMevcut", "sub": "Türkçe, İngilizce, Arapça ve daha fazlası"},
-    {"head": "Gece İçin\nKoyu Tema", "sub": "Gözlerini yormaz"}
-  ],
-  "es": [
-    {"head": "Sonidos para\nDormir Profundo", "sub": "Duérmete más rápido"},
-    {"head": "Sonidos de Lluvia\npara Dormir", "sub": "Lluvia, truenos, olas del mar"},
-    {"head": "Ruido Blanco\ny 35 Sonidos", "sub": "Todo funciona sin conexión"},
-    {"head": "Mezcla tus Propios\nSonidos", "sub": "Guarda tu mezcla perfecta"},
-    {"head": "Temporizador con\nDesvanecimiento", "sub": "Elige cualquier duración"},
-    {"head": "Reloj Nocturno\npara tu Mesita", "sub": "Tenue, calmado, pantalla encendida"},
-    {"head": "Guarda tus\nSonidos Favoritos", "sub": "Tus mejores sonidos primero"},
-    {"head": "Recordatorio\npara Dormir", "sub": "Un aviso suave cada noche"},
-    {"head": "6 Idiomas\nDisponibles", "sub": "Español, inglés, árabe y más"},
-    {"head": "Modo Oscuro\npara la Noche", "sub": "Cuida tus ojos de noche"}
-  ],
-  "fr": [
-    {"head": "Sons pour Dormir\nProfondément", "sub": "Endormez-vous plus vite"},
-    {"head": "Bruit de Pluie\npour Dormir", "sub": "Pluie, tonnerre, vagues"},
-    {"head": "Bruit Blanc\net 35 Sons", "sub": "Tout fonctionne hors ligne"},
-    {"head": "Créez Vos Mix\nde Sons", "sub": "Enregistrez votre mix idéal"},
-    {"head": "Minuterie avec\nFondu Sonore", "sub": "Choisissez la durée"},
-    {"head": "Horloge de Nuit\nau Chevet", "sub": "Tamisée, calme, écran allumé"},
-    {"head": "Sons Favoris\nEnregistrés", "sub": "Vos meilleurs sons en premier"},
-    {"head": "Rappel\ndu Coucher", "sub": "Un rappel doux chaque soir"},
-    {"head": "6 Langues\nDisponibles", "sub": "Français, anglais, arabe et plus"},
-    {"head": "Mode Sombre\npour la Nuit", "sub": "Doux pour les yeux"}
-  ]
+ "_note": "Store copy recovered from the shipped App Store panels in metadata/ios/screenshots/<locale>/, because it is the only copy in the repo for de, tr, es and fr. Each entry was read back from the panel it is printed on: the caption band OCR'd with tesseract (eng), then read by eye at 1:1 where the OCR was unsure, then verified by composing the locale and diffing against the shipped panel - a correct string correlates at 0.98 or better in the caption band, a misread shows up as a structural difference in exactly that band. The Spanish frame 8 was recovered as 'Recordatorio del Descanso' and the diff showed the panel says 'Recordatorio para Dormir'; that is the check working.",
+ "_verified_by": "store/make_frames.py, shipped section; see the diff numbers in the commit that added this file",
+ "de": [
+  {
+   "head": "Schlafsounds\nfür Tiefschlaf",
+   "sub": "Schneller einschlafen",
+   "c1": [
+    30,
+    27,
+    92
+   ],
+   "c2": [
+    88,
+    52,
+    170
+   ],
+   "ac": [
+    120,
+    220,
+    255
+   ]
+  },
+  {
+   "head": "Regengeräusche\nzum Einschlafen",
+   "sub": "Regen, Donner, Meeresrauschen",
+   "c1": [
+    8,
+    52,
+    84
+   ],
+   "c2": [
+    16,
+    120,
+    150
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Weißes Rauschen\n& 35 Sounds",
+   "sub": "Alles funktioniert offline",
+   "c1": [
+    20,
+    36,
+    84
+   ],
+   "c2": [
+    40,
+    86,
+    160
+   ],
+   "ac": [
+    150,
+    255,
+    200
+   ]
+  },
+  {
+   "head": "Mixe deine\nSchlafgeräusche",
+   "sub": "Speichere deinen Lieblingsmix",
+   "c1": [
+    6,
+    70,
+    90
+   ],
+   "c2": [
+    14,
+    130,
+    150
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Einschlaf-Timer\nmit Ausblenden",
+   "sub": "Wähle jede Dauer",
+   "c1": [
+    70,
+    28,
+    100
+   ],
+   "c2": [
+    160,
+    60,
+    120
+   ],
+   "ac": [
+    255,
+    210,
+    130
+   ]
+  },
+  {
+   "head": "Nachtuhr\nam Bett",
+   "sub": "Gedimmt, ruhig, Display bleibt an",
+   "c1": [
+    32,
+    24,
+    60
+   ],
+   "c2": [
+    90,
+    50,
+    110
+   ],
+   "ac": [
+    255,
+    196,
+    107
+   ]
+  },
+  {
+   "head": "Lieblingssounds\nspeichern",
+   "sub": "Deine besten Sounds zuerst",
+   "c1": [
+    26,
+    40,
+    90
+   ],
+   "c2": [
+    70,
+    70,
+    170
+   ],
+   "ac": [
+    255,
+    190,
+    120
+   ]
+  },
+  {
+   "head": "Schlafenszeit-\nErinnerung",
+   "sub": "Jeden Abend ein sanfter Hinweis",
+   "c1": [
+    40,
+    26,
+    80
+   ],
+   "c2": [
+    110,
+    60,
+    140
+   ],
+   "ac": [
+    130,
+    230,
+    255
+   ]
+  },
+  {
+   "head": "6 Sprachen\nan Bord",
+   "sub": "Deutsch, Englisch, Arabisch und mehr",
+   "c1": [
+    24,
+    44,
+    92
+   ],
+   "c2": [
+    50,
+    100,
+    170
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Dunkles Design\nfür die Nacht",
+   "sub": "Schonend für die Augen",
+   "c1": [
+    20,
+    22,
+    48
+   ],
+   "c2": [
+    70,
+    52,
+    130
+   ],
+   "ac": [
+    150,
+    255,
+    200
+   ]
+  }
+ ],
+ "tr": [
+  {
+   "head": "Uyku Sesleri\nDerin Uyku İçin",
+   "sub": "Daha hızlı uykuya dal",
+   "c1": [
+    30,
+    27,
+    92
+   ],
+   "c2": [
+    88,
+    52,
+    170
+   ],
+   "ac": [
+    120,
+    220,
+    255
+   ]
+  },
+  {
+   "head": "Yağmur Sesi\nUyumak İçin",
+   "sub": "Yağmur, gök gürültüsü, dalga",
+   "c1": [
+    8,
+    52,
+    84
+   ],
+   "c2": [
+    16,
+    120,
+    150
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Beyaz Gürültü\nve 35 Ses",
+   "sub": "Her şey internetsiz çalışır",
+   "c1": [
+    20,
+    36,
+    84
+   ],
+   "c2": [
+    40,
+    86,
+    160
+   ],
+   "ac": [
+    150,
+    255,
+    200
+   ]
+  },
+  {
+   "head": "Kendi Uyku\nKarışımını Yap",
+   "sub": "Favori karışımını kaydet",
+   "c1": [
+    6,
+    70,
+    90
+   ],
+   "c2": [
+    14,
+    130,
+    150
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Uyku Zamanlayıcı\nSönümlemeli",
+   "sub": "İstediğin süreyi seç",
+   "c1": [
+    70,
+    28,
+    100
+   ],
+   "c2": [
+    160,
+    60,
+    120
+   ],
+   "ac": [
+    255,
+    210,
+    130
+   ]
+  },
+  {
+   "head": "Yatağın Yanında\nGece Saati",
+   "sub": "Loş, sakin, ekran açık kalır",
+   "c1": [
+    32,
+    24,
+    60
+   ],
+   "c2": [
+    90,
+    50,
+    110
+   ],
+   "ac": [
+    255,
+    196,
+    107
+   ]
+  },
+  {
+   "head": "Favori\nSeslerin",
+   "sub": "En sevdiğin sesler başta",
+   "c1": [
+    26,
+    40,
+    90
+   ],
+   "c2": [
+    70,
+    70,
+    170
+   ],
+   "ac": [
+    255,
+    190,
+    120
+   ]
+  },
+  {
+   "head": "Uyku Vakti\nHatırlatıcısı",
+   "sub": "Her gece nazik bir hatırlatma",
+   "c1": [
+    40,
+    26,
+    80
+   ],
+   "c2": [
+    110,
+    60,
+    140
+   ],
+   "ac": [
+    130,
+    230,
+    255
+   ]
+  },
+  {
+   "head": "6 Dil\nMevcut",
+   "sub": "Türkçe, İngilizce, Arapça ve daha fazlası",
+   "c1": [
+    24,
+    44,
+    92
+   ],
+   "c2": [
+    50,
+    100,
+    170
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Gece İçin\nKoyu Tema",
+   "sub": "Gözlerini yormaz",
+   "c1": [
+    20,
+    22,
+    48
+   ],
+   "c2": [
+    70,
+    52,
+    130
+   ],
+   "ac": [
+    150,
+    255,
+    200
+   ]
+  }
+ ],
+ "es": [
+  {
+   "head": "Sonidos para\nDormir Profundo",
+   "sub": "Duérmete más rápido",
+   "c1": [
+    30,
+    27,
+    92
+   ],
+   "c2": [
+    88,
+    52,
+    170
+   ],
+   "ac": [
+    120,
+    220,
+    255
+   ]
+  },
+  {
+   "head": "Sonidos de Lluvia\npara Dormir",
+   "sub": "Lluvia, truenos, olas del mar",
+   "c1": [
+    8,
+    52,
+    84
+   ],
+   "c2": [
+    16,
+    120,
+    150
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Ruido Blanco\ny 35 Sonidos",
+   "sub": "Todo funciona sin conexión",
+   "c1": [
+    20,
+    36,
+    84
+   ],
+   "c2": [
+    40,
+    86,
+    160
+   ],
+   "ac": [
+    150,
+    255,
+    200
+   ]
+  },
+  {
+   "head": "Mezcla tus Propios\nSonidos",
+   "sub": "Guarda tu mezcla perfecta",
+   "c1": [
+    6,
+    70,
+    90
+   ],
+   "c2": [
+    14,
+    130,
+    150
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Temporizador con\nDesvanecimiento",
+   "sub": "Elige cualquier duración",
+   "c1": [
+    70,
+    28,
+    100
+   ],
+   "c2": [
+    160,
+    60,
+    120
+   ],
+   "ac": [
+    255,
+    210,
+    130
+   ]
+  },
+  {
+   "head": "Reloj Nocturno\npara tu Mesita",
+   "sub": "Tenue, calmado, pantalla encendida",
+   "c1": [
+    32,
+    24,
+    60
+   ],
+   "c2": [
+    90,
+    50,
+    110
+   ],
+   "ac": [
+    255,
+    196,
+    107
+   ]
+  },
+  {
+   "head": "Guarda tus\nSonidos Favoritos",
+   "sub": "Tus mejores sonidos primero",
+   "c1": [
+    26,
+    40,
+    90
+   ],
+   "c2": [
+    70,
+    70,
+    170
+   ],
+   "ac": [
+    255,
+    190,
+    120
+   ]
+  },
+  {
+   "head": "Recordatorio\npara Dormir",
+   "sub": "Un aviso suave cada noche",
+   "c1": [
+    40,
+    26,
+    80
+   ],
+   "c2": [
+    110,
+    60,
+    140
+   ],
+   "ac": [
+    130,
+    230,
+    255
+   ]
+  },
+  {
+   "head": "6 Idiomas\nDisponibles",
+   "sub": "Español, inglés, árabe y más",
+   "c1": [
+    24,
+    44,
+    92
+   ],
+   "c2": [
+    50,
+    100,
+    170
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Modo Oscuro\npara la Noche",
+   "sub": "Cuida tus ojos de noche",
+   "c1": [
+    20,
+    22,
+    48
+   ],
+   "c2": [
+    70,
+    52,
+    130
+   ],
+   "ac": [
+    150,
+    255,
+    200
+   ]
+  }
+ ],
+ "fr": [
+  {
+   "head": "Sons pour Dormir\nProfondément",
+   "sub": "Endormez-vous plus vite",
+   "c1": [
+    30,
+    27,
+    92
+   ],
+   "c2": [
+    88,
+    52,
+    170
+   ],
+   "ac": [
+    120,
+    220,
+    255
+   ]
+  },
+  {
+   "head": "Bruit de Pluie\npour Dormir",
+   "sub": "Pluie, tonnerre, vagues",
+   "c1": [
+    8,
+    52,
+    84
+   ],
+   "c2": [
+    16,
+    120,
+    150
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Bruit Blanc\net 35 Sons",
+   "sub": "Tout fonctionne hors ligne",
+   "c1": [
+    20,
+    36,
+    84
+   ],
+   "c2": [
+    40,
+    86,
+    160
+   ],
+   "ac": [
+    150,
+    255,
+    200
+   ]
+  },
+  {
+   "head": "Créez Vos Mix\nde Sons",
+   "sub": "Enregistrez votre mix idéal",
+   "c1": [
+    6,
+    70,
+    90
+   ],
+   "c2": [
+    14,
+    130,
+    150
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Minuterie avec\nFondu Sonore",
+   "sub": "Choisissez la durée",
+   "c1": [
+    70,
+    28,
+    100
+   ],
+   "c2": [
+    160,
+    60,
+    120
+   ],
+   "ac": [
+    255,
+    210,
+    130
+   ]
+  },
+  {
+   "head": "Horloge de Nuit\nau Chevet",
+   "sub": "Tamisée, calme, écran allumé",
+   "c1": [
+    32,
+    24,
+    60
+   ],
+   "c2": [
+    90,
+    50,
+    110
+   ],
+   "ac": [
+    255,
+    196,
+    107
+   ]
+  },
+  {
+   "head": "Sons Favoris\nEnregistrés",
+   "sub": "Vos meilleurs sons en premier",
+   "c1": [
+    26,
+    40,
+    90
+   ],
+   "c2": [
+    70,
+    70,
+    170
+   ],
+   "ac": [
+    255,
+    190,
+    120
+   ]
+  },
+  {
+   "head": "Rappel\ndu Coucher",
+   "sub": "Un rappel doux chaque soir",
+   "c1": [
+    40,
+    26,
+    80
+   ],
+   "c2": [
+    110,
+    60,
+    140
+   ],
+   "ac": [
+    130,
+    230,
+    255
+   ]
+  },
+  {
+   "head": "6 Langues\nDisponibles",
+   "sub": "Français, anglais, arabe et plus",
+   "c1": [
+    24,
+    44,
+    92
+   ],
+   "c2": [
+    50,
+    100,
+    170
+   ],
+   "ac": [
+    255,
+    214,
+    120
+   ]
+  },
+  {
+   "head": "Mode Sombre\npour la Nuit",
+   "sub": "Doux pour les yeux",
+   "c1": [
+    20,
+    22,
+    48
+   ],
+   "c2": [
+    70,
+    52,
+    130
+   ],
+   "ac": [
+    150,
+    255,
+    200
+   ]
+  }
+ ]
 }

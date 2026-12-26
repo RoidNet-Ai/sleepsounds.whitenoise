@@ -1,7 +1,32 @@
 """Store art for Google Play (1080x1920 x8 per language), Apple (1320x2868 x10),
 Apple header (3840x1646) and search (3840x2560) images, and the Play feature graphic.
 Built from real app renders in test/captures (1170x2532 @3x = 390x844 dp).
-Policy: no price/ranking words, no download CTAs, headline text kept small in area."""
+Policy: no price/ranking words, no download CTAs, headline text kept small in area.
+
+RUN IT IN TWO STEPS, CAPTURES FIRST.
+
+  1. The captures are build output, not source, and they are not in the tree. Plain
+     `flutter test` fails all 19 tests with "test/captures/<name>.png is missing".
+     Write them deliberately, from the app root:
+
+         SHOT_WRITE=1 flutter test test/screenshot_test.dart
+
+     That writes 71 captures across six languages (en, ar, de, tr, es, fr) in about
+     20 seconds, and prints "store frames: 71/71" with the language list.
+
+  2. Then compose. By default this refreshes only the staging directories
+     (store/play, store/apple). To write the paths the listings actually read -
+     fastlane/metadata/android/<locale>/images/phoneScreenshots/ and
+     metadata/ios/screenshots/<locale>/ - say so explicitly:
+
+         SHIPPED=1 python3 store/make_frames.py
+
+     The shipped write is opt-in because it replaces the art a live listing would
+     publish: the same script, one flag apart, is the difference between refreshing
+     a working directory and changing what shoppers see on the next upload.
+     SHIPPED=1 also writes store/art_manifest.json, the sha256 of every frame it
+     produced, so a later run can say which file changed rather than that the set did.
+"""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 G='test/captures/'
@@ -333,10 +358,21 @@ def plan(lang):
     else:
         for i, k in enumerate(PLAY_ORDER):
             r = S_BY_KEY[k]; c = COPY[lang][i]
-            rows.append((k, c['head'], c['sub'], r[5], r[6], r[7]))
+            # Colours are recovered per frame from the shipped panel, not taken from
+            # the key's row: the German and French sets pair the copy with a
+            # different palette than the key would give, which is what the diff
+            # showed on frames 2, 3, 5, 9 and 10. c1/c2 are the gradient's two
+            # stops sampled at the panel's left edge, ac the subline's colour.
+            c1 = tuple(c['c1']) if c.get('c1') else r[5]
+            c2 = tuple(c['c2']) if c.get('c2') else r[6]
+            ac = tuple(c['ac']) if c.get('ac') else r[7]
+            rows.append((k, c['head'], c['sub'], c1, c2, ac))
         for j in (8, 9):
             r = S_BY_KEY['feat_settings']; c = COPY[lang][j]
-            rows.append(('shot_settings', c['head'], c['sub'], r[5], r[6], r[7]))
+            c1 = tuple(c['c1']) if c.get('c1') else r[5]
+            c2 = tuple(c['c2']) if c.get('c2') else r[6]
+            ac = tuple(c['ac']) if c.get('ac') else r[7]
+            rows.append(('shot_settings', c['head'], c['sub'], c1, c2, ac))
     return rows
 
 if os.environ.get('SHIPPED') == '1':
