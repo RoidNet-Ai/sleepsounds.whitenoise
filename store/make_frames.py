@@ -24,8 +24,10 @@ RUN IT IN TWO STEPS, CAPTURES FIRST.
      The shipped write is opt-in because it replaces the art a live listing would
      publish: the same script, one flag apart, is the difference between refreshing
      a working directory and changing what shoppers see on the next upload.
-     SHIPPED=1 also writes store/art_manifest.json, the sha256 of every frame it
-     produced, so a later run can say which file changed rather than that the set did.
+     SHIPPED=1 also writes store/art_manifest.txt, the sha256 of every graphic the
+     store uploads, in the format test/art_manifest_test.dart reads - so the check
+     that guards the art and the thing that draws it cannot disagree about what
+     ships, and a later run can say which file changed rather than that the set did.
 
 THE INTENDED SET AND THE LIVE SET.
 
