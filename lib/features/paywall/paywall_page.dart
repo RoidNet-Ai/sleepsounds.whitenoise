@@ -9,6 +9,7 @@ import '../../core/l10n/strings.dart';
 import '../../core/pro/pro_store.dart';
 import '../../core/reminder/bedtime_reminder.dart';
 import '../../core/theme/app_theme.dart';
+import '../../../core/format.dart';
 
 /// Why the paywall opened. Drives the one-line context banner.
 enum PaywallReason { onboarding, sound, mixer, timer, session, settings }
@@ -68,7 +69,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
   // Latin digits (0-9) in every language: format with the 'en' locale so
   // Arabic never renders Arabic-Indic digits in prices.
   String _money(double v, String code, String lang) =>
-      NumberFormat.simpleCurrency(locale: 'en', name: code).format(v);
+      formatSimpleCurrency(v, 'en', code);
 
   String _reason(Strings s) => switch (widget.args.reason) {
     PaywallReason.sound => s.reasonSound,

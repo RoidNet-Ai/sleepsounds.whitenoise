@@ -22,6 +22,7 @@ import '../../core/theme/app_theme.dart';
 
 import '../../core/widgets/roidnet_settings_section.dart';
 import 'package:clock/clock.dart';
+import '../../../core/format.dart';
 class SettingsPage extends ConsumerWidget {
   static int _versionTaps = 0;
 
@@ -180,7 +181,7 @@ class SettingsPage extends ConsumerWidget {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  DateFormat.E(locale).format(e.$1),
+                                  formatSkeleton(e.$1, locale, 'E'),
                                   style: theme.textTheme.labelSmall,
                                 ),
                               ],

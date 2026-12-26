@@ -7,6 +7,7 @@ import '../../core/audio/sound_catalog.dart';
 import '../../core/l10n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import 'mixer_sheet.dart';
+import '../../../core/format.dart';
 
 /// Persistent mini-player above the navigation bar whenever a mix is active.
 class NowPlayingBar extends ConsumerWidget {
@@ -53,7 +54,7 @@ class NowPlayingBar extends ConsumerWidget {
                       Text(
                         s.timerEndsAt(
                           // Latin digits in every language.
-                          DateFormat.jm('en').format(mixer.timerEndsAt!),
+                          formatSkeleton(mixer.timerEndsAt!, 'en', 'jm'),
                         ),
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
