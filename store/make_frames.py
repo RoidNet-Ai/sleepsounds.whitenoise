@@ -31,16 +31,45 @@ THE INTENDED SET AND THE LIVE SET.
 
 This file defines the store set: one frame order, the same screens in the same
 sequence in every language, so a shopper in German sees the same story as one in
-English. The live German, Spanish and French App Store sets were made by hand before
-this composer existed and carry a different screen order from the one below - drift,
-not intent, and nobody can maintain six orderings by hand.
+English. The order is the one the S table below is written in - sounds, rain, white
+noise, mixes, sleep timer, night clock, favorites, bedtime reminder - and it is the
+order all six live App Store sets are in: tr's ten panels come out of this file byte
+for byte, and de, es and fr carry the copy store_copy.json was transcribed from, index
+for index.
 
-That is why composing those three locales and diffing against what is on sale shows a
-small residual in the phone card while the words and the colours match: the difference
-is the screen order, and it is expected. When the swap is approved the live sets become
-this composer's output and the residual goes to zero by the art changing, not by the
-composer being fitted to it. Until then the live sets are as shipped and this file is
-the definition.
+THE ORDER WAS THE DEFECT, AND IT WAS THIS FILE'S. For one commit this section walked a
+PLAY_ORDER of its own - sounds, white noise, sleep timer, mixes, rain - so the shipped
+write put frame 5's copy on frame 2's screen in five of the six locales. The words
+matched and the phone card did not, and that residual was written up here as "the
+hand-made sets carry a different screen order". They do not: measured on the caption
+band, shipped panel i against composed panel j, the old order matched en and ar at
+1,4,6,7,8,9,10 and missed 2,3,5; the S order matches all ten in all six locales. de, es
+and fr looked aligned under either order only because their copy was transcribed per
+panel, which is exactly how a wrong screen hides behind right words.
+
+WHAT THE LIVE SETS ARE, MEASURED 26 Dec 2026:
+
+  store   path                                                  size       frames
+  Play    fastlane/metadata/android/<locale>/images/phoneScreenshots/  1170x2532  8 en,ar - 6 de,tr,es,fr
+  Apple   metadata/ios/screenshots/<locale>/NN_APP_IPHONE_69.png       1320x2868  10
+
+The Play set is raw captures, not composed panels: no headline, no card, the app's own
+screen edge to edge, from a build older than the current one. This file composes
+1080x1920 panels for Play, so a swap changes that listing's geometry as well as its
+art. Deliberately: 1080x1920 is 9:16, and the live 1170x2532 is 2.16:1, past the 2:1
+cap Google states for screenshots ("the maximum dimension of your screenshot can't be
+more than twice as long as the minimum dimension"), so those files cannot be re-uploaded
+as they are. The Play names follow the frame's subject, so a swap renames three of them
+in the six-frame locales (02_nature, 03_mixer, 05_water become 02_water, 03_nature,
+05_mixer); this run prints any name in those directories that it did not write, so the
+commit that swaps the art deletes it in the same commit.
+
+The App Store sets are composed panels, and five of the six are older than the app:
+their cards show the home screen without the play disc and a four-tab bar, and their
+white-noise frame says 35 sounds where the app's own German strings say 39. tr's set is
+current. So en, ar, de, es and fr still differ from this file's output in the card,
+because the app moved on and those panels did not; the swap is what brings them up to
+date. Until then the live sets are as shipped and this file is the definition.
 """
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
@@ -177,6 +206,14 @@ def mixer_comp(lang):
 def shot(key,lang):
     suf=SUF(lang)
     if key in ('mixer','shot_mixer'): return mixer_comp(lang)
+    # The bilingual frame is the one capture that is deliberately the other
+    # language's screen: the English set's frame 9 shows the Arabic UI, the Arabic
+    # set's shows the English one. Named here once, so the staging write and the
+    # shipped write cannot disagree about which image it is. The shipped write used
+    # to resolve it in its own loop and asked for shot_sounds_ar_ar.png, so it could
+    # not compose Arabic at all.
+    if key=='shot_sounds_ar':
+        return Image.open(cap('shot_sounds.png' if lang=='ar' else 'shot_sounds_ar.png')).convert('RGB')
     return Image.open(cap(f'{key}{suf}.png')).convert('RGB')
 def phone(img,width):
     sw=width-int(width*0.045); sh=int(img.height*sw/img.width)
@@ -229,15 +266,7 @@ for lang in ('en','ar'):
         out(f'store/apple/{lang}/{n:02d}.png',frame(1320,2868,lang,key,h,s,c1,c2,ac))
     for n,(key,eh,es,ah,as_,c1,c2,ac) in enumerate(APPLE_EXTRA,9):
         h,s=(eh,es) if lang=='en' else (ah,as_)
-        k2=key if lang=='en' or not key.endswith('_ar') else key
-        if lang=='en' and key.endswith('_ar'): k2=key  # EN frame shows the Arabic UI on purpose
-        if lang=='ar' and key=='shot_sounds_ar': k2='shot_sounds'  # AR frame shows the English UI on purpose
-        im=shot_fn=None
-        # shot() appends _ar for ar; pass explicit images for these two
-        img=Image.open(cap(f'{k2}.png')).convert('RGB') if not (lang=='ar' and not key.endswith('_ar')) else Image.open(cap(f'{key}_ar.png')).convert('RGB')
-        if key=='shot_sounds_ar' and lang=='ar': img=Image.open(cap('shot_sounds.png')).convert('RGB')
-        _orig=shot; shot=lambda kk,ll,_i=img:_i
-        out(f'store/apple/{lang}/{n:02d}.png',frame(1320,2868,lang,key,h,s,c1,c2,ac)); shot=_orig
+        out(f'store/apple/{lang}/{n:02d}.png',frame(1320,2868,lang,key,h,s,c1,c2,ac))
 
 NEW={
 'tr':[('shot_sounds','Uyku Sesleri\nDerin Uyku İçin','Daha hızlı uykuya dal',(30,27,92),(88,52,170),(120,220,255)),
@@ -350,10 +379,12 @@ for l in ('en','ar','tr','de','es','fr'):
 # casual run cannot quietly replace the art a live listing would publish.
 import json, hashlib
 LOCALES = {'en': 'en-US', 'ar': 'ar-SA', 'de': 'de-DE', 'tr': 'tr-TR', 'es': 'es-ES', 'fr': 'fr-FR'}
-PLAY_ORDER = ['shot_sounds', 'shot_nature', 'shot_mixer', 'feat_mixes',
-              'feat_water', 'feat_night', 'feat_favorites', 'feat_settings']
-PLAY_NAMES = ['01_sounds', '02_nature', '03_mixer', '04_mixes',
-              '05_water', '06_night', '07_favorites', '08_settings']
+# The shipped order IS the S order, and the S order is the one every live set is
+# in. It was a second, different order here for one commit, which put frame 5's
+# copy on frame 2's screen in five locales; see THE INTENDED SET below.
+PLAY_ORDER = [r[0] for r in S]
+PLAY_NAMES = ['01_sounds', '02_water', '03_nature', '04_mixes',
+              '05_mixer', '06_night', '07_favorites', '08_settings']
 COPY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'store_copy.json')))
 S_BY_KEY = {r[0]: r for r in S}
 ONLY = [l for l in os.environ.get('LOCALES_ONLY', '').split(',') if l]
@@ -403,6 +434,13 @@ if os.environ.get('SHIPPED') == '1':
             p = 'metadata/ios/screenshots/%s/%02d_APP_IPHONE_69.png' % (loc, i)
             im = frame(1320, 2868, lang, key, head, sub, c1, c2, ac)
             out(p, im); manifest.append((p, im.size))
+    for loc in LOCALES.values():
+        d = 'fastlane/metadata/android/%s/images/phoneScreenshots' % loc
+        if os.path.isdir(d):
+            wrote = set(PLAY_NAMES[:8])
+            stale = sorted(f for f in os.listdir(d) if f.endswith('.png') and f[:-4] not in wrote)
+            if stale:
+                print('  %s: not written by this run, delete in the swap commit: %s' % (d, ', '.join(stale)))
     json.dump([{"path": p, "width": w, "height": h,
                 "sha256": hashlib.sha256(open(p, 'rb').read()).hexdigest()} for p, (w, h) in manifest],
               open('store/art_manifest.json', 'w'), indent=1)
