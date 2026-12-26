@@ -26,6 +26,21 @@ RUN IT IN TWO STEPS, CAPTURES FIRST.
      a working directory and changing what shoppers see on the next upload.
      SHIPPED=1 also writes store/art_manifest.json, the sha256 of every frame it
      produced, so a later run can say which file changed rather than that the set did.
+
+THE INTENDED SET AND THE LIVE SET.
+
+This file defines the store set: one frame order, the same screens in the same
+sequence in every language, so a shopper in German sees the same story as one in
+English. The live German, Spanish and French App Store sets were made by hand before
+this composer existed and carry a different screen order from the one below - drift,
+not intent, and nobody can maintain six orderings by hand.
+
+That is why composing those three locales and diffing against what is on sale shows a
+small residual in the phone card while the words and the colours match: the difference
+is the screen order, and it is expected. When the swap is approved the live sets become
+this composer's output and the residual goes to zero by the art changing, not by the
+composer being fitted to it. Until then the live sets are as shipped and this file is
+the definition.
 """
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
