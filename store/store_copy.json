@@ -1,0 +1,52 @@
+{
+  "_note": "Store copy recovered from the shipped App Store panels in metadata/ios/screenshots/<locale>/, because it is the only copy in the repo for de, tr, es and fr. Each entry was read back from the panel it is printed on: the caption band OCR'd with tesseract (eng), then read by eye at 1:1 where the OCR was unsure, then verified by composing the locale and diffing against the shipped panel - a correct string correlates at 0.98 or better in the caption band, a misread shows up as a structural difference in exactly that band. The Spanish frame 8 was recovered as 'Recordatorio del Descanso' and the diff showed the panel says 'Recordatorio para Dormir'; that is the check working.",
+  "_verified_by": "store/make_frames.py, shipped section; see the diff numbers in the commit that added this file",
+  "de": [
+    {"head": "Schlafsounds\nfür Tiefschlaf", "sub": "Schneller einschlafen"},
+    {"head": "Regengeräusche\nzum Einschlafen", "sub": "Regen, Donner, Meeresrauschen"},
+    {"head": "Weißes Rauschen\n& 35 Sounds", "sub": "Alles funktioniert offline"},
+    {"head": "Mixe deine\nSchlafgeräusche", "sub": "Speichere deinen Lieblingsmix"},
+    {"head": "Einschlaf-Timer\nmit Ausblenden", "sub": "Wähle jede Dauer"},
+    {"head": "Nachtuhr\nam Bett", "sub": "Gedimmt, ruhig, Display bleibt an"},
+    {"head": "Lieblingssounds\nspeichern", "sub": "Deine besten Sounds zuerst"},
+    {"head": "Schlafenszeit-\nErinnerung", "sub": "Jeden Abend ein sanfter Hinweis"},
+    {"head": "6 Sprachen\nan Bord", "sub": "Deutsch, Englisch, Arabisch und mehr"},
+    {"head": "Dunkles Design\nfür die Nacht", "sub": "Schonend für die Augen"}
+  ],
+  "tr": [
+    {"head": "Uyku Sesleri\nDerin Uyku İçin", "sub": "Daha hızlı uykuya dal"},
+    {"head": "Yağmur Sesi\nUyumak İçin", "sub": "Yağmur, gök gürültüsü, dalga"},
+    {"head": "Beyaz Gürültü\nve 35 Ses", "sub": "Her şey internetsiz çalışır"},
+    {"head": "Kendi Uyku\nKarışımını Yap", "sub": "Favori karışımını kaydet"},
+    {"head": "Uyku Zamanlayıcı\nSönümlemeli", "sub": "İstediğin süreyi seç"},
+    {"head": "Yatağın Yanında\nGece Saati", "sub": "Loş, sakin, ekran açık kalır"},
+    {"head": "Favori\nSeslerin", "sub": "En sevdiğin sesler başta"},
+    {"head": "Uyku Vakti\nHatırlatıcısı", "sub": "Her gece nazik bir hatırlatma"},
+    {"head": "6 Dil\nMevcut", "sub": "Türkçe, İngilizce, Arapça ve daha fazlası"},
+    {"head": "Gece İçin\nKoyu Tema", "sub": "Gözlerini yormaz"}
+  ],
+  "es": [
+    {"head": "Sonidos para\nDormir Profundo", "sub": "Duérmete más rápido"},
+    {"head": "Sonidos de Lluvia\npara Dormir", "sub": "Lluvia, truenos, olas del mar"},
+    {"head": "Ruido Blanco\ny 35 Sonidos", "sub": "Todo funciona sin conexión"},
+    {"head": "Mezcla tus Propios\nSonidos", "sub": "Guarda tu mezcla perfecta"},
+    {"head": "Temporizador con\nDesvanecimiento", "sub": "Elige cualquier duración"},
+    {"head": "Reloj Nocturno\npara tu Mesita", "sub": "Tenue, calmado, pantalla encendida"},
+    {"head": "Guarda tus\nSonidos Favoritos", "sub": "Tus mejores sonidos primero"},
+    {"head": "Recordatorio\npara Dormir", "sub": "Un aviso suave cada noche"},
+    {"head": "6 Idiomas\nDisponibles", "sub": "Español, inglés, árabe y más"},
+    {"head": "Modo Oscuro\npara la Noche", "sub": "Cuida tus ojos de noche"}
+  ],
+  "fr": [
+    {"head": "Sons pour Dormir\nProfondément", "sub": "Endormez-vous plus vite"},
+    {"head": "Bruit de Pluie\npour Dormir", "sub": "Pluie, tonnerre, vagues"},
+    {"head": "Bruit Blanc\net 35 Sons", "sub": "Tout fonctionne hors ligne"},
+    {"head": "Créez Vos Mix\nde Sons", "sub": "Enregistrez votre mix idéal"},
+    {"head": "Minuterie avec\nFondu Sonore", "sub": "Choisissez la durée"},
+    {"head": "Horloge de Nuit\nau Chevet", "sub": "Tamisée, calme, écran allumé"},
+    {"head": "Sons Favoris\nEnregistrés", "sub": "Vos meilleurs sons en premier"},
+    {"head": "Rappel\ndu Coucher", "sub": "Un rappel doux chaque soir"},
+    {"head": "6 Langues\nDisponibles", "sub": "Français, anglais, arabe et plus"},
+    {"head": "Mode Sombre\npour la Nuit", "sub": "Doux pour les yeux"}
+  ]
+}

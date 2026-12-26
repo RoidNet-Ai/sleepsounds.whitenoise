@@ -295,3 +295,64 @@ def banner(lang,W,H,safe):
 for l in ('en','ar','tr','de','es','fr'):
     out(f'store/apple/header_{l}.png',banner(l,3840,1646,(1097,493,1646,661)))
     out(f'store/apple/search_{l}.png',banner(l,3840,2560,(836,765,2168,1030)))
+
+# ---- the shipped sets: one source, both stores, one run -------------------
+# Everything above writes store/play and store/apple. Those are staging names
+# that neither listing reads: Play reads
+# fastlane/metadata/android/<locale>/images/phoneScreenshots/, and the App Store
+# reads metadata/ios/screenshots/<locale>/NN_APP_IPHONE_69.png. Two naming
+# schemes fed from one composer is how the two sets drifted apart - the Play set
+# shipped as raw captures while the App Store set shipped composed - so this
+# section writes both from the same frame list, in the same run.
+#
+# It is opt-in: run `SHIPPED=1 python3 store/make_frames.py` to write the shipped
+# paths. Without it the composer only refreshes the staging directories, so a
+# casual run cannot quietly replace the art a live listing would publish.
+import json, hashlib
+LOCALES = {'en': 'en-US', 'ar': 'ar-SA', 'de': 'de-DE', 'tr': 'tr-TR', 'es': 'es-ES', 'fr': 'fr-FR'}
+PLAY_ORDER = ['shot_sounds', 'shot_nature', 'shot_mixer', 'feat_mixes',
+              'feat_water', 'feat_night', 'feat_favorites', 'feat_settings']
+PLAY_NAMES = ['01_sounds', '02_nature', '03_mixer', '04_mixes',
+              '05_water', '06_night', '07_favorites', '08_settings']
+COPY = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'store_copy.json')))
+S_BY_KEY = {r[0]: r for r in S}
+ONLY = [l for l in os.environ.get('LOCALES_ONLY', '').split(',') if l]
+
+def plan(lang):
+    """The ten shipped frames for one language: key, headline, subline, colours.
+    en and ar read the copy tables above; de, tr, es and fr read store_copy.json,
+    which was recovered from the shipped panels themselves."""
+    rows = []
+    if lang in ('en', 'ar'):
+        ix = 1 if lang == 'en' else 3          # (key, eh, es, ah, as_, c1, c2, ac)
+        for k in PLAY_ORDER:
+            r = S_BY_KEY[k]
+            rows.append((k, r[ix], r[ix + 1], r[5], r[6], r[7]))
+        for r in APPLE_EXTRA:
+            rows.append((r[0], r[1] if lang == 'en' else r[3], r[2] if lang == 'en' else r[4], r[5], r[6], r[7]))
+    else:
+        for i, k in enumerate(PLAY_ORDER):
+            r = S_BY_KEY[k]; c = COPY[lang][i]
+            rows.append((k, c['head'], c['sub'], r[5], r[6], r[7]))
+        for j in (8, 9):
+            r = S_BY_KEY['feat_settings']; c = COPY[lang][j]
+            rows.append(('shot_settings', c['head'], c['sub'], r[5], r[6], r[7]))
+    return rows
+
+if os.environ.get('SHIPPED') == '1':
+    manifest = []
+    for lang, loc in LOCALES.items():
+        if ONLY and lang not in ONLY:
+            continue
+        for i, (key, head, sub, c1, c2, ac) in enumerate(plan(lang), 1):
+            if i <= 8:
+                p = 'fastlane/metadata/android/%s/images/phoneScreenshots/%s.png' % (loc, PLAY_NAMES[i - 1])
+                im = frame(1080, 1920, lang, key, head, sub, c1, c2, ac)
+                out(p, im); manifest.append((p, im.size))
+            p = 'metadata/ios/screenshots/%s/%02d_APP_IPHONE_69.png' % (loc, i)
+            im = frame(1320, 2868, lang, key, head, sub, c1, c2, ac)
+            out(p, im); manifest.append((p, im.size))
+    json.dump([{"path": p, "width": w, "height": h,
+                "sha256": hashlib.sha256(open(p, 'rb').read()).hexdigest()} for p, (w, h) in manifest],
+              open('store/art_manifest.json', 'w'), indent=1)
+    print('shipped frames: %d in %s' % (len(manifest), sorted(set(l for l in LOCALES if not ONLY or l in ONLY))))
